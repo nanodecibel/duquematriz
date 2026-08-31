@@ -1,0 +1,85 @@
+$orange-duque: #f26a28;
+$orange-light: #ed982c;
+$font-bebas: 'Bebas Neue', sans-serif;
+$font-roboto: 'Roboto', sans-serif;
+
+.cta-explore-section {
+  padding: 20px 0 35px 0;
+  // Degradado: el color principal al centro y el claro a los extremos
+  background: radial-gradient(circle, $orange-duque 0%, $orange-light 100%);
+  text-align: center;
+  color: #ffffff;
+
+  .container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+}
+
+.cta-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px; // Espaciado controlado entre elementos
+
+  h2 {
+    font-family: $font-bebas;
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    margin: 0;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  p {
+    font-family: $font-roboto;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    font-weight: 500;
+    max-width: 800px;
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .btn-explore {
+    margin-top: 20px;
+    padding: 15px 45px;
+    font-family: $font-bebas;
+    font-size: 1.8rem;
+    color: $orange-duque;
+    background-color: #ffffff;
+    border: none;
+    border-radius: 20px; // Forma redondeada del botón
+    cursor: pointer;
+    transition: all 0.3s ease;
+    // Sombra del botón
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+      background-color: #fcfcfc;
+    }
+
+    &:active {
+      transform: translateY(-1px);
+    }
+  }
+}
+
+// Ajuste para móviles
+@media (max-width: 768px) {
+  .cta-explore-section {
+    padding: 60px 0;
+  }
+  
+  .cta-content {
+    gap: 15px;
+    
+    .btn-explore {
+      width: 90%;
+      max-width: 300px;
+      padding: 12px 20px;
+      font-size: 1.5rem;
+    }
+  }
+}

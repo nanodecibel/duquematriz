@@ -1,0 +1,129 @@
+$orange-duque: #f26a28;
+$dark-grey: #1a1a1a;
+$light-grey-bg: #f5f5f5;
+$font-bebas: 'Bebas Neue', sans-serif;
+$font-roboto: 'Roboto', sans-serif;
+
+.catalogo-section {
+  padding: 12px 0 30px 0;
+  background-color: #f9f9f9;
+
+  .container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+}
+
+.catalogo-header {
+  text-align: center;
+  margin-bottom: 50px;
+
+  h2 {
+    font-family: $font-bebas;
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    color: $dark-grey;
+    text-transform: uppercase;
+
+    span {
+      color: $orange-duque;
+    }
+  }
+}
+
+.catalogo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+
+  @media (max-width: 992px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+}
+
+.catalogo-card {
+  background: white;
+  border-radius: 40px;
+  overflow: visible; // 🔥 CLAVE: antes estaba hidden
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: translateY(-10px);
+
+    .icon-wrapper img {
+      transform: scale(1.1) rotate(5deg);
+    }
+  }
+
+  .card-head {
+    background-color: $dark-grey;
+    padding: 40px 30px;
+    text-align: center;
+    min-height: 150px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    /* 🔥 AHORA SÍ: 4 ESQUINAS REDONDEADAS */
+    border-radius: 40px;
+
+    /* 🔥 SEPARACIÓN PARA QUE SE NOTE */
+    margin: 0 15px;
+
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+
+    h3 {
+      font-family: $font-bebas;
+      font-size: 1.8rem;
+      color: white;
+      margin-bottom: 15px;
+      line-height: 1.2;
+
+      span { color: $orange-duque; }
+    }
+
+    p {
+      font-family: $font-roboto;
+      font-size: 0.9rem;
+      color: #ccc;
+      margin: 0;
+    }
+  }
+
+  .card-body {
+    padding: 40px 20px;
+    margin-top: 15px; // 🔥 separación entre cápsulas
+
+    background: linear-gradient(to bottom, #ffffff 0%, #e8e8e8 100%);
+    border-radius: 40px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .icon-wrapper {
+      width: 150px;
+      height: 150px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        transition: transform 0.5s ease;
+        filter: drop-shadow(0 10px 15px rgba(0,0,0,0.2));
+      }
+    }
+  }
+}

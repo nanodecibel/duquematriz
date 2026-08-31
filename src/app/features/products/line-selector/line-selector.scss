@@ -1,0 +1,167 @@
+.line-selector-wrapper {
+  padding: 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.line-grid {
+  display: flex;
+  flex-direction: column; // Móvil: uno debajo del otro
+  gap: 12px;
+
+  @media (min-width: 768px) {
+    flex-direction: row; // PC: uno al lado del otro
+    height: 180px;
+  }
+}
+
+.line-card {
+  position: relative;
+  border: none;
+  background: #222;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  height: 80px; // Altura fija en móvil para que sea cómodo al dedo
+  width: 100%;
+
+  @media (min-width: 768px) {
+    flex: 1;
+    height: 100%;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  // Efecto cuando está seleccionado
+  &.active {
+    transform: scale(1.02);
+    box-shadow: 0 10px 20px -10px var(--brand-color);
+    
+    .color-overlay { opacity: 0.8; background: var(--brand-color); }
+    .label { color: white; opacity: 1; }
+    .active-indicator { width: 100%; }
+  }
+
+  &:hover:not(.active) {
+    transform: translateY(-2px);
+    .color-overlay { opacity: 0.4; }
+  }
+}
+
+.card-bg {
+  position: absolute;
+  inset: 0;
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(40%);
+  }
+}
+
+.color-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0,0,0,0.8) 0%, transparent 100%);
+  transition: all 0.3s ease;
+
+  @media (min-width: 768px) {
+    background: linear-gradient(0deg, rgba(0,0,0,0.8) 20%, transparent 100%);
+  }
+}
+
+// ... (mantenemos las variables y los wrappers igual)
+
+.content {
+  position: relative;
+  z-index: 2;
+  padding: 0 1.5rem;
+  text-align: left;
+
+  @media (min-width: 768px) {
+    padding: 1rem;
+    text-align: center;
+    width: 100%;
+    margin-bottom: 5px; // Espacio para el indicador activo
+  }
+
+  .label-container {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 2px;
+
+    @media (min-width: 768px) {
+      justify-content: center;
+    }
+  }
+
+  .label {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: white; // Cambiamos a blanco para asegurar lectura
+    background: var(--brand-color); // El color de marca ahora es el fondo
+    padding: 2px 8px; // Le damos forma de pequeña "pastilla" o etiqueta
+    border-radius: 4px;
+    opacity: 0.9;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3); // Sombra para que flote sobre la imagen
+  }
+
+  .name {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: white;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5); // Refuerza la lectura sobre cualquier foto
+  }
+}
+
+.line-card {
+  // ... (tus otros estilos se mantienen)
+
+  &.active {
+    transform: scale(1.02);
+    box-shadow: 0 10px 25px -10px var(--brand-color);
+    
+    .color-overlay { 
+      opacity: 0.75; 
+      background: var(--brand-color); 
+      // Mezclamos el color de marca con un poco de negro para no perder la foto
+      background: linear-gradient(0deg, var(--brand-color) 0%, rgba(0,0,0,0.4) 100%);
+    }
+
+    .label { 
+      background: white; // Al estar activo, invertimos: fondo blanco
+      color: var(--brand-color); // Texto con el color de marca
+      opacity: 1; 
+    }
+  }
+}
+
+.color-overlay {
+  position: absolute;
+  inset: 0;
+  // Oscurecemos un poco más el gradiente base para que el texto blanco resalte siempre
+  background: linear-gradient(90deg, rgba(0,0,0,0.85) 0%, transparent 80%);
+  transition: all 0.3s ease;
+
+  @media (min-width: 768px) {
+    background: linear-gradient(0deg, rgba(0,0,0,0.85) 20%, transparent 100%);
+  }
+}
+
+.active-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  width: 0;
+  background: var(--brand-color);
+  transition: width 0.4s ease;
+}

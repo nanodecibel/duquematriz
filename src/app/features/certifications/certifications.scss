@@ -1,0 +1,127 @@
+$orange-duque: #f26a28;
+$font-bebas: 'Bebas Neue', sans-serif;
+$font-roboto: 'Roboto', sans-serif;
+
+.certifications-page {
+  background-color: #ffffff;
+  padding-bottom: 80px;
+
+  .container {
+    width: 90%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding-top: 60px;
+  }
+}
+
+.certifications-title-banner {
+  background-color: $orange-duque;
+  padding: 25px 0;
+  text-align: center;
+  h1 {
+    font-family: $font-bebas;
+    font-size: clamp(2.5rem, 6vw, 3.5rem);
+    color: white;
+    margin: 0;
+    letter-spacing: 2px;
+  }
+}
+
+.certification-card {
+  // Degradado sutil de gris claro a blanco como en la referencia
+  background: linear-gradient(to bottom, #e0e0e0 0%, #ffffff 100%);
+  border: 1px solid #ccc;
+  border-radius: 40px;
+  padding: 50px;
+  margin-bottom: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+
+  @media (max-width: 768px) {
+    padding: 30px 20px;
+  }
+
+  .card-content {
+    text-align: center;
+    font-family: $font-roboto;
+    color: #444;
+    line-height: 1.6;
+
+    p {
+      margin-bottom: 25px;
+      font-size: 1.1rem;
+      
+      strong {
+        color: #333;
+        font-weight: 700;
+      }
+    }
+  }
+}
+
+// Estructura del "Sello" al final del texto
+.seal-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+
+  .seal-box {
+    border: 2px solid #333;
+    border-radius: 25px;
+    padding: 15px 40px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: white;
+
+    @media (max-width: 480px) {
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    .seal-text {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      
+      .certified {
+        font-size: 1.4rem;
+        letter-spacing: 5px;
+        font-weight: 300;
+        color: #333;
+      }
+      .iso {
+        font-size: 1.8rem;
+        font-weight: 900;
+        color: #000;
+        line-height: 1;
+      }
+    }
+
+    .seal-logo {
+      height: 120px;
+      width: auto;
+    }
+  }
+}
+
+.upcoming-message {
+  text-align: center;
+  padding: 40px 20px;
+  background-color: #f9f9f9;
+  border-radius: 20px;
+  border: 1px dashed $orange-duque;
+
+  p {
+    font-family: $font-roboto;
+    font-size: 1rem;
+    color: #666;
+    max-width: 700px;
+    margin: 0 auto;
+
+    strong {
+      display: block;
+      margin-top: 10px;
+      color: $orange-duque;
+    }
+  }
+}

@@ -1,1 +1,12 @@
 /* You can add global styles to this file, and also import other style files */
+$font-bebas: 'Bebas Neue', cursive;
+
+body {
+  margin: 0;
+  font-family: 'Roboto', sans-serif; // Fuente base para párrafos
+}
+
+h1, h2, h3, .bebas-font {
+  font-family: $font-bebas;
+  letter-spacing: 1px; // Bebas se ve mejor con un poco de tracking
+}

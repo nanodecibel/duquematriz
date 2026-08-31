@@ -1,0 +1,24 @@
+<section class="projects-page">
+  <div class="projects-title-banner">
+    <h1>PROYECTOS</h1>
+  </div>
+
+  <div class="container">
+    <div class="projects-grid">
+      <div class="project-card" *ngFor="let p of proyectos" [style.border-bottom-color]="getBorderColor(p.linea)">
+        <div class="img-container">
+          <img [src]="p.imagen" [alt]="p.titulo">
+        </div>
+
+        <div class="card-content">
+          <h3>{{ p.titulo }}</h3>
+          <p>{{ p.descripcionCorta }}</p>
+
+          <a [routerLink]="['/projects', p.id]" class="btn-ver-mas">
+            Ver Más
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

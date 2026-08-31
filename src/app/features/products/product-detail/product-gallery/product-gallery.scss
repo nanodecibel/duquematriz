@@ -1,0 +1,304 @@
+$orange-ndb: #f26a28;
+$font-bebas: 'Bebas Neue', sans-serif;
+$font-roboto: 'Roboto', sans-serif;
+
+.gallery-wrapper {
+  margin-bottom: 60px;
+  padding: 20px 0;
+}
+
+.gallery-header {
+  padding: 0 40px;
+  margin-bottom: 30px;
+
+  @media (max-width: 768px) {
+    padding: 0 20px;
+  }
+  
+  .ndb-badge {
+    color: $orange-ndb;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    font-family: $font-bebas;
+    font-size: 2.5rem;
+    margin: 5px 0;
+    color: #222;
+    line-height: 1;
+  }
+
+  .scroll-hint {
+    font-family: $font-roboto;
+    font-size: 0.75rem;
+    color: #aaa;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    
+    i { 
+      animation: slideHint 1.5s infinite; 
+      color: $orange-ndb;
+    }
+  }
+}
+
+// NUEVO ENVOLTORIO PARA LAS FLECHAS DE LAS MINIATURAS
+.carousel-container-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+
+  // Estilo general de las flechas de miniaturas inferiores
+  .track-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    color: #333;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.1rem;
+    z-index: 100;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+
+    &:hover {
+      background: $orange-ndb;
+      color: #ffffff;
+      border-color: $orange-ndb;
+      box-shadow: 0 6px 20px rgba($orange-ndb, 0.3);
+    }
+
+    &.prev-track { left: 15px; }
+    &.next-track { right: 15px; }
+
+    // En pantallas táctiles muy pequeñas las ocultamos ya que el gesto nativo de arrastre basta
+    @media (max-width: 600px) {
+      display: none;
+    }
+  }
+}
+
+// VIEWPORT CON SCROLL SNAP
+.carousel-viewport {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  display: flex;
+  scroll-snap-type: x mandatory; 
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  padding: 15px 0 35px 0; // Ajustado ligeramente para centrar verticalmente las flechas
+
+  &::-webkit-scrollbar { display: none; }
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.carousel-track {
+  display: flex;
+  padding-left: 40px; 
+  padding-right: 40px; // Añadido para que la última foto deje margen al avanzar con flechas
+  gap: 20px;
+
+  @media (max-width: 768px) {
+    padding-left: 15px; 
+    gap: 15px;
+  }
+}
+
+.carousel-item {
+  flex: 0 0 400px; 
+  scroll-snap-align: center; 
+  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.5s ease;
+  
+  &:not(:hover) {
+    transform: scale(0.95);
+    opacity: 0.9;
+  }
+
+  &:hover {
+    transform: scale(1.03);
+    z-index: 10;
+    opacity: 1;
+  }
+
+  @media (max-width: 768px) {
+    flex: 0 0 70%; 
+    scroll-snap-align: center;
+    
+    &:not(:hover) {
+      transform: scale(0.92); 
+    }
+  }
+}
+
+.image-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10; 
+  background: #f5f5f5;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+  cursor: pointer;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba($orange-ndb, 0.25);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    backdrop-filter: blur(2px);
+    
+    i { 
+      color: white; 
+      font-size: 2.2rem; 
+      filter: drop-shadow(0 2px 10px rgba(0,0,0,0.3));
+    }
+  }
+
+  &:hover .overlay { 
+    opacity: 1; 
+  }
+}
+
+// LIGHTBOX / MODAL DE ALTA RESOLUCIÓN (CORREGIDO A COLOR BLANCO)
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.96); // Modificado a blanco con opacidad alta
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  backdrop-filter: blur(15px); // Blur un poco más pronunciado para dar elegancia
+  animation: fadeIn 0.3s ease;
+
+  .nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.04); // Botones oscuros suaves sobre fondo claro
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    color: #222;                     // Iconos oscuros
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    transition: all 0.3s ease;
+    z-index: 10000;
+
+    &:hover {
+      background: $orange-ndb;
+      color: white;
+      border-color: $orange-ndb;
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    &.prev { left: 30px; }
+    &.next { right: 30px; }
+
+    @media (max-width: 768px) {
+      width: 45px;
+      height: 45px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      &.prev { left: 10px; }
+      &.next { right: 10px; }
+    }
+  }
+
+  .counter {
+    position: absolute;
+    bottom: -40px;
+    color: #666; // Texto oscuro legible sobre fondo claro
+    font-family: $font-roboto;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    font-weight: 600;
+  }
+
+  .modal-frame {
+    position: relative;
+    max-width: 95%;
+    max-height: 85vh;
+    display: flex;
+    justify-content: center;
+    
+    img {
+      max-width: 100%;
+      max-height: 85vh;
+      object-fit: contain;
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08); // Sombra difuminada de objeto claro
+      border: 4px solid #ffffff; // Marco limpio blanco para la foto en HD
+    }
+
+    .close-x {
+      position: absolute;
+      top: -60px; 
+      right: 0;
+      background: none; 
+      border: none;
+      color: #222; // Botón "X" oscuro para contraste impecable
+      font-size: 3.5rem;
+      font-weight: 200;
+      cursor: pointer;
+      transition: color 0.2s;
+
+      &:hover { color: $orange-ndb; }
+
+      @media (max-width: 768px) {
+        top: -50px;
+        font-size: 2.8rem;
+      }
+    }
+  }
+}
+
+// ANIMACIONES
+@keyframes slideHint {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(8px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.carousel-spacer {
+  flex: 0 0 40px;
+  @media (max-width: 768px) {
+    flex: 0 0 15px;
+  }
+}

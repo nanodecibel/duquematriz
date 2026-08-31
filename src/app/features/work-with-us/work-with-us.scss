@@ -1,0 +1,140 @@
+$orange-ndb: #f26a28;
+$font-bebas: 'Bebas Neue', sans-serif;
+$font-roboto: 'Roboto', sans-serif;
+
+.work-section {
+  padding-bottom: 80px;
+  background: #f8f9fa;
+
+  .work-banner {
+    background: $orange-ndb;
+    padding: 25px 0; // Más compacto aún al no llevar texto
+    text-align: center;
+    margin-bottom: 30px;
+
+    h1 {
+      color: white;
+      font-family: $font-bebas;
+      font-size: 3.5rem;
+      letter-spacing: 2px;
+      margin: 0;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+  }
+}
+
+.quiz-instructions {
+  max-width: 700px;
+  margin: 0 auto 40px;
+  text-align: center;
+  padding: 0 20px;
+
+  p {
+    font-family: $font-roboto;
+    color: #555;
+    font-size: 1.1rem;
+    line-height: 1.6;
+
+    strong {
+      color: $orange-ndb;
+      font-weight: 700;
+    }
+  }
+}
+
+.quiz-card {
+  max-width: 600px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 30px;
+  padding: 50px 40px;
+  box-shadow: 0 15px 45px rgba(0,0,0,0.07);
+  text-align: center;
+  border: 1px solid #eee;
+
+  .icon-box {
+    font-size: 3.5rem;
+    color: $orange-ndb;
+    margin-bottom: 20px;
+  }
+
+  h2 { font-family: $font-bebas; font-size: 2.2rem; color: #222; margin-bottom: 15px; }
+  p { color: #666; line-height: 1.6; margin-bottom: 30px; font-size: 1.05rem; }
+}
+
+// Botones Pro
+.btn-start, .btn-mail, .btn-retry {
+  background: $orange-ndb;
+  color: white;
+  border: none;
+  padding: 16px 45px;
+  font-family: $font-bebas;
+  font-size: 1.25rem;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  &:hover { 
+    transform: translateY(-3px); 
+    box-shadow: 0 12px 25px rgba($orange-ndb, 0.3);
+    background: darken($orange-ndb, 5%);
+  }
+}
+
+.options-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  button {
+    padding: 16px;
+    border: 1px solid #ddd;
+    background: #fff;
+    border-radius: 15px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    &:hover {
+      border-color: $orange-ndb;
+      color: $orange-ndb;
+      background: rgba($orange-ndb, 0.03);
+    }
+  }
+}
+
+.progress-bar {
+  background: #f0f0f0;
+  height: 8px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  .progress { background: $orange-ndb; height: 100%; transition: width 0.5s ease; }
+}
+
+.contact-reveal {
+  margin-top: 25px;
+  padding: 30px;
+  background: #fafafa;
+  border-radius: 24px;
+  border: 2px dashed #ccc;
+
+  .email-box {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #222;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    i { color: $orange-ndb; }
+  }
+}
+
+.read-more {
+  display: inline-block;
+  margin-top: 20px;
+  color: $orange-ndb;
+  font-weight: 600;
+  text-decoration: none;
+  &:hover { text-decoration: underline; }
+}

@@ -1,0 +1,158 @@
+// Variables de estilo heredadas
+$font-bebas: 'Bebas Neue', sans-serif;
+$font-roboto: 'Roboto', sans-serif;
+
+// 1. CONTENEDOR PRINCIPAL
+.family-nav-wrapper {
+  width: 100%;
+  max-width: 320px;
+  background: transparent;
+  padding: 15px 5px;
+  box-sizing: border-box;
+
+  .nav-header h3 {
+    font-family: $font-roboto;
+    font-size: 1.4rem;
+    font-weight: 900;
+    margin: 0 0 20px 10px;
+    color: #333;
+    span { color: var(--accent); }
+  }
+}
+
+.grid-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+// 2. ESTILO DEL BOTÓN (Refinado sin gris)
+.family-card {
+  background: white; 
+  border: 2px solid var(--accent); 
+  padding: 3px; 
+  background-clip: padding-box;
+  /* CAMBIO: Ahora el espacio entre bordes es blanco para máxima limpieza */
+  background-color: white; 
+  
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 100%;
+  outline: none;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.03); // Sombra muy sutil
+
+  .card-content {
+    background: white; 
+    border: 1px solid rgba(0, 0, 0, 0.08); // Borde interno casi imperceptible
+    border-radius: 16px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #333;
+    transition: all 0.3s ease;
+
+    .name {
+      font-family: $font-roboto;
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1.2;
+    }
+
+    .icon-box {
+      width: 50px;
+      height: 50px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      img { 
+        width: 100%; 
+        height: 100%; 
+        object-fit: contain;
+        filter: invert(58%) sepia(87%) saturate(2745%) hue-rotate(345deg) brightness(98%) contrast(92%);
+        transition: filter 0.3s ease;
+      }
+    }
+  }
+
+  // --- ESTADO SELECCIONADO (El anillo se pinta de color) ---
+  &.active {
+    /* Al seleccionar, el espacio entre bordes SÍ se vuelve del color de la línea */
+    background-color: var(--accent); 
+    transform: translateX(8px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+
+    .card-content {
+      background: var(--accent); 
+      color: white; 
+      border-color: rgba(255, 255, 255, 0.4);
+
+      .icon-box img { 
+        filter: brightness(0) invert(1);
+      }
+    }
+  }
+}
+
+// 3. VISTA MÓVIL
+@media (max-width: 1023px) {
+  .family-nav-wrapper {
+    max-width: 100%;
+    padding: 10px;
+  }
+
+  .pc-only { display: none; }
+
+  .grid-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    max-height: 320px; 
+    overflow: hidden;
+    transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &.is-expanded {
+      max-height: 2000px;
+    }
+  }
+
+  .family-card {
+    min-height: 145px;
+    &.active { transform: scale(0.96); }
+
+    .card-content {
+      flex-direction: column;
+      justify-content: center;
+      padding: 8px 5px;
+      gap: 0px;
+
+      .icon-box {
+        width: 80px; // Aún más grande para aprovechar el blanco
+        height: 80px;
+        margin-bottom: -5px;
+      }
+
+      .name {
+        text-align: center;
+        font-size: 0.85rem;
+        padding: 5px;
+      }
+    }
+  }
+
+  .toggle-view-btn {
+    display: block;
+    width: 100%;
+    margin-top: 15px;
+    background: white;
+    color: var(--accent);
+    border: 2px solid var(--accent);
+    padding: 12px;
+    border-radius: 50px;
+    font-family: $font-bebas;
+    font-size: 1.3rem;
+  }
+}

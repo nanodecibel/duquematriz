@@ -1,0 +1,191 @@
+$font-bebas: 'Bebas Neue', sans-serif;
+$font-roboto: 'Roboto', sans-serif;
+
+.projects-page {
+  background-color: #fcfcfc;
+  padding-bottom: 80px;
+
+  .projects-title-banner {
+    background-color: #f26a28;
+    padding: 25px 0;
+    text-align: center;
+    h1 {
+      font-family: $font-bebas;
+      font-size: clamp(2.5rem, 6vw, 3.5rem);
+      color: white;
+      margin: 0;
+    }
+  }
+
+  .container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+  }
+}
+
+.projects-grid {
+  display: grid;
+  gap: 30px;
+  // Responsive: 1 col móvil, 2 col tablet, 3 col desktop
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.project-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+  border-bottom: 8px solid #ccc; // Color dinámico desde el TS
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+
+  .img-container {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .card-content {
+    padding: 25px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    h3 {
+      font-family: $font-roboto;
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    p {
+      font-family: $font-roboto;
+      font-size: 0.95rem;
+      color: #666;
+      line-height: 1.5;
+      margin-bottom: 25px;
+      min-height: 3em; // Mantiene alineados los botones
+    }
+
+    .btn-ver-mas {
+      text-decoration: none;
+      color: #333;
+      border: 2px solid #333;
+      padding: 8px 30px;
+      border-radius: 12px;
+      font-family: $font-roboto;
+      font-weight: bold;
+      transition: all 0.3s;
+
+      &:hover {
+        background-color: #333;
+        color: white;
+      }
+    }
+  }
+}$font-bebas: 'Bebas Neue', sans-serif;
+$font-roboto: 'Roboto', sans-serif;
+
+.projects-page {
+  background-color: #fcfcfc;
+  padding-bottom: 80px;
+
+  .projects-title-banner {
+    background-color: #f26a28;
+    padding: 25px 0;
+    text-align: center;
+    h1 {
+      font-family: $font-bebas;
+      font-size: clamp(2.5rem, 6vw, 3.5rem);
+      color: white;
+      margin: 0;
+    }
+  }
+
+  .container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+  }
+}
+
+.projects-grid {
+  display: grid;
+  gap: 30px;
+  // Responsive: 1 col móvil, 2 col tablet, 3 col desktop
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.project-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+  border-bottom: 8px solid #ccc; // Color dinámico desde el TS
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+
+  .img-container {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .card-content {
+    padding: 25px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    h3 {
+      font-family: $font-roboto;
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    p {
+      font-family: $font-roboto;
+      font-size: 0.95rem;
+      color: #666;
+      line-height: 1.5;
+      margin-bottom: 25px;
+      min-height: 3em; // Mantiene alineados los botones
+    }
+
+    .btn-ver-mas {
+      text-decoration: none;
+      color: #333;
+      border: 2px solid #333;
+      padding: 8px 30px;
+      border-radius: 12px;
+      font-family: $font-roboto;
+      font-weight: bold;
+      transition: all 0.3s;
+
+      &:hover {
+        background-color: #333;
+        color: white;
+      }
+    }
+  }
+}

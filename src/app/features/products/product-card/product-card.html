@@ -1,0 +1,22 @@
+<a [routerLink]="['/products', product.id]" class="banner-product-card" [style.--accent]="accentColor">
+  
+  <div class="line-indicator"></div>
+
+  <div class="image-wrapper">
+    <img [src]="product.image" [alt]="product.name">
+  </div>
+
+  <div class="info-content">
+    <h3 class="product-name">{{ product.name }}</h3>
+    <p class="short-desc">{{ product.desc }}</p>
+  </div>
+
+  <div class="card-footer">
+    <span class="view-more-btn">
+      VER DETALLES
+      <i class="fas fa-arrow-right icon-arrow"></i>
+    </span>
+  </div>
+
+
+</a>

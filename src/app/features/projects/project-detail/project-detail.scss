@@ -1,0 +1,144 @@
+$font-bebas: 'Bebas Neue', sans-serif;
+$font-roboto: 'Roboto', sans-serif;
+
+// Nueva navegación superior unificada
+.back-navigation {
+  margin: 0 auto 2rem auto;
+  
+  .btn-back-nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: transparent;
+    
+    // --- Ajuste de Borde y Cuerpo ---
+    border: 1px solid #e0e0e0; // Borde sutil
+    border-radius: 8px;        // Bordes redondeados consistentes
+    padding: 8px 20px;         // Más espacio interno para que respire
+    
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    i {
+      color: white; 
+      font-size: 1rem;
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+
+    span {
+      font-family: $font-bebas;
+      font-size: 1.1rem;
+      color: white;
+      letter-spacing: 1.5px;
+      transition: color 0.3s ease;
+    }
+
+    &:hover {
+      background-color: #f9f9f9; // Fondo muy sutil al pasar el mouse
+      border-color: #ccc;        // El borde gana fuerza
+      
+      i {
+        transform: translateX(-5px); // Animación de la flecha
+        color: #000;
+      }
+      
+      span {
+        color: #333;
+      }
+    }
+
+    &:active {
+      transform: scale(0.97); // Efecto visual de clic
+      background-color: #f0f0f0;
+    }
+  }
+}
+
+.hero-banner {
+  padding: 60px 20px;
+  text-align: center;
+  color: white;
+  h1 { font-family: $font-bebas; font-size: clamp(2.5rem, 8vw, 4rem); margin: 0; }
+  .line-badge { 
+    display: inline-block; margin-top: 10px; padding: 5px 20px; 
+    background: rgba(255,255,255,0.2); border-radius: 20px; font-family: $font-roboto;
+  }
+}
+
+.main-content {
+  width: 95%; max-width: 1200px; margin: -40px auto 40px;
+}
+
+.content-grid {
+  display: grid; gap: 30px;
+  @media (min-width: 992px) { grid-template-columns: 2fr 1fr; }
+}
+
+.gallery-wrapper {
+  background: white; padding: 15px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  margin-bottom: 30px;
+  .main-img {
+    width: 100%; height: 380px; cursor: pointer;
+    img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+    margin-bottom: 12px;
+  }
+  .thumbs-container {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px;
+    .thumb-img {
+      width: 100%; height: 80px; object-fit: cover; border-radius: 8px; cursor: pointer;
+      &:hover { filter: brightness(0.8); }
+    }
+  }
+}
+
+.text-block {
+  h2 { font-family: $font-bebas; font-size: 2.2rem; color: #333; margin-bottom: 15px; }
+  p { font-family: $font-roboto; line-height: 1.7; color: #555; }
+}
+
+.info-sidebar .sticky-card {
+  position: sticky; top: 100px; background: #f9f9f9; padding: 30px; border-radius: 25px;
+  .info-item {
+    margin-bottom: 15px;
+    label { display: block; font-size: 0.75rem; color: #999; text-transform: uppercase; }
+    span { font-family: $font-roboto; font-size: 1.1rem; font-weight: 500; color: #333; }
+  }
+  .equipos-list {
+    border-top: 1px solid #ddd; margin-top: 20px; padding-top: 20px;
+    h3 { font-family: $font-bebas; font-size: 1.4rem; }
+    ul { list-style: none; padding: 0; li { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-family: $font-roboto; .dot { width: 8px; height: 8px; border-radius: 50%; } } }
+  }
+  .btn-contact { 
+    width: 100%; padding: 14px; border: none; border-radius: 12px; 
+    color: white; font-weight: bold; cursor: pointer; margin-top: 20px;
+    transition: transform 0.2s ease, filter 0.2s ease;
+    &:hover { transform: translateY(-2px); filter: brightness(1.1); }
+    &:active { transform: translateY(0); }
+  }
+  // Se eliminó .btn-back antiguo de aquí
+}
+
+.modal-zoom {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.9); z-index: 1000;
+  display: flex; align-items: center; justify-content: center;
+  .modal-body {
+    position: relative; max-width: 85%; max-height: 80%;
+    .img-full { width: 100%; height: auto; max-height: 80vh; border-radius: 8px; }
+    .counter { color: white; text-align: center; margin-top: 10px; font-family: $font-roboto; }
+  }
+  .nav-btn {
+    position: absolute; top: 50%; background: none; border: none; color: white;
+    font-size: 3rem; cursor: pointer; padding: 20px;
+    &.prev { left: 10px; }
+    &.next { right: 10px; }
+  }
+  .close-icon { position: absolute; top: 20px; right: 30px; color: white; font-size: 3rem; cursor: pointer; }
+}
+
+.not-found {
+  padding: 100px 20px;
+  text-align: center;
+  h2 { font-family: $font-bebas; font-size: 2.5rem; color: #ccc; margin-bottom: 20px; }
+  .btn-back-nav { justify-content: center; width: 100%; }
+}

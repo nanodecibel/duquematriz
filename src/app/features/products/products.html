@@ -1,0 +1,70 @@
+<div class="products-main-container">
+
+    <header class="products-title-banner">
+        <h1>PRODUCTOS</h1>
+    </header>
+
+    <app-line-selector (lineSelected)="onLineSelected($event)"></app-line-selector>
+
+    <!-- ESTADO INICIAL INTERACTIVO -->
+    <section class="welcome-placeholder" *ngIf="!selectedLine">
+        <div class="welcome-card">
+            <div class="icon-pulse-wrapper">
+                <i class="fa-solid fa-boxes-stacked"></i>
+            </div>
+            <h2>Descubre nuestros productos</h2>
+            <p>
+                Selecciona una de nuestras líneas de productos en la parte superior 
+                (Industrial, Comercial o Retail) para explorar las soluciones de ingeniería y 
+                catálogos fotográficos que tenemos diseñados para tu empresa.
+            </p>
+            <div class="guide-arrow">
+                <i class="fa-solid fa-chevron-up"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTENIDO DINÁMICO (Aparece al seleccionar una línea) -->
+    <main class="dynamic-content" *ngIf="selectedLine">
+
+        <!-- LÍNEA INDUSTRIAL (Intacta como hasta ahora) -->
+        <ng-container *ngIf="selectedLine.id === 'industrial'">
+            <app-family-nav 
+                [accentColor]="selectedLine.color" 
+                (familySelected)="onFamilySelected($event)">
+            </app-family-nav>
+
+            <div class="grid-area" #target>
+                <div class="products-list-container" *ngIf="selectedFamily && filteredProducts.length > 0">
+                    <app-product-card 
+                        *ngFor="let prod of filteredProducts" 
+                        [product]="prod" 
+                        [accentColor]="selectedLine.color">
+                    </app-product-card>
+                </div>
+            </div>
+        </ng-container>
+
+        <!-- LÍNEA COMERCIAL (Nueva sección habilitada para familias y subfamilias) -->
+        <ng-container *ngIf="selectedLine.id === 'comercial'">
+            <app-family-nav 
+                [accentColor]="selectedLine.color" 
+                (familySelected)="onFamilySelected($event)">
+            </app-family-nav>
+
+            <div class="grid-area" #target>
+                <!-- Aquí en el siguiente paso renderizaremos las tarjetas horizontales de Subfamilias -->
+            </div>
+        </ng-container>
+
+        <!-- PRÓXIMAMENTE (Únicamente para líneas inactivas como Retail) -->
+        <div *ngIf="selectedLine.id !== 'industrial' && selectedLine.id !== 'comercial'" class="coming-soon-wrapper">
+            <article class="message-card" [style.border-color]="selectedLine.color">
+                <h2 [style.color]="selectedLine.color">LÍNEA {{ selectedLine.name }}</h2>
+                <p>Estamos preparando el catálogo fotográfico y los modelos 3D para esta sección. Muy pronto podrás
+                    conocer todas nuestras soluciones en esta categoría.</p>
+            </article>
+        </div>
+
+    </main>
+</div>

@@ -1,0 +1,43 @@
+<section class="locations-section" [style.backgroundImage]="'linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.75)), url(' + ubicaciones[ciudadActual].bgImage + ')'">
+  <div class="container">
+    
+    <div class="main-title">
+      <img src="https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/home-page/location1.png" alt="Icono Dirección">
+      <h2>Dirección</h2>
+    </div>
+
+    <div class="buttons-grid">
+      <button 
+        (click)="cambiarCiudad('Quito')" 
+        [class.active]="ciudadActual === 'Quito'"
+        class="btn-location">
+        1.ª Transversal N61 - 133 y Bernardo de Legarda<br>Quito - Ecuador
+      </button>
+
+      <button 
+        (click)="cambiarCiudad('Guayaquil')" 
+        [class.active]="ciudadActual === 'Guayaquil'"
+        class="btn-location">
+        Av. Benjamín Carrión, Ed. City Office, Oficina 623<br>Guayaquil - Ecuador
+      </button>
+    </div>
+
+    <div class="map-container">
+      <div class="map-header">
+        <span>{{ ubicaciones[ciudadActual].label }}</span>
+      </div>
+<div class="map-frame">
+  <iframe 
+    [src]="ubicaciones[ciudadActual].mapUrl" 
+    width="100%" 
+    height="450" 
+    style="border:0;" 
+    allowfullscreen="" 
+    loading="lazy" 
+    referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+</div>
+    </div>
+
+  </div>
+</section>

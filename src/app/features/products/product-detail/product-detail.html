@@ -1,0 +1,56 @@
+<div class="product-detail-page" *ngIf="product">
+  
+  <section class="hero-container">
+    
+    <div class="back-navigation">
+      <button class="btn-back" (click)="goBack()">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>VOLVER A PRODUCTOS</span>
+      </button>
+    </div>
+
+    <div class="content-wrapper">
+      
+      <div class="viewer-column">
+        <app-viewer3d 
+          *ngIf="product.viewer3d" 
+          [viewerData]="product.viewer3d">
+        </app-viewer3d>
+
+        <div class="no-3d-placeholder" *ngIf="!product.viewer3d">
+          <div class="placeholder-content">
+            <img [src]="product.image" [alt]="product.name">
+            <p>Visualización 3D no disponible para este modelo</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-column">
+        <app-product-info [product]="product"></app-product-info>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="galleries-section">
+    <app-product-gallery 
+      *ngIf="product.gallery2d && product.gallery2d.length > 0"
+      [title]="'MODELOS Y PLANOS 2D'" 
+      [images]="product.gallery2d">
+    </app-product-gallery>
+
+    <app-product-gallery 
+      *ngIf="product.galleryReal && product.galleryReal.length > 0"
+      [title]="'FOTOGRAFÍAS REALES'" 
+      [images]="product.galleryReal">
+    </app-product-gallery>
+  </section>
+
+</div>
+
+<div class="loading-state" *ngIf="!product">
+  <div class="loader-wrapper">
+    <div class="ndb-spinner"></div>
+    <p>Cargando detalles del producto...</p>
+  </div>
+</div>

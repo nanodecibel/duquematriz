@@ -1,0 +1,64 @@
+<section class="work-section">
+  <div class="work-banner">
+    <div class="container">
+      <h1>TRABAJE CON NOSOTROS</h1>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="quiz-instructions">
+      <p>
+        En <strong>Duquematriz</strong> buscamos talento que comparta nuestra pasión por la excelencia y la innovación. 
+        Para acceder a nuestras vacantes, te invitamos a conocer nuestra trayectoria de 55 años en la sección 
+        <strong>Empresa</strong>. Completa este breve cuestionario para desbloquear el contacto con Recursos Humanos.
+      </p>
+    </div>
+
+    <div class="quiz-card">
+      <div class="quiz-intro" *ngIf="currentStep === 0">
+        <div class="icon-box"><i class="fa-solid fa-dna"></i></div>
+        <h2>¿Tienes el ADN DuqueMatriz?</h2>
+        <p>Demuestra que conoces nuestra historia y valores para enviarnos tu CV.</p>
+        <button class="btn-start" (click)="beginQuiz()">EMPEZAR TEST</button>
+      </div>
+
+      <div class="quiz-body" *ngIf="currentStep === 1">
+        <div class="progress-bar">
+          <div class="progress" [style.width.%]="((currentQuestionIndex + 1) / 3) * 100"></div>
+        </div>
+        <span class="q-count">Pregunta {{currentQuestionIndex + 1}} de 3</span>
+        <h3>{{selectedQuestions[currentQuestionIndex].text}}</h3>
+        
+        <div class="options-grid">
+          <button *ngFor="let opt of selectedQuestions[currentQuestionIndex].options; let i = index" 
+                  (click)="answer(i)">
+            {{opt}}
+          </button>
+        </div>
+      </div>
+
+      <div class="quiz-result success" *ngIf="currentStep === 2">
+        <div class="confetti-icon">🎊</div>
+        <h2>¡Candidato Calificado!</h2>
+        <p>Has demostrado conocer nuestra esencia. Estamos listos para recibir tu perfil:</p>
+        
+        <div class="contact-reveal">
+          <div class="email-box">
+            <i class="fa-solid fa-envelope"></i>
+            <span>rrhh@duquematriz.com.ec</span>
+          </div>
+          <p class="hint">Indica tu área de experiencia y nombre en el asunto del correo.</p>
+          <a href="mailto:rrhh@duquematriz.com.ec?subject=Aplicación Vacante - [Tu Nombre]" class="btn-mail">ENVIAR CV AHORA</a>
+        </div>
+      </div>
+
+      <div class="quiz-result retry" *ngIf="currentStep === 3">
+        <div class="error-icon">🛠️</div>
+        <h2>Casi lo logras...</h2>
+        <p>Necesitas conocer un poco más sobre nuestros 55 años de historia para avanzar.</p>
+        <button class="btn-retry" (click)="startNewQuiz()">REINTENTAR CUESTIONARIO</button>
+        <a routerLink="/empresa" class="read-more">Estudiar sobre DuqueMatriz</a>
+      </div>
+    </div>
+  </div>
+</section>

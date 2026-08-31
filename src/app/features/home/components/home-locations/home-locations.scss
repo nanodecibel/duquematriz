@@ -1,0 +1,151 @@
+@use "sass:color";
+
+$orange-duque: #f26a28;
+$font-bebas: 'Bebas Neue', sans-serif;
+$font-roboto: 'Roboto', sans-serif;
+
+.locations-section {
+  padding: 40px 0 60px 0;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  transition: background-image 0.5s ease-in-out;
+  
+  /* 🔥 CAMBIO 1: Bajamos la opacidad de 0.85 a 0.7 para que pase más luz */
+  /* El filtro 'contrast' y 'brightness' acentuará los blancos de las siluetas */
+  background-color: #000; 
+  background-blend-mode: luminosity; // Ayuda a que las luces blancas resalten sobre el negro
+  filter: contrast(110%) brightness(90%); 
+
+  display: flex;
+  align-items: center;
+
+  .container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+}
+
+.main-title {
+  display: flex;
+  flex-direction: column; // En móvil el icono va arriba del texto
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 40px;
+
+  @media (min-width: 768px) {
+    flex-direction: row; // En PC se mantienen en línea
+    gap: 20px;
+  }
+
+  img { 
+    width: 80px; // Tamaño más equilibrado para el icono del pin
+    @media (min-width: 768px) { width: 100px; }
+  }
+
+  h2 {
+    font-family: $font-bebas;
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    color: white;
+    margin: 0;
+    text-align: center;
+  }
+}
+
+.buttons-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-bottom: 40px;
+
+  @media (min-width: 768px) {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+}
+
+.btn-location {
+  background-color: $orange-duque;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.2); // Sutil borde para definirlo
+  padding: 15px 20px;
+  border-radius: 20px;
+  font-family: $font-roboto;
+  font-weight: 500;
+  font-size: 0.9rem;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  
+  // 🔥 SOMBRA BLANCA (GLOW) CORREGIDA
+  // Usamos una sombra blanca más difuminada y presente
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.25);
+
+  @media (min-width: 768px) {
+    padding: 20px;
+    font-size: 1rem;
+  }
+
+  &:hover, &.active {
+    transform: translateY(-3px);
+    background-color: color.adjust($orange-duque, $lightness: 5%);
+    // Glow más intenso al estar activo/hover
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.5), 0 0 40px rgba(255, 255, 255, 0.2);
+  }
+}
+
+.map-container {
+  max-width: 850px;
+  margin: 0 auto;
+  
+  .map-header {
+    border: 1.5px solid rgba(255, 255, 255, 0.5);
+    border-bottom: none;
+    border-radius: 20px 20px 0 0;
+    display: table; // Se ajusta al ancho del texto
+    padding: 8px 25px;
+    margin: 0 auto; // Centrado en móvil por defecto
+    background: rgba(0, 0, 0, 0.3); // Fondo sutil para legibilidad
+    backdrop-filter: blur(5px);
+    
+    @media (min-width: 768px) {
+      margin-left: 40px; // Alineado a la izquierda en PC como tu diseño
+      padding: 10px 40px;
+    }
+    
+    span {
+      color: white;
+      font-family: $font-roboto;
+      font-size: 1rem;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+  }
+
+  .map-frame {
+    background: white;
+    padding: 8px; // Padding más fino en móvil
+    border-radius: 30px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+    overflow: hidden;
+
+    @media (min-width: 768px) {
+      padding: 12px;
+      border-radius: 40px;
+    }
+
+    iframe, img {
+      width: 100%;
+      height: 300px; // Altura fija menor en móvil
+      border-radius: 22px;
+      border: none;
+
+      @media (min-width: 768px) {
+        height: 450px;
+        border-radius: 28px;
+      }
+    }
+  }
+}

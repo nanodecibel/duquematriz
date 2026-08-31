@@ -1,0 +1,35 @@
+<div class="product-info-card" *ngIf="product">
+  <header class="main-header">
+    <span class="family-tag">{{ product.familyId | uppercase }}</span>
+    <h1><span class="highlight">{{ product.name }}</span></h1>
+  </header>
+
+  <div class="content-section">
+    <p class="main-description">{{ product.desc }}</p>
+  </div>
+
+  <div class="technical-integration" *ngIf="hasSpecs">
+    <div class="section-divider">
+      <span>ESPECIFICACIONES TÉCNICAS</span>
+      <div class="line"></div>
+    </div>
+
+    <div class="specs-list">
+      <div class="spec-row" *ngFor="let spec of product.specs">
+        <span class="spec-label">{{ spec.label }}</span>
+        <span class="spec-value">{{ spec.value }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-details">
+    <div class="detail-pill">
+      <i class="fa-solid fa-palette"></i>
+      <span>Pintura Electrostática</span>
+    </div>
+    <div class="detail-pill">
+      <i class="fa-solid fa-shield-halved"></i>
+      <span>Alta Resistencia</span>
+    </div>
+  </div>
+</div>

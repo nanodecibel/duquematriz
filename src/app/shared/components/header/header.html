@@ -1,0 +1,30 @@
+<header class="main-header">
+  <div class="container">
+    
+    <div class="logo-container">
+      <a routerLink="/" (click)="closeMenu()">
+        <img src="https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/shared-components/header1.png" 
+             alt="Duque Matriz Logo" class="logo">
+      </a>
+    </div>
+
+    <nav class="navbar-pill" [class.mobile-open]="isMenuOpen">
+      <ul class="nav-list">
+        <li class="nav-item"><a routerLink="/company" routerLinkActive="active" (click)="closeMenu()">Empresa</a></li>
+        <li class="nav-item"><a routerLink="/products" routerLinkActive="active" (click)="closeMenu()">Productos</a></li>
+        <li class="nav-item"><a routerLink="/certifications" routerLinkActive="active" (click)="closeMenu()">Certificación</a></li>
+        <li class="nav-item"><a routerLink="/projects" routerLinkActive="active" (click)="closeMenu()">Proyectos</a></li>
+        <li class="nav-item last-item"><a routerLink="/workWithUs" routerLinkActive="active" (click)="closeMenu()">Trabaje con nosotros</a></li>
+      </ul>
+    </nav>
+
+    <button type="button" class="menu-toggle" (click)="toggleMenu()" [class.open]="isMenuOpen">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <div class="menu-overlay" [class.active]="isMenuOpen" (click)="closeMenu()"></div>
+
+  </div>
+</header>

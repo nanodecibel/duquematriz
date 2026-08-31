@@ -1,0 +1,24 @@
+<div class="line-selector-wrapper">
+  <div class="line-grid">
+    <button *ngFor="let line of lines" 
+            class="line-card" 
+            [class.active]="selectedId === line.id"
+            (click)="selectLine(line)"
+            [style.--brand-color]="line.color">
+      
+      <div class="card-bg">
+        <img [src]="line.image" [alt]="line.name">
+        <div class="color-overlay"></div>
+      </div>
+      
+      <div class="content">
+        <div class="label-container">
+          <span class="label">LÍNEA</span>
+        </div>
+        <h2 class="name">{{ line.name }}</h2>
+      </div>
+
+      <div class="active-indicator"></div>
+    </button>
+  </div>
+</div>

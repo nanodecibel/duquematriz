@@ -1,0 +1,60 @@
+<div class="viewer-wrapper" *ngIf="viewerData">
+
+  <div class="canvas-box" [class.is-loaded]="isModelReady">
+
+    <!-- 🔥 key implícita con *ngIf para forzar reconstrucción -->
+    <model-viewer
+      *ngIf="currentSrc"
+      [attr.src]="currentSrc"
+
+      camera-controls
+      auto-rotate
+      rotation-per-second="20deg"
+      shadow-intensity="1.2"
+      environment-image="neutral"
+      exposure="1"
+
+      loading="eager"
+      reveal="auto"
+      interpolation-decay="200"
+      power-preference="high-performance"
+
+      (load)="handleLoad()"
+      (error)="handleError($event)"
+
+      touch-action="pan-y"
+      alt="Visor Industrial Duque Matriz">
+
+      <div slot="poster" class="model-poster">
+        <div class="loader-content">
+          <div class="ndb-spinner"></div>
+          <span class="loading-text">CARGANDO MODELO 3D</span>
+        </div>
+      </div>
+
+    </model-viewer>
+
+  </div>
+
+  <div class="controls-overlay">
+    <div class="switch-card">
+      <div class="toggle-container">
+        <span [class.active]="!showFull">Vacío</span>
+
+        <button
+          class="ndb-switch"
+          (click)="toggleView()"
+          [class.is-on]="showFull"
+          aria-label="Alternar carga">
+
+          <span class="ndb-thumb"></span>
+        </button>
+
+        <span [class.active]="showFull">Con Carga</span>
+      </div>
+
+      <p class="hint">INTERACCIÓN 3D ACTIVA</p>
+    </div>
+  </div>
+
+</div>

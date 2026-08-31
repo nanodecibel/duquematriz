@@ -1,0 +1,33 @@
+<section class="hero-carousel">
+  <div class="carousel-container">
+    <div class="slide" *ngFor="let img of images; let i = index" [class.active]="currentSlide === i">
+      <div class="overlay"></div>
+      <img [src]="img" alt="Duque Matriz Industrial">
+    </div>
+
+    <div class="hero-content">
+      <h1>
+        SOLUCIONES DE
+        <span class="animated-word" [class.fade]="isChanging">
+          {{ words[currentWordIndex] }}
+        </span> <br>
+        <span class="brand-sub">PROFESIONAL</span>
+      </h1>
+      
+<p>
+  Expertos en <strong>racks selectivos</strong> y sistemas de exhibición en Ecuador. 
+  <strong>Optimiza tu espacio</strong> industrial con ingeniería de alta resistencia.
+</p>
+      <div class="hero-actions">
+        <a routerLink="/products" class="btn btn-orange">Ver Productos</a>
+      </div>
+    </div>
+
+    <div class="carousel-dots">
+      <span *ngFor="let dot of images; let i = index" 
+            [class.active]="currentSlide === i"
+            (click)="$event.stopPropagation(); setSlide(i)">
+      </span>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,146 @@
+$orange-duque: #f26a28;
+$dark-grey: #333333;
+$font-bebas: 'Bebas Neue', sans-serif;
+$font-roboto: 'Roboto', sans-serif;
+$transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+.services-section {
+  padding: 12px 0 30px 0; 
+  background-color: #ffffff;
+  position: relative;
+
+  .container {
+    width: 95%;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+}
+
+.services-header {
+  text-align: center;
+  margin-bottom: 30px; 
+  h2 {
+    font-family: $font-bebas;
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    margin-bottom: 10px;
+    span { color: $orange-duque; }
+  }
+  p {
+    font-family: $font-roboto;
+    font-size: 1.1rem;
+    color: #666;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+}
+
+.services-wrapper {
+  display: flex;
+  flex-wrap: wrap; 
+  justify-content: center; 
+  gap: 25px;
+  
+  @media (max-width: 768px) {
+    flex-wrap: nowrap; 
+    justify-content: flex-start;
+    overflow-x: auto; 
+    padding: 20px 10px 40px 10px;
+    scroll-snap-type: x mandatory; 
+    -webkit-overflow-scrolling: touch;
+    
+    &::-webkit-scrollbar { display: none; }
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+.service-card {
+  flex: 0 0 calc(25% - 25px); 
+  min-width: 260px; 
+  background: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12); // Sombra fortalecida pero limpia
+  display: flex;
+  flex-direction: column;
+  transition: $transition;
+  position: relative;
+  overflow: visible; // Importante para que las puntas de la curva se vean
+
+  @media (max-width: 768px) {
+    flex: 0 0 75%; 
+    scroll-snap-align: center;
+  }
+
+  &:hover { 
+    transform: translateY(-5px); 
+  }
+
+  .card-border-top {
+    height: 15px;
+    background-color: $orange-duque;
+    width: 100%;
+    border-radius: 50px 50px 0px 0px; // Curva suave en la parte superior
+    position: relative;
+
+    // Curva de unión izquierda (Cóncava y en punta)
+    &::before {
+      content: "";
+      position: absolute;
+      top: 15px; // Empieza justo debajo de la barra
+      left: 0;
+      width: 20px;
+      height: 20px;
+      background-color: $orange-duque;
+      -webkit-mask-image: radial-gradient(circle 20px at 20px 20px, transparent 98%, black 100%);
+      mask-image: radial-gradient(circle 20px at 20px 20px, transparent 98%, black 100%);
+    }
+
+    // Curva de unión derecha (Cóncava y en punta)
+    &::after {
+      content: "";
+      position: absolute;
+      top: 15px;
+      right: 0;
+      width: 20px;
+      height: 20px;
+      background-color: $orange-duque;
+      -webkit-mask-image: radial-gradient(circle 20px at 0px 20px, transparent 98%, black 100%);
+      mask-image: radial-gradient(circle 20px at 0px 20px, transparent 98%, black 100%);
+    }
+  }
+
+  .card-content {
+    padding: 35px 20px 30px 20px; // Más espacio arriba por las curvas
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-grow: 1;
+
+    h3 {
+      font-family: $font-bebas;
+      font-size: 1.5rem;
+      color: $dark-grey;
+      margin-bottom: 15px;
+      line-height: 1.1;
+      span { color: $orange-duque; display: block; }
+    }
+
+    .icon-container {
+      width: 55px;
+      height: 55px;
+      margin: 10px 0 20px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      img { max-width: 200%; height: auto; }
+    }
+
+    p {
+      font-family: $font-roboto;
+      font-size: 0.95rem;
+      color: #666;
+      line-height: 1.4;
+    }
+  }
+}

@@ -1,0 +1,25 @@
+<div class="family-nav-wrapper" [style.--accent]="accentColor">
+  
+  <header class="nav-header pc-only">
+    <h3>Familias de <span>Productos</span></h3>
+  </header>
+
+  <div class="grid-container" [class.is-expanded]="isExpanded">
+    <button *ngFor="let family of families" 
+            class="family-card" 
+            [class.active]="selectedFamilyId === family.id"
+            (click)="selectFamily(family)">
+      
+      <div class="card-content">
+        <div class="icon-box">
+          <img [src]="family.icon" [alt]="family.name">
+        </div>
+        <span class="name">{{ family.name }}</span>
+      </div>
+    </button>
+  </div>
+
+  <button class="toggle-view-btn mobile-only" (click)="toggleExpand()">
+    <span>{{ isExpanded ? 'Ver menos' : 'Mostrar todas las familias' }}</span>
+  </button>
+</div>

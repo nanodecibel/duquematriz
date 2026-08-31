@@ -1,0 +1,92 @@
+<section class="detail-page" *ngIf="proyecto">
+  <div class="hero-banner" [style.background-color]="proyecto.color">
+    <div class="container">
+      <h1>{{ proyecto.titulo }}</h1>
+      <span class="line-badge">Línea {{ proyecto.linea | titlecase }}</span>
+    </div>
+  </div>
+
+  <div class="container main-content">
+    
+    <div class="back-navigation">
+      <button class="btn-back-nav" (click)="goBack()">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>VOLVER A PROYECTOS</span>
+      </button>
+    </div>
+
+    <div class="content-grid">
+      
+      <div class="description-side">
+        <div class="gallery-wrapper">
+          <div class="main-img" (click)="openModal(0)">
+            <img [src]="proyecto.imagenes[0]" alt="Imagen Principal">
+          </div>
+          <div class="thumbs-container">
+            <ng-container *ngFor="let img of proyecto.imagenes; let i = index">
+              <img *ngIf="i > 0" [src]="img" class="thumb-img" (click)="openModal(i)">
+            </ng-container>
+          </div>
+        </div>
+
+        <div class="text-block">
+          <h2>Sobre el Proyecto</h2>
+          <p>{{ proyecto.descripcionLarga }}</p>
+        </div>
+      </div>
+
+      <aside class="info-sidebar">
+        <div class="sticky-card">
+          <div class="info-item">
+            <label>Ubicación</label>
+            <span>{{ proyecto.ubicacion }}</span>
+          </div>
+          <div class="info-item">
+            <label>Año de Ejecución</label>
+            <span>{{ proyecto.anio }}</span>
+          </div>
+          <div class="info-item">
+            <label>Área Intervenida</label>
+            <span>{{ proyecto.area }}</span>
+          </div>
+
+          <div class="equipos-list">
+            <h3>Equipos Instalados</h3>
+            <ul>
+              <li *ngFor="let equipo of proyecto.equipos">
+                <i class="dot" [style.background-color]="proyecto.color"></i>
+                {{ equipo }}
+              </li>
+            </ul>
+          </div>
+
+          <button (click)="contactarWhatsApp()" class="btn-contact" [style.background-color]="proyecto.color">
+            Cotizar proyecto similar
+          </button>
+          
+          </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<div class="modal-zoom" *ngIf="showModal" (click)="closeModal()">
+  <span class="close-icon">&times;</span>
+  <button class="nav-btn prev" (click)="prevPhoto($event)">&#10094;</button>
+  <div class="modal-body" (click)="$event.stopPropagation()">
+    <img [src]="proyecto.imagenes[currentIndex]" class="img-full">
+    <div class="counter">{{ currentIndex + 1 }} / {{ proyecto.imagenes.length }}</div>
+  </div>
+  <button class="nav-btn next" (click)="nextPhoto($event)">&#10095;</button>
+</div>
+
+<div *ngIf="!proyecto" class="not-found">
+  <div class="container">
+    <h2>Proyecto no encontrado</h2>
+    <button class="btn-back-nav" (click)="goBack()">
+      <i class="fa-solid fa-arrow-left"></i>
+      Regresar a la lista
+    </button>
+  </div>
+</div>

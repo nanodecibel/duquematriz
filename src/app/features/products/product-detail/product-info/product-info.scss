@@ -1,0 +1,129 @@
+$orange-ndb: #f26a28;
+$dark: #1a1a1a;
+$grey-text: #555;
+$bg-specs: #f8f9fa;
+$font-bebas: 'Bebas Neue', sans-serif;
+
+.product-info-card {
+  background: white;
+  padding: 40px;
+  border-radius: 32px;
+  border: 1px solid #efefef;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.main-header {
+  .family-tag {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    color: $orange-ndb;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  h1 {
+    font-family: $font-bebas;
+    font-size: 3.2rem;
+    color: $dark;
+    margin: 0;
+    line-height: 0.9;
+    
+    .highlight { color: $orange-ndb; }
+  }
+}
+
+.main-description {
+  font-family: 'Roboto', sans-serif;
+  font-size: 1.1rem;
+  color: $grey-text;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+
+  span {
+    font-family: $font-bebas;
+    font-size: 1rem;
+    color: #bbb;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+
+  .line {
+    height: 1px;
+    background: #eee;
+    width: 100%;
+  }
+}
+
+.specs-list {
+  background: $bg-specs;
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  .spec-row {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(0,0,0,0.03);
+
+    &:last-child { border: none; padding-bottom: 0; }
+
+    .spec-label {
+      font-family: 'Roboto', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: #777;
+      text-transform: uppercase;
+    }
+
+    .spec-value {
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.9rem;
+      color: $dark;
+      font-weight: 500;
+    }
+  }
+}
+
+.bottom-details {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+
+  .detail-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff5f0;
+    padding: 8px 16px;
+    border-radius: 100px;
+    
+    i { color: $orange-ndb; font-size: 0.9rem; }
+    span {
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: $orange-ndb;
+    }
+  }
+}
+
+// Mobile Optimization
+@media (max-width: 768px) {
+  .product-info-card { padding: 25px; }
+  .main-header h1 { font-size: 2.5rem; }
+}
