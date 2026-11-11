@@ -2,6 +2,11 @@ $font-bebas: 'Bebas Neue', sans-serif;
 $font-roboto: 'Roboto', sans-serif;
 $transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 
+:host {
+  display: block;
+  width: 100%;
+}
+
 .banner-product-card {
   position: relative;
   background: #ffffff;
@@ -19,7 +24,6 @@ $transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
   overflow: hidden;
   transition: $transition-smooth;
 
-  // Barra decorativa izquierda que hereda el color dinámico de la línea
   .line-indicator {
     position: absolute;
     left: 0;
@@ -31,17 +35,17 @@ $transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
   }
 
   &:hover {
-    transform: translateX(5px); // Micro-desplazamiento lateral muy premium
+    transform: translateX(5px);
     border-color: rgba(0, 0, 0, 0.12);
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
     background: linear-gradient(90deg, #ffffff 0%, #fdfdfd 100%);
 
     .line-indicator {
-      width: 12px; // La barra lateral cobra fuerza
+      width: 12px;
     }
 
     .image-wrapper img {
-      transform: scale(1.06) rotate(1deg); // La foto cobra vida
+      transform: scale(1.06) rotate(1deg);
     }
 
     .view-more-btn {
@@ -60,28 +64,32 @@ $transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 
 // Bloque 1: Contenedor de la Imagen
 .image-wrapper {
-  width: 240px;            // Tamaño ideal para PC
-  height: 180px;           
-  flex-shrink: 0;          // Evita que la foto se colapse o deforme
+  width: 240px;
+  height: 180px;
+  max-width: 240px;
+  max-height: 180px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: transparent; // Removido el recuadro gris para que flote limpio
-  padding: 0;              
+  background: transparent;
+  padding: 0;
   overflow: hidden;
 
   img {
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover; // Usa 'cover' o 'contain' según prefieras el encuadre
     transition: $transition-smooth;
   }
 }
 
 // Bloque 2: Contenedor de Textos
 .info-content {
-  flex: 1; // Toma todo el espacio del centro de manera fluida
-  text-align: left; // Lectura natural de izquierda a derecha en PC
+  flex: 1;
+  text-align: left;
 
   .product-name {
     font-family: $font-roboto;
@@ -100,7 +108,7 @@ $transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
     color: #666;
     line-height: 1.5;
     margin: 0;
-    max-width: 600px; // Evita que el texto se estire infinitamente a lo ancho
+    max-width: 600px;
   }
 }
 
@@ -136,10 +144,10 @@ $transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
   }
 }
 
-/* --- SOLUCIÓN RESPONSIVE COMPLETA (BREAKPOINT OPTIMIZADO A 992px) --- */
+/* --- SOLUCIÓN RESPONSIVE COMPLETA --- */
 @media (max-width: 992px) {
   .banner-product-card {
-    flex-direction: column; // Rompe las 3 columnas angostas y se vuelve vertical
+    flex-direction: column;
     align-items: center;
     text-align: center;
     gap: 15px;
@@ -148,14 +156,14 @@ $transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 
     .line-indicator {
       left: 0; right: 0; top: 0;
-      width: auto; height: 4px; // Pasa a ser una discreta línea superior decorativa
+      width: auto; height: 4px;
     }
     
     &:hover {
-      transform: translateY(-5px); // Efecto flotante clásico para cards en vez de lateral
+      transform: translateY(-5px);
       
       .line-indicator {
-        height: 8px; // Crece de grosor hacia abajo
+        height: 8px;
         width: auto;
       }
     }
@@ -163,13 +171,14 @@ $transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 
   .image-wrapper {
     width: 100%;
-    height: 150px; // Altura idónea para que no compita con el texto en el grid móvil
+    max-width: 100%;
+    height: 150px;
     background: transparent;
     padding: 0;
   }
 
   .info-content {
-    text-align: center; // Centrado limpio para lectura cómoda en móviles
+    text-align: center;
     width: 100%;
 
     .product-name {

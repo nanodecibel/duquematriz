@@ -1,7 +1,6 @@
-<div class="gallery-wrapper" *ngIf="images && images.length > 0">
+<div class="gallery-wrapper" *ngIf="displayImages && displayImages.length > 0">
   
   <div class="gallery-header">
-    <div class="ndb-badge">INDUSTRIAL</div>
     <h2>{{ title }}</h2>
     <div class="scroll-hint">DESLIZA O USA LAS FLECHAS <i class="fa-solid fa-arrow-right-long"></i></div>
   </div>
@@ -15,10 +14,10 @@
     <div class="carousel-viewport" #carouselViewport>
       <div class="carousel-track">
         <div class="carousel-item" 
-             *ngFor="let img of images; let i = index"
+             *ngFor="let img of displayImages; let i = index"
              (click)="openLightbox(i)"> 
           <div class="image-card">
-            <img [src]="img" [alt]="title + i" loading="lazy">
+            <img [src]="img" [alt]="title + ' ' + i" loading="lazy">
             <div class="overlay">
               <i class="fa-solid fa-expand"></i>
             </div>
@@ -34,6 +33,7 @@
 
   </div>
 
+  <!-- Lightbox -->
   <div class="lightbox" *ngIf="currentIndex !== null" (click)="closeLightbox()">
     
     <button class="nav-btn prev" (click)="prevPhoto($event)">
@@ -41,9 +41,9 @@
     </button>
 
     <div class="modal-frame" (click)="$event.stopPropagation()">
-      <img [src]="images[currentIndex]" alt="HD View">
+      <img [src]="displayImages[currentIndex]" alt="HD View">
       <button class="close-x" (click)="closeLightbox()">&times;</button>
-      <div class="counter">{{ currentIndex + 1 }} / {{ images.length }}</div>
+      <div class="counter">{{ currentIndex + 1 }} / {{ displayImages.length }}</div>
     </div>
 
     <button class="nav-btn next" (click)="nextPhoto($event)">

@@ -11,9 +11,10 @@ import { Product } from '../../product.model';
 })
 export class ProductInfo {
   @Input() product!: Product;
+  @Input() accentColor: string = '#f26a28';
 
-  // Verificamos si el producto tiene especificaciones para condicionar el diseño
+  // Cambiar this.product?.specs por this.product.specs
   get hasSpecs(): boolean {
-    return !!(this.product?.specs && this.product.specs.length > 0);
+    return !!(this.product.specs && this.product.specs.length > 0);
   }
 }

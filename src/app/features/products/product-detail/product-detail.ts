@@ -3,8 +3,8 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Product } from '../product.model';
 import { INDUSTRIAL_PRODUCTS } from '../industrial-products-data';
+import { COMMERCIAL_PRODUCTS } from '../commercial-products-data';
 
-// Subcomponentes consolidados
 import { Viewer3d } from './viewer3d/viewer3d';
 import { ProductInfo } from './product-info/product-info';
 import { ProductGallery } from './product-gallery/product-gallery';
@@ -12,46 +12,48 @@ import { ProductGallery } from './product-gallery/product-gallery';
 @Component({
   selector: 'app-product-detail',
   standalone: true,
-  imports: [
-    CommonModule,
-    Viewer3d,
-    ProductInfo,
-    ProductGallery
-  ],
+  imports: [CommonModule, Viewer3d, ProductInfo, ProductGallery],
   templateUrl: './product-detail.html',
   styleUrl: './product-detail.scss',
 })
 export class ProductDetail implements OnInit {
-  product: Product | undefined = undefined;
+  product?: Product;
+  accentColor: string = '#f26a28'; // Naranja industrial por defecto
 
   constructor(
     private route: ActivatedRoute,
     private router: Router
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.route.paramMap.subscribe(params => {
       const productId = params.get('id');
-      
-      if (productId) {
-        const foundProduct = INDUSTRIAL_PRODUCTS.find(p => p.id === productId);
 
-        if (foundProduct) {
-          // Mantenemos el spread operator {...} para forzar la detección de cambios 
-          // y que el visor 3D se reinicie correctamente al navegar entre productos
-          this.product = { ...foundProduct };
-        } else {
-          console.warn(`Producto con ID ${productId} no encontrado.`);
-          this.router.navigate(['/products']);
+      if (productId) {
+        // 1. Buscar en la línea industrial
+        const indProduct = INDUSTRIAL_PRODUCTS.find(p => p.id === productId);
+
+        if (indProduct) {
+          this.product = { ...indProduct };
+          this.accentColor = '#f26a28'; // Naranja Industrial
+          return;
         }
+
+        // 2. Buscar en la línea comercial
+        const comProduct = COMMERCIAL_PRODUCTS.find(p => p.id === productId);
+
+        if (comProduct) {
+          this.product = { ...comProduct };
+          this.accentColor = '#1e40af'; // Azul Comercial
+          return;
+        }
+
+        // 3. Si no existe en ninguna línea, redirigir
+        this.router.navigate(['/products']);
       }
     });
   }
 
-  /**
-   * Navega de regreso a la lista de productos.
-   * Usamos el router directamente para evitar errores de carga de dependencias.
-   */
   goBack(): void {
     this.router.navigate(['/products']);
   }

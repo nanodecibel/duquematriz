@@ -27,14 +27,21 @@
     <!-- CONTENIDO DINÁMICO (Aparece al seleccionar una línea) -->
     <main class="dynamic-content" *ngIf="selectedLine">
 
-        <!-- LÍNEA INDUSTRIAL (Intacta como hasta ahora) -->
+        <!-- LÍNEA INDUSTRIAL -->
         <ng-container *ngIf="selectedLine.id === 'industrial'">
             <app-family-nav 
                 [accentColor]="selectedLine.color" 
+                [families]="industrialFamilies"
                 (familySelected)="onFamilySelected($event)">
             </app-family-nav>
 
             <div class="grid-area" #target>
+                <!-- PLACEHOLDER SI NO HA SELECCIONADO FAMILIA -->
+                <div class="select-family-placeholder" *ngIf="!selectedFamily">
+                    <p>Selecciona una familia del menú lateral para ver los productos.</p>
+                </div>
+
+                <!-- LISTA DE PRODUCTOS INDUSTRIALES -->
                 <div class="products-list-container" *ngIf="selectedFamily && filteredProducts.length > 0">
                     <app-product-card 
                         *ngFor="let prod of filteredProducts" 
@@ -45,15 +52,52 @@
             </div>
         </ng-container>
 
-        <!-- LÍNEA COMERCIAL (Nueva sección habilitada para familias y subfamilias) -->
+        <!-- LÍNEA COMERCIAL -->
         <ng-container *ngIf="selectedLine.id === 'comercial'">
             <app-family-nav 
                 [accentColor]="selectedLine.color" 
+                [families]="commercialFamilies"
                 (familySelected)="onFamilySelected($event)">
             </app-family-nav>
 
             <div class="grid-area" #target>
-                <!-- Aquí en el siguiente paso renderizaremos las tarjetas horizontales de Subfamilias -->
+                <!-- PLACEHOLDER SI NO HA SELECCIONADO FAMILIA -->
+                <div class="select-family-placeholder" *ngIf="!selectedFamily">
+                    <p>Selecciona una familia del menú lateral para explorar las subfamilias.</p>
+                </div>
+
+                <!-- LISTA DE SUBFAMILIAS CON DESPLIEGUE IN-PLACE DE PRODUCTOS -->
+                <div class="subfamilies-accordion-container" *ngIf="selectedFamily">
+                    
+                    <div *ngFor="let sub of filteredSubfamilies" class="subfamily-accordion-item">
+                        
+                        <!-- TARJETA DE LA SUBFAMILIA -->
+                        <app-commercial-subfamily-card 
+                            [subfamily]="sub" 
+                            [accentColor]="selectedLine.color"
+                            [isOpen]="selectedSubfamily?.id === sub.id"
+                            (selected)="toggleSubfamily(sub)">
+                        </app-commercial-subfamily-card>
+
+                        <!-- PRODUCTOS DESPLEGADOS DIRECTAMENTE DEBAJO DE LA SUBFAMILIA -->
+                        <div class="expanded-products-wrapper" *ngIf="selectedSubfamily?.id === sub.id">
+                            <div class="expanded-header">
+                                <span>Productos en <strong>{{ sub.name }}</strong>:</span>
+                            </div>
+
+                            <div class="products-list-container">
+                                <app-product-card 
+                                    *ngFor="let prod of filteredCommercialProducts" 
+                                    [product]="prod" 
+                                    [accentColor]="selectedLine.color">
+                                </app-product-card>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
             </div>
         </ng-container>
 

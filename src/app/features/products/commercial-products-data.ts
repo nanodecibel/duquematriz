@@ -1,70 +1,127 @@
-import { Product, Subfamily } from './product.model';
+import { Family, Product, Subfamily } from './product.model';
 
-import { Family } from './product.model';
-
+// 1. FAMILIAS DE LA LÍNEA COMERCIAL
 export const COMMERCIAL_FAMILIES: Family[] = [
   { 
-    id: 'linea-comercial-general', 
-    name: 'Equipamiento Comercial', 
+    id: 'gondolas-exhibicion', 
+    name: 'Góndolas de Exhibición', 
     icon: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/family-nav/estanterias-metalicas.png' 
+  },
+  { 
+    id: 'cajas-counters', 
+    name: 'Cajas y Counters', 
+    icon: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/family-nav/estaciones-de-trabajo.png' 
+  },
+  { 
+    id: 'lockers-servicios', 
+    name: 'Lockers y Servicios', 
+    icon: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/family-nav/accesorios.png' 
+  },
+  { 
+    id: 'equipamiento-tienda', 
+    name: 'Equipamiento de Tienda', 
+    icon: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/family-nav/rack-selectivo-liviano.png' 
+  },
+  { 
+    id: 'vitrinas-exhibidores', 
+    name: 'Vitrinas y Exhibidores', 
+    icon: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/family-nav/rack-cantilever.png' 
   }
 ];
 
-// --- SUBFAMILIAS DE LA LÍNEA COMERCIAL ---
+// 2. SUBFAMILIAS DE LA LÍNEA COMERCIAL (vinculadas por familyId a COMMERCIAL_FAMILIES)
 export const COMMERCIAL_SUBFAMILIES: Subfamily[] = [
+    // Pertenecientes a: Góndolas de Exhibición
     {
-        id: 'gondolas',
-        familyId: 'linea-comercial-general',
-        name: 'Góndolas de Exhibición',
-        desc: 'Sistemas versátiles para optimizar el espacio de venta y la exhibición de productos en locales comerciales.',
+        id: 'sub-gondolas-centrales',
+        familyId: 'gondolas-exhibicion',
+        name: 'Góndolas Centrales y Bilaterales',
+        desc: 'Sistemas versátiles de doble cara para optimizar los pasillos en locales comerciales.',
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/estanter%C3%ADas-metalicas/gallery-real/estanteria7.png'
     },
     {
-        id: 'cajas-y-counters',
-        familyId: 'linea-comercial-general',
-        name: 'Cajas de Pago y Counters',
-        desc: 'Módulos ergonómicos y funcionales diseñados para la atención al cliente y puntos de cobro.',
-        image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/estanter%C3%ADas-metalicas/gallery-real/estanteria8.png'
+        id: 'sub-gondolas-pared',
+        familyId: 'gondolas-exhibicion',
+        name: 'Góndolas Murales y Perimetrales',
+        desc: 'Estructuras modulares de pared para maximizar la capacidad de carga vertical.',
+        image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/estanter%C3%ADas-metalicas/gallery-real/estanteria3.png'
     },
+
+    // Pertenecientes a: Cajas y Counters
     {
-        id: 'almacenamiento-y-servicio',
-        familyId: 'linea-comercial-general',
-        name: 'Lockers y Servicios',
-        desc: 'Soluciones duraderas para el resguardo de pertenencias y organización interna comercial.',
+        id: 'sub-cajas-pago',
+        familyId: 'cajas-counters',
+        name: 'Checkouts y Cajas de Pago',
+        desc: 'Módulos ergonómicos y funcionales diseñados para agilizar la atención y el cobro.',
+        image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/estanter%C3%ADas-metalicas/gallery-real/estanteria6.png'
+    },
+
+    // Pertenecientes a: Lockers y Servicios
+    {
+        id: 'sub-lockers',
+        familyId: 'lockers-servicios',
+        name: 'Lockers y Custodia',
+        desc: 'Soluciones duraderas para resguardo de pertenencias de clientes y personal.',
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/estanter%C3%ADas-metalicas/gallery-real/estanteria1.png'
     },
+
+    // Pertenecientes a: Equipamiento de Tienda
     {
-        id: 'equipamiento-tienda',
-        familyId: 'linea-comercial-general',
-        name: 'Equipamiento de Tienda y Movilidad',
-        desc: 'Fruvers, vitrinas, coches de compra y accesorios para enriquecer la experiencia de compra.',
+        id: 'sub-fruvers',
+        familyId: 'equipamiento-tienda',
+        name: 'Módulos Fruver y Expositores',
+        desc: 'Muebles especializados con inclinación idónea para frutas, verduras y productos frescos.',
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/estanter%C3%ADas-metalicas/gallery-real/estanteria2.png'
+    },
+
+    // Pertenecientes a: Vitrinas y Exhibidores
+    {
+        id: 'sub-vitrinas-vidrio',
+        familyId: 'vitrinas-exhibidores',
+        name: 'Vitrinas de Cristal y Seguridad',
+        desc: 'Exhibidores cerrados con iluminación para artículos de alta gama.',
+        image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/estanter%C3%ADas-metalicas/gallery-real/estanteria4.png'
     }
 ];
 
-// --- PRODUCTOS DE LA LÍNEA COMERCIAL ---
+// 3. PRODUCTOS DE LA LÍNEA COMERCIAL (vinculados por familyId y subfamilyId)
 export const COMMERCIAL_PRODUCTS: Product[] = [
-    // 1. SUBFAMILIA: GÓNDOLAS
     {
         id: 'gondola-bilateral',
-        familyId: 'linea-comercial-general',
-        subfamilyId: 'gondolas',
-        name: 'Góndola Bilateral',
+        familyId: 'gondolas-exhibicion',
+        subfamilyId: 'sub-gondolas-centrales',
+        name: 'Góndola Bilateral Central',
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/estanter%C3%ADas-metalicas/gallery-real/estanteria7.png',
-        desc: 'Exhibidor central de doble cara ideal para pasillos en supermercados y tiendas.',
+        desc: 'Exhibidor central de doble cara ideal para pasillos en supermercados y autoservicios.',
+        viewer3d: {
+            empty: '',
+            full: ''
+        },
+        gallery2d: [],
+        galleryReal: [
+            'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/estanter%C3%ADas-metalicas/gallery-real/estanteria7.png'
+        ],
         specs: [
             { label: 'Altura estándar', value: '1400, 1600, 1800, 2000 [mm]' },
             { label: 'Frente de bandeja', value: '900, 1000, 1200 [mm]' },
-            { label: 'Capacidad por bandeja', value: '70 - 120 [kg]' }
+            { label: 'Capacidad por nivel', value: '70 - 120 [kg]' }
         ]
     },
     {
         id: 'gondola-tope',
-        familyId: 'linea-comercial-general',
-        subfamilyId: 'gondolas',
-        name: 'Góndola Tope',
+        familyId: 'gondolas-exhibicion',
+        subfamilyId: 'sub-gondolas-centrales',
+        name: 'Góndola Cabecera (Tope)',
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/estanter%C3%ADas-metalicas/gallery-real/estanteria8.png',
-        desc: 'Diseñada para ubicarse en los extremos de las góndolas bilaterales captando atención inmediata.',
+        desc: 'Diseñada para ubicarse en los extremos de pasillos captando atención inmediata del cliente.',
+        viewer3d: {
+            empty: '',
+            full: ''
+        },
+        gallery2d: [],
+        galleryReal: [
+            'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/estanter%C3%ADas-metalicas/gallery-real/estanteria8.png'
+        ],
         specs: [
             { label: 'Altura estándar', value: '1400, 1600, 1800 [mm]' },
             { label: 'Ancho de bandeja', value: '700, 900 [mm]' }
@@ -72,122 +129,100 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
     },
     {
         id: 'gondola-de-pared',
-        familyId: 'linea-comercial-general',
-        subfamilyId: 'gondolas',
-        name: 'Góndola de Pared',
+        familyId: 'gondolas-exhibicion',
+        subfamilyId: 'sub-gondolas-pared',
+        name: 'Góndola Perimetral de Pared',
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/estanter%C3%ADas-metalicas/gallery-real/estanteria3.png',
-        desc: 'Estructura modular perimetral para aprovechar al máximo los muros del local.',
+        desc: 'Estructura modular adherida al muro para aprovechar al máximo los límites del local.',
+        viewer3d: {
+            empty: '',
+            full: ''
+        },
+        gallery2d: [],
+        galleryReal: [
+            'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/estanter%C3%ADas-metalicas/gallery-real/estanteria3.png'
+        ],
         specs: [
             { label: 'Altura estándar', value: '1800, 2000, 2200, 2400 [mm]' },
             { label: 'Frente de bandeja', value: '900, 1000, 1200 [mm]' }
         ]
     },
     {
-        id: 'gondola-cuatro-lados',
-        familyId: 'linea-comercial-general',
-        subfamilyId: 'gondolas',
-        name: 'Góndola Cuatro Lados',
-        image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/estanter%C3%ADas-metalicas/gallery-real/estanteria4.png',
-        desc: 'Isla de exhibición 360 grados ideal para destacar productos promocionales.',
-        specs: [
-            { label: 'Dimensiones base', value: '1200 x 1200 [mm]' },
-            { label: 'Altura estándar', value: '1400, 1600 [mm]' }
-        ]
-    },
-    {
-        id: 'gondola-puntera',
-        familyId: 'linea-comercial-general',
-        subfamilyId: 'gondolas',
-        name: 'Góndola Puntera',
-        image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/estanter%C3%ADas-metalicas/gallery-real/estanteria5.png',
-        desc: 'Cabecera promocional de alta visibilidad para áreas de tráfico constante.',
-        specs: [
-            { label: 'Frente de bandeja', value: '800, 900 [mm]' }
-        ]
-    },
-
-    // 2. SUBFAMILIA: CAJAS Y COUNTERS
-    {
         id: 'cajas-de-pago',
-        familyId: 'linea-comercial-general',
-        subfamilyId: 'cajas-y-counters',
-        name: 'Cajas de Pago',
+        familyId: 'cajas-counters',
+        subfamilyId: 'sub-cajas-pago',
+        name: 'Checkout Estándar con Cubierta de Acero',
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/estanter%C3%ADas-metalicas/gallery-real/estanteria6.png',
-        desc: 'Módulos Check-out metálicos con banda transportadora o cubierta plana de acero inoxidable.',
+        desc: 'Módulo Check-out metálico con recubrimiento de acero inoxidable y espacio para terminal punto de venta.',
+        viewer3d: {
+            empty: '',
+            full: ''
+        },
+        gallery2d: [],
+        galleryReal: [
+            'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/estanter%C3%ADas-metalicas/gallery-real/estanteria6.png'
+        ],
         specs: [
             { label: 'Largo total', value: '1500, 1800, 2200 [mm]' },
             { label: 'Acabado', value: 'Pintura electrostática y Acero Inoxidable' }
         ]
     },
     {
-        id: 'counters',
-        familyId: 'linea-comercial-general',
-        subfamilyId: 'cajas-y-counters',
-        name: 'Counters de Atención',
-        image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/estanter%C3%ADas-metalicas/gallery-real/estanteria7.png',
-        desc: 'Mostradores de recepción y servicio al cliente totalmente personalizables.',
-        specs: [
-            { label: 'Configuración', value: 'Recto, en L, o semi-curvo' }
-        ]
-    },
-
-    // 3. SUBFAMILIA: LOCKERS Y SERVICIO
-    {
         id: 'lockers-de-servicios',
-        familyId: 'linea-comercial-general',
-        subfamilyId: 'almacenamiento-y-servicio',
-        name: 'Lockers de Servicios',
+        familyId: 'lockers-servicios',
+        subfamilyId: 'sub-lockers',
+        name: 'Locker Metálico Multi-casillero',
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/estanter%C3%ADas-metalicas/gallery-real/estanteria1.png',
-        desc: 'Casilleros metálicos ventilados para personal o custodia de bolsos de clientes.',
+        desc: 'Casilleros metálicos reforzados con ranuras de ventilación y chapa individual.',
+        viewer3d: {
+            empty: '',
+            full: ''
+        },
+        gallery2d: [],
+        galleryReal: [
+            'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/estanter%C3%ADas-metalicas/gallery-real/estanteria1.png'
+        ],
         specs: [
             { label: 'Compartimentos', value: '2, 3, 4, 6 o 12 casilleros' },
-            { label: 'Cierre', value: 'Chapa con llave o porta-candado' }
+            { label: 'Cierre', value: 'Chapa con llave o portacandado' }
         ]
     },
-
-    // 4. SUBFAMILIA: EQUIPAMIENTO DE TIENDA
     {
         id: 'fruvers',
-        familyId: 'linea-comercial-general',
-        subfamilyId: 'equipamiento-tienda',
-        name: 'Módulos Fruver',
+        familyId: 'equipamiento-tienda',
+        subfamilyId: 'sub-fruvers',
+        name: 'Exhibidor Fruver Central',
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/estanter%C3%ADas-metalicas/gallery-real/estanteria2.png',
-        desc: 'Exhibidores especializados para frutas y verduras con inclinación óptima.',
+        desc: 'Mueble con bandeja inclinada para contenedores plásticos de frutas y vegetales.',
+        viewer3d: {
+            empty: '',
+            full: ''
+        },
+        gallery2d: [],
+        galleryReal: [
+            'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/estanter%C3%ADas-metalicas/gallery-real/estanteria2.png'
+        ],
         specs: [
-            { label: 'Estructura', value: 'Acero con bandejas plásticas o madera tratada' }
+            { label: 'Estructura', value: 'Tubo de acero con recubrimiento anticorrosivo' }
         ]
     },
     {
         id: 'vitrinas',
-        familyId: 'linea-comercial-general',
-        subfamilyId: 'equipamiento-tienda',
-        name: 'Vitrinas Comerciales',
-        image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/estanter%C3%ADas-metalicas/gallery-real/estanteria3.png',
-        desc: 'Exhibidores cerrados con vidrio templado e iluminación integrada para productos de alto valor.',
-        specs: [
-            { label: 'Seguridad', value: 'Chapa de seguridad y cristal templado' }
-        ]
-    },
-    {
-        id: 'coches-de-compra',
-        familyId: 'linea-comercial-general',
-        subfamilyId: 'equipamiento-tienda',
-        name: 'Coches de Compra',
-        image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/estanter%C3%ADas-metalicas/gallery-real/estanteria4.png',
-        desc: 'Carritos metálicos cromados de alta maniobrabilidad y resistencia al uso continuo.',
-        specs: [
-            { label: 'Capacidad', value: '80L, 120L, 180L' }
-        ]
-    },
-    {
-        id: 'accesorios',
-        familyId: 'linea-comercial-general',
-        subfamilyId: 'equipamiento-tienda',
-        name: 'Accesorios y Gancheras',
+        familyId: 'vitrinas-exhibidores',
+        subfamilyId: 'sub-vitrinas-vidrio',
+        name: 'Vitrina Vertical con Vidrio Templado',
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/estanter%C3%ADas-metalicas/gallery-real/estanteria5.png',
-        desc: 'Complementos metálicos para góndolas: ganchos, porta-precios, separadores y mallas.',
+        desc: 'Exhibidor cerrado con cristales templados de seguridad y repisas ajustables.',
+        viewer3d: {
+            empty: '',
+            full: ''
+        },
+        gallery2d: [],
+        galleryReal: [
+            'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/estanter%C3%ADas-metalicas/gallery-real/estanteria5.png'
+        ],
         specs: [
-            { label: 'Compatibilidad', value: 'Sistemas estándar de perforación perimetral' }
+            { label: 'Seguridad', value: 'Chapa de seguridad de cilindro' }
         ]
     }
 ];

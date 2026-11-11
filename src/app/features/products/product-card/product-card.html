@@ -1,22 +1,23 @@
-<a [routerLink]="['/products', product.id]" class="banner-product-card" [style.--accent]="accentColor">
-  
-  <div class="line-indicator"></div>
+<div class="banner-product-card" [style.--accent]="accentColor" (click)="onCardClick($event)">
+    <!-- Indicador de línea vertical -->
+    <div class="line-indicator"></div>
 
-  <div class="image-wrapper">
-    <img [src]="product.image" [alt]="product.name">
-  </div>
+    <!-- Bloque 1: Contenedor de la Imagen -->
+    <div class="image-wrapper">
+        <img [src]="itemData.image" [alt]="itemData.name">
+    </div>
 
-  <div class="info-content">
-    <h3 class="product-name">{{ product.name }}</h3>
-    <p class="short-desc">{{ product.desc }}</p>
-  </div>
+    <!-- Bloque 2: Contenedor de Textos -->
+    <div class="info-content">
+        <h3 class="product-name">{{ itemData.name }}</h3>
+        <p class="short-desc">{{ itemData.desc }}</p>
+    </div>
 
-  <div class="card-footer">
-    <span class="view-more-btn">
-      VER DETALLES
-      <i class="fas fa-arrow-right icon-arrow"></i>
-    </span>
-  </div>
-
-
-</a>
+    <!-- Bloque 3: Contenedor del Botón -->
+    <div class="card-footer">
+        <button class="view-more-btn">
+            <span>{{ actionText }}</span>
+            <i class="fa-solid fa-arrow-right icon-arrow"></i>
+        </button>
+    </div>
+</div>

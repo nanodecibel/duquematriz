@@ -1,10 +1,13 @@
-<div class="product-info-card" *ngIf="product">
+<div class="product-info-card" *ngIf="product" [style.--accent]="accentColor">
   <header class="main-header">
+    <!-- Reemplazar product?.familyId por product.familyId -->
     <span class="family-tag">{{ product.familyId | uppercase }}</span>
+    <!-- Reemplazar product?.name por product.name -->
     <h1><span class="highlight">{{ product.name }}</span></h1>
   </header>
 
   <div class="content-section">
+    <!-- Reemplazar product?.desc por product.desc -->
     <p class="main-description">{{ product.desc }}</p>
   </div>
 

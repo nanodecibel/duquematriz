@@ -105,21 +105,53 @@ $font-roboto: 'Roboto', sans-serif;
 .grid-area {
   flex: 1;
   min-width: 0;
+
+  .back-navigation {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+    animation: fadeIn 0.4s ease;
+
+    .btn-back {
+      background: #ffffff;
+      border: 1px solid #e0e0e0;
+      padding: 8px 16px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-family: $font-roboto;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: #444;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+
+      &:hover {
+        background-color: #f8f8f8;
+        transform: translateX(-3px);
+      }
+    }
+
+    h2 {
+      font-family: $font-bebas;
+      font-size: 2rem;
+      color: #222;
+      margin: 0;
+      letter-spacing: 0.5px;
+    }
+  }
 }
 
 // --- CONTENEDOR DE BANNERS APILADOS UNIFORMES ---
 .products-list-container {
   display: flex;
   flex-direction: column; 
-  gap: 30px;              
+  gap: 20px;              
   width: 100%;
   animation: fadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-
-  @media (max-width: 600px) {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-  }
 }
 
 .coming-soon-wrapper {
@@ -161,4 +193,52 @@ $font-roboto: 'Roboto', sans-serif;
 @keyframes bounceUp {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-10px); }
+}
+
+.select-family-placeholder {
+  padding: 40px;
+  text-align: center;
+  background-color: #fdfdfd;
+  border: 1px dashed #e0e0e0;
+  border-radius: 16px;
+
+  p {
+    font-family: $font-roboto;
+    color: #888;
+    font-size: 1rem;
+    margin: 0;
+  }
+}
+
+.subfamilies-accordion-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.subfamily-accordion-item {
+  width: 100%;
+
+  .expanded-products-wrapper {
+    margin-top: 15px;
+    padding: 20px;
+    background-color: #f9fbfd;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 16px;
+    animation: fadeIn 0.3s ease-out;
+
+    .expanded-header {
+      font-family: $font-roboto;
+      font-size: 0.95rem;
+      color: #555;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #eef2f6;
+
+      strong {
+        color: #111;
+      }
+    }
+  }
 }

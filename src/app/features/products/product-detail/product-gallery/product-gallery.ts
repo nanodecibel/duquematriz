@@ -12,10 +12,22 @@ export class ProductGallery {
   @Input() title: string = '';
   @Input() images: string[] = [];
 
+  // Entradas individuales requeridas por el template de product-detail
+  @Input() gallery2d: string[] = [];
+  @Input() galleryReal: string[] = [];
+
   // Capturamos el viewport de las miniaturas para controlar su scroll horizontal
   @ViewChild('carouselViewport') carouselViewport!: ElementRef<HTMLDivElement>;
 
   currentIndex: number | null = null;
+
+  // Obtiene la lista combinada si 'images' viene vacía
+  get displayImages(): string[] {
+    if (this.images && this.images.length > 0) {
+      return this.images;
+    }
+    return [...(this.gallery2d || []), ...(this.galleryReal || [])];
+  }
 
   // Lógica de scroll para las miniaturas pequeñas
   scrollTrack(direction: 'left' | 'right'): void {
@@ -44,14 +56,14 @@ export class ProductGallery {
   nextPhoto(event: Event): void {
     event.stopPropagation();
     if (this.currentIndex !== null) {
-      this.currentIndex = (this.currentIndex + 1) % this.images.length;
+      this.currentIndex = (this.currentIndex + 1) % this.displayImages.length;
     }
   }
 
   prevPhoto(event: Event): void {
     event.stopPropagation();
     if (this.currentIndex !== null) {
-      this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
+      this.currentIndex = (this.currentIndex - 1 + this.displayImages.length) % this.displayImages.length;
     }
   }
 }
