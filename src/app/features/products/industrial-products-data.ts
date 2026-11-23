@@ -78,8 +78,6 @@ export const INDUSTRIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/rack-selectivo-liviano/gallery2d/rack-liviano6.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/rack-selectivo-liviano/gallery2d/rack-liviano7.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/rack-selectivo-liviano/gallery2d/rack-liviano8.png'
-        
-        
         ],
         galleryReal: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/rack-selectivo-liviano/gallery-real/rack-liviano1.png',

@@ -1,0 +1,38 @@
+<nav class="breadcrumb-bar" aria-label="Ruta de categoría" [style.--accent]="accentColor">
+  
+  <!-- Botón de retroceso rápido de un nivel -->
+  <button type="button" class="btn-back" (click)="onBackClick()">
+    <i class="fa-solid fa-arrow-left"></i>
+    <span>Volver</span>
+  </button>
+
+  <div class="divider"></div>
+
+  <!-- Migas de pan clicables -->
+  <ol class="breadcrumb-trail">
+    <!-- Nivel 0: Familia raíz (ej. Góndolas) -->
+    <li class="crumb-item">
+      <button type="button" class="crumb-link" (click)="onRootClick()">
+        {{ rootFamily.name }}
+      </button>
+    </li>
+
+    <!-- Niveles intermedios y activo (ej. Accesorios / Cercos / Laterales) -->
+    <li class="crumb-item" *ngFor="let item of stack; let i = index; let last = last">
+      <i class="fa-solid fa-chevron-right separator"></i>
+      
+      <button 
+        *ngIf="!last" 
+        type="button" 
+        class="crumb-link" 
+        (click)="onCrumbClick(i)">
+        {{ item.name }}
+      </button>
+
+      <span *ngIf="last" class="crumb-current" aria-current="page">
+        {{ item.name }}
+      </span>
+    </li>
+  </ol>
+
+</nav>

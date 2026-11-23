@@ -32,7 +32,6 @@ $font-roboto: 'Roboto', sans-serif;
   border: 2px solid var(--accent); 
   padding: 3px; 
   background-clip: padding-box;
-  /* CAMBIO: Ahora el espacio entre bordes es blanco para máxima limpieza */
   background-color: white; 
   
   border-radius: 20px;
@@ -40,11 +39,11 @@ $font-roboto: 'Roboto', sans-serif;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   width: 100%;
   outline: none;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.03); // Sombra muy sutil
+  box-shadow: 0 4px 10px rgba(0,0,0,0.03);
 
   .card-content {
     background: white; 
-    border: 1px solid rgba(0, 0, 0, 0.08); // Borde interno casi imperceptible
+    border: 1px solid rgba(0, 0, 0, 0.08);
     border-radius: 16px;
     padding: 10px 12px;
     display: flex;
@@ -58,6 +57,7 @@ $font-roboto: 'Roboto', sans-serif;
       font-weight: 700;
       font-size: 0.95rem;
       line-height: 1.2;
+      text-align: left;
     }
 
     .icon-box {
@@ -68,19 +68,23 @@ $font-roboto: 'Roboto', sans-serif;
       align-items: center;
       justify-content: center;
 
-      img { 
-        width: 100%; 
-        height: 100%; 
-        object-fit: contain;
-        filter: invert(58%) sepia(87%) saturate(2745%) hue-rotate(345deg) brightness(98%) contrast(92%);
-        transition: filter 0.3s ease;
+      .icon-mask {
+        width: 100%;
+        height: 100%;
+        background-color: var(--accent);
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        transition: background-color 0.3s ease;
       }
     }
   }
 
-  // --- ESTADO SELECCIONADO (El anillo se pinta de color) ---
+  // --- ESTADO SELECCIONADO (El anillo y el icono cambian de color) ---
   &.active {
-    /* Al seleccionar, el espacio entre bordes SÍ se vuelve del color de la línea */
     background-color: var(--accent); 
     transform: translateX(8px);
     box-shadow: 0 10px 20px rgba(0,0,0,0.1);
@@ -90,8 +94,8 @@ $font-roboto: 'Roboto', sans-serif;
       color: white; 
       border-color: rgba(255, 255, 255, 0.4);
 
-      .icon-box img { 
-        filter: brightness(0) invert(1);
+      .icon-box .icon-mask { 
+        background-color: #ffffff;
       }
     }
   }
@@ -130,7 +134,7 @@ $font-roboto: 'Roboto', sans-serif;
       gap: 0px;
 
       .icon-box {
-        width: 80px; // Aún más grande para aprovechar el blanco
+        width: 80px;
         height: 80px;
         margin-bottom: -5px;
       }

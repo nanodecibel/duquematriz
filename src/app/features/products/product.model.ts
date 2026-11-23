@@ -35,10 +35,11 @@ export interface Family {
   icon: string;
 }
 
-// NUEVA INTERFAZ: Para manejar las subfamilias (ej. en la Línea Comercial)
+// INTERFAZ JERÁRQUICA: Soporta subfamilias de nivel 1 y subcategorías multinivel (parentId)
 export interface Subfamily {
   id: string;
   familyId: string;
+  parentId?: string; // CAMPO OPCIONAL: Si existe, esta subcategoría cuelga de otra subfamilia
   name: string;
   desc: string;
   image: string; // Imagen para la tarjeta horizontal de la subfamilia

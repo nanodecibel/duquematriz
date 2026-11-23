@@ -12,7 +12,10 @@
       
       <div class="card-content">
         <div class="icon-box">
-          <img [src]="family.icon" [alt]="family.name">
+          <div class="icon-mask"
+               [style.-webkit-mask-image]="'url(' + family.icon + ')'"
+               [style.mask-image]="'url(' + family.icon + ')'">
+          </div>
         </div>
         <span class="name">{{ family.name }}</span>
       </div>
