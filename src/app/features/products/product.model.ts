@@ -1,28 +1,35 @@
+export interface SpecItem {
+  label: string;
+  value: string;
+}
+
+export interface SpecTable {
+  title: string;       // Ej: "Combinaciones Bandejas y Bases (mm)"
+  columns: string[];   // Ej: ["Frente", "Fondo"]
+  rows: string[][];    // Ej: [["570", "250"], ["570", "300"], ...]
+  note?: string;       // Nota opcional al pie de la tabla
+}
+
 export interface Product {
   id: string;
   familyId: string;
-  subfamilyId?: string; // CAMPO OPCIONAL: Para asociar productos a una subfamilia cuando exista
+  subfamilyId?: string;
   name: string;
-  image: string; // Imagen principal para el card
-  desc: string; 
-  
+  image: string;
+  desc: string;
+
   // --- CAMPOS PARA PRODUCT-DETAIL ---
-  
-  // Switch de imágenes 3D (o 360°)
   viewer3d?: {
-    empty: string; // URL de la versión vacía
-    full: string;  // URL de la versión en uso/con carga
+    empty: string;
+    full: string;
   };
 
-  // Carruseles de imágenes
-  gallery2d?: string[];    // Array de URLs para modelos/planos
-  galleryReal?: string[];  // Array de URLs para fotos reales instaladas
+  gallery2d?: string[];
+  galleryReal?: string[];
 
-  // Ficha técnica opcional (Solo para algunos productos)
-  specs?: {
-    label: string;  // Ej: "Altura Máxima"
-    value: string;  // Ej: "12 metros"
-  }[];
+  // Ficha técnica opcional
+  specs?: SpecItem[];
+  specTables?: SpecTable[]; // NUEVO: Tablas desplegables para combinaciones extensas
 
   // Información extendida de producto
   longDesc?: string;
@@ -35,12 +42,11 @@ export interface Family {
   icon: string;
 }
 
-// INTERFAZ JERÁRQUICA: Soporta subfamilias de nivel 1 y subcategorías multinivel (parentId)
 export interface Subfamily {
   id: string;
   familyId: string;
-  parentId?: string; // CAMPO OPCIONAL: Si existe, esta subcategoría cuelga de otra subfamilia
+  parentId?: string;
   name: string;
   desc: string;
-  image: string; // Imagen para la tarjeta horizontal de la subfamilia
+  image: string;
 }

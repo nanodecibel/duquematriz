@@ -178,8 +178,10 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         name: 'Cerco Lateral Varilla',
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/cercos/lateral-varilla/gallery2d/lateralVarilla1.png',
         desc: 'Tope lateral fabricado en varilla de acero de alta resistencia diseñado para contener productos en los extremos de la bandeja sin restar visibilidad ni iluminación.',
-        viewer3d: { empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/cercos/lateral-varilla/viewer3d/Cerco_lateral_varilla_GBL_comp.glb',
-             full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/cercos/lateral-varilla/viewer3d/Cerco_lateral_varilla_GBL_comp.glb' },
+        viewer3d: {
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/cercos/lateral-varilla/viewer3d/Cerco_lateral_varilla_GBL_comp.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/cercos/lateral-varilla/viewer3d/Cerco_lateral_varilla_GBL_comp.glb'
+        },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/cercos/lateral-varilla/gallery2d/lateralVarilla1.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/cercos/lateral-varilla/gallery2d/lateralVarilla2.png',
@@ -190,7 +192,10 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/cercos/lateral-varilla/gallery2d/lateralVarilla7.png'
         ],
         galleryReal: [],
-        specs: []
+        specs: [
+            { label: 'Medidas Disponibles de Fondo', value: '250, 300, 350, 400, 450 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ]
     },
     {
         id: 'cerco-lateral-plancha',
@@ -199,8 +204,10 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         name: 'Cerco Lateral Plancha',
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/cercos/lateral-plancha/gallery2d/plancha1.png',
         desc: 'Panel lateral sólido fabricado en plancha metálica de alta durabilidad, ideal para delimitar secciones y evitar el deslizamiento de artículos en los extremos de la bandeja.',
-        viewer3d: { empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/cercos/lateral-plancha/viewer3d/Cerco_lateral_plancha_GBL_comp.glb',
-             full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/cercos/lateral-plancha/viewer3d/Cerco_lateral_plancha_GBL_comp.glb' },
+        viewer3d: {
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/cercos/lateral-plancha/viewer3d/Cerco_lateral_plancha_GBL_comp.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/cercos/lateral-plancha/viewer3d/Cerco_lateral_plancha_GBL_comp.glb'
+        },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/cercos/lateral-plancha/gallery2d/plancha1.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/cercos/lateral-plancha/gallery2d/plancha2.png',
@@ -211,7 +218,10 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/cercos/lateral-plancha/gallery2d/plancha7.png'  
         ],
         galleryReal: [],
-        specs: []
+        specs: [
+            { label: 'Medidas Disponibles de Fondo', value: '250, 300, 350, 400, 450 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ]
     },
     {
         id: 'cerco-frontal-varilla',
@@ -220,8 +230,10 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         name: 'Cerco Frontal Varilla',
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/cercos/frontal-varilla/gallery2d/varilla1.png',
         desc: 'Barrera frontal de varilla metálica que asegura la mercancía en el borde delantero de la bandeja, permitiendo una lectura clara de etiquetas y precios.',
-        viewer3d: { empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/cercos/frontal-varilla/viewer3d/Cerco_frontal_varilla_GBL_comp.glb',
-             full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/cercos/frontal-varilla/viewer3d/Cerco_frontal_varilla_GBL_comp.glb' },
+        viewer3d: {
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/cercos/frontal-varilla/viewer3d/Cerco_frontal_varilla_GBL_comp.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/cercos/frontal-varilla/viewer3d/Cerco_frontal_varilla_GBL_comp.glb'
+        },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/cercos/frontal-varilla/gallery2d/varilla1.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/cercos/frontal-varilla/gallery2d/varilla2.png',
@@ -232,7 +244,10 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/cercos/frontal-varilla/gallery2d/varilla7.png'
         ],
         galleryReal: [],
-        specs: []
+        specs: [
+            { label: 'Medidas Disponibles de Frente', value: '570, 855, 955, 1220 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ]
     },
     {
         id: 'cerco-frontal-plancha',
@@ -241,8 +256,10 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         name: 'Cerco Frontal Plancha',
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/cercos/frontal-plancha/gallery2d/plancha2.png',
         desc: 'Tope frontal en plancha de acero plegada que brinda máxima retención y un acabado limpio para mercancía apilada o en envases delicados.',
-        viewer3d: { empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/cercos/frontal-plancha/viewer3d/Cerco_frontal_plancha_GBL_comp.glb',
-             full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/cercos/frontal-plancha/viewer3d/Cerco_frontal_plancha_GBL_comp.glb' },
+        viewer3d: {
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/cercos/frontal-plancha/viewer3d/Cerco_frontal_plancha_GBL_comp.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/cercos/frontal-plancha/viewer3d/Cerco_frontal_plancha_GBL_comp.glb'
+        },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/cercos/frontal-plancha/gallery2d/plancha1.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/cercos/frontal-plancha/gallery2d/plancha2.png',
@@ -253,17 +270,22 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/cercos/frontal-plancha/gallery2d/plancha7.png'
         ],
         galleryReal: [],
-        specs: []
+        specs: [
+            { label: 'Medidas Disponibles de Frente', value: '570, 855, 955, 1220 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ]
     },
-    {
+{
         id: 'gancho-simple-barra',
         familyId: 'gondolas',
         subfamilyId: 'gancho-simple',
         name: 'Gancho Simple Para Barra',
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-simple/barra/gallery2d/barra1.png',
         desc: 'Gancho simple fabricado en varilla de acero de alta resistencia con platina superior doblada tipo gancho en U para montaje directo sobre barras rectangulares de góndola. Cuenta con extremo frontal ligeramente elevado que asegura los productos empacados y facilita su reposición rápida.',
-        viewer3d: { empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-simple/barra/viewer3d/Gancho_simple_barra_GBL_comp.glb',
-             full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-simple/barra/viewer3d/Gancho_simple_barra_GBL_comp.glb' },
+        viewer3d: {
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-simple/barra/viewer3d/Gancho_simple_barra_GBL_comp.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-simple/barra/viewer3d/Gancho_simple_barra_GBL_comp.glb'
+        },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-simple/barra/gallery2d/barra1.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-simple/barra/gallery2d/barra2.png',
@@ -274,7 +296,10 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-simple/barra/gallery2d/barra7.png'
         ],
         galleryReal: [],
-        specs: []
+        specs: [
+            { label: 'Medidas Disponibles de Largo', value: '200, 250, 300, 350, 400 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ]
     },
     {
         id: 'gancho-simple-ranurado',
@@ -283,8 +308,10 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         name: 'Gancho Simple Ranurado',
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-simple/ranurado/gallery2d/ranurado1.png',
         desc: 'Gancho simple de acero de alta resistencia con platina posterior angulada diseñada para encajar de forma firme en paneles ranurados (slatwall). Incorpora varilla con punta elevada para evitar deslizamientos y mantener la exhibición ordenada en muros y góndolas ranuradas.',
-        viewer3d: { empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-simple/ranurado/viewer3d/Gancho_simple_ranurado_GBL_comp.glb',
-             full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-simple/ranurado/viewer3d/Gancho_simple_ranurado_GBL_comp.glb' },
+        viewer3d: {
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-simple/ranurado/viewer3d/Gancho_simple_ranurado_GBL_comp.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-simple/ranurado/viewer3d/Gancho_simple_ranurado_GBL_comp.glb'
+        },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-simple/ranurado/gallery2d/ranurado1.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-simple/ranurado/gallery2d/ranurado2.png',
@@ -295,7 +322,10 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-simple/ranurado/gallery2d/ranurado7.png'
         ],
         galleryReal: [],
-        specs: []
+        specs: [
+            { label: 'Medidas Disponibles de Largo', value: '200, 250, 300, 350, 400 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ]
     },
     {
         id: 'gancho-simple-perforado',
@@ -304,8 +334,10 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         name: 'Gancho Simple Perforado',
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-simple/perforado/gallery2d/perforado1.png',
         desc: 'Gancho simple fabricado en varilla de acero de alta resistencia con doble patilla superior en forma de U y tope inferior de apoyo para tableros o fondos metálicos perforados. Su sistema de doble anclaje evita que el gancho gire o se desprenda al retirar los productos.',
-        viewer3d: { empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-simple/perforado/viewer3d/Gancho_simple_perforado_GBL_comp.glb',
-             full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-simple/perforado/viewer3d/Gancho_simple_perforado_GBL_comp.glb' },
+        viewer3d: {
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-simple/perforado/viewer3d/Gancho_simple_perforado_GBL_comp.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-simple/perforado/viewer3d/Gancho_simple_perforado_GBL_comp.glb'
+        },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-simple/perforado/gallery2d/perforado1.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-simple/perforado/gallery2d/perforado2.png',
@@ -316,7 +348,10 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-simple/perforado/gallery2d/perforado7.png'
         ],
         galleryReal: [],
-        specs: []
+        specs: [
+            { label: 'Medidas Disponibles de Largo', value: '200, 250, 300, 350, 400 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ]
     },
     {
         id: 'gancho-doble-barra',
@@ -325,8 +360,10 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         name: 'Gancho Doble Para Barra',
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-doble/barra/gallery2d/barra1.png',
         desc: 'Gancho doble fabricado en acero de alta resistencia con acople superior en U para barras rectangulares de góndola. Combina una varilla inferior con punta elevada para colgar mercadería y una varilla superior con barra transversal en T ideal para portaetiquetas o identificación de precios.',
-        viewer3d: { empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-doble/barra/viewer3d/Gancho_doble_barra_GBL_comp.glb',
-             full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-doble/barra/viewer3d/Gancho_doble_barra_GBL_comp.glb' },
+        viewer3d: {
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-doble/barra/viewer3d/Gancho_doble_barra_GBL_comp.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-doble/barra/viewer3d/Gancho_doble_barra_GBL_comp.glb'
+        },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-doble/barra/gallery2d/barra1.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-doble/barra/gallery2d/barra2.png',
@@ -337,7 +374,10 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-doble/barra/gallery2d/barra7.png'
         ],
         galleryReal: [],
-        specs: []
+        specs: [
+            { label: 'Medidas Disponibles de Largo', value: '200, 250, 300, 350, 400 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ]
     },
     {
         id: 'gancho-doble-ranurado',
@@ -346,8 +386,10 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         name: 'Gancho Doble Ranurado',
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-doble/ranurado/gallery2d/ranurado1.png',
         desc: 'Gancho doble de acero de alta resistencia con platina posterior de enganche directo para paneles ranurados (slatwall). Su estructura de doble varilla soporta mayor peso sin flexionarse e incluye barra frontal en T en el nivel superior para exhibir precios o códigos de producto.',
-        viewer3d: { empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-doble/ranurado/viewer3d/Gancho_doble_ranurado_GBL_comp.glb',
-             full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-doble/ranurado/viewer3d/Gancho_doble_ranurado_GBL_comp.glb' },
+        viewer3d: {
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-doble/ranurado/viewer3d/Gancho_doble_ranurado_GBL_comp.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-doble/ranurado/viewer3d/Gancho_doble_ranurado_GBL_comp.glb'
+        },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-doble/ranurado/gallery2d/ranurado1.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-doble/ranurado/gallery2d/ranurado2.png',
@@ -358,7 +400,10 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-doble/ranurado/gallery2d/ranurado7.png'
         ],
         galleryReal: [],
-        specs: []
+        specs: [
+            { label: 'Medidas Disponibles de Largo', value: '200, 250, 300, 350, 400 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ]
     },
     {
         id: 'gancho-doble-perforado',
@@ -367,8 +412,10 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         name: 'Gancho Doble Perforado',
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-doble/perforado/gallery2d/perforado1.png',
         desc: 'Gancho doble fabricado en acero de alta resistencia con doble pin superior de inserción y apoyo inferior para paneles o respaldos perforados. Ofrece máxima firmeza contra movimientos laterales y cuenta con barra transversal frontal en la varilla superior para portaprecios.',
-        viewer3d: { empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-doble/perforado/viewer3d/Gancho_doble_perforado_GBL_comp.glb',
-             full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-doble/perforado/viewer3d/Gancho_doble_perforado_GBL_comp.glb' },
+        viewer3d: {
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-doble/perforado/viewer3d/Gancho_doble_perforado_GBL_comp.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-doble/perforado/viewer3d/Gancho_doble_perforado_GBL_comp.glb'
+        },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-doble/perforado/gallery2d/perforado1.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-doble/perforado/gallery2d/perforado2.png',
@@ -379,7 +426,10 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/ganchos/gancho-doble/perforado/gallery2d/perforado7.png'
         ],
         galleryReal: [],
-        specs: []
+        specs: [
+            { label: 'Medidas Disponibles de Largo', value: '200, 250, 300, 350, 400 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ]
     },
     {
         id: 'bandeja-libros-varilla',
@@ -388,8 +438,10 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         name: 'Bandeja Para Libros Varilla',
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/bandejas/bandeja-libros-varilla/gallery2d/varilla1.png',
         desc: 'Bandeja exhibidora escalonada fabricada en varilla de acero de alta resistencia con soportes laterales de enganche directo a la góndola. Su estructura abierta tipo rejilla aporta ligereza visual, evita la acumulación de polvo y permite exhibir libros, revistas o catálogos en varios niveles de altura con total visibilidad.',
-        viewer3d: { empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/bandejas/bandeja-libros-varilla/viewer3d/Bandeja_para_libros_con_varilla_GBL_comp.glb',
-             full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/bandejas/bandeja-libros-varilla/viewer3d/Bandeja_para_libros_con_varilla_GBL_comp.glb' },
+        viewer3d: {
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/bandejas/bandeja-libros-varilla/viewer3d/Bandeja_para_libros_con_varilla_GBL_comp.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/bandejas/bandeja-libros-varilla/viewer3d/Bandeja_para_libros_con_varilla_GBL_comp.glb'
+        },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/bandejas/bandeja-libros-varilla/gallery2d/varilla1.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/bandejas/bandeja-libros-varilla/gallery2d/varilla2.png',
@@ -400,7 +452,31 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/bandejas/bandeja-libros-varilla/gallery2d/varilla7.png'
         ],
         galleryReal: [],
-        specs: []
+        specs: [
+            { label: 'Medidas Disponibles de Frente', value: '570, 855, 955, 1220 [mm]' },
+            { label: 'Medidas Disponibles de Fondo', value: '350, 400, 450 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ],
+        specTables: [
+            {
+                title: 'Combinaciones Disponibles (Frente × Fondo)',
+                columns: ['Frente [mm]', 'Fondo [mm]'],
+                rows: [
+                    ['570', '350'],
+                    ['570', '400'],
+                    ['570', '450'],
+                    ['855', '350'],
+                    ['855', '400'],
+                    ['855', '450'],
+                    ['955', '350'],
+                    ['955', '400'],
+                    ['955', '450'],
+                    ['1220', '350'],
+                    ['1220', '400'],
+                    ['1220', '450']
+                ]
+            }
+        ]
     },
     {
         id: 'bandeja-libros-plancha',
@@ -409,8 +485,10 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         name: 'Bandeja Para Libros Plancha',
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/bandejas/bandeja-libros-plancha/gallery2d/plancha1.png',
         desc: 'Bandeja exhibidora escalonada fabricada en plancha de acero plegada de alta resistencia con costados laterales de anclaje rápido. Sus peldaños sólidos brindan un soporte continuo y firme para libros pesados, carpetas o revistas de gran formato, manteniendo las portadas perfectamente alineadas.',
-        viewer3d: { empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/bandejas/bandeja-libros-plancha/viewer3d/Bandeja_para_libros_plancha_GBL_comp.glb',
-             full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/bandejas/bandeja-libros-plancha/viewer3d/Bandeja_para_libros_plancha_GBL_comp.glb' },
+        viewer3d: {
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/bandejas/bandeja-libros-plancha/viewer3d/Bandeja_para_libros_plancha_GBL_comp.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/bandejas/bandeja-libros-plancha/viewer3d/Bandeja_para_libros_plancha_GBL_comp.glb'
+        },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/bandejas/bandeja-libros-plancha/gallery2d/plancha1.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/bandejas/bandeja-libros-plancha/gallery2d/plancha2.png',
@@ -421,7 +499,31 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/bandejas/bandeja-libros-plancha/gallery2d/plancha7.png'
         ],
         galleryReal: [],
-        specs: []
+        specs: [
+            { label: 'Medidas Disponibles de Frente', value: '570, 855, 955, 1220 [mm]' },
+            { label: 'Medidas Disponibles de Fondo', value: '350, 400, 450 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ],
+        specTables: [
+            {
+                title: 'Combinaciones Disponibles (Frente × Fondo)',
+                columns: ['Frente [mm]', 'Fondo [mm]'],
+                rows: [
+                    ['570', '350'],
+                    ['570', '400'],
+                    ['570', '450'],
+                    ['855', '350'],
+                    ['855', '400'],
+                    ['855', '450'],
+                    ['955', '350'],
+                    ['955', '400'],
+                    ['955', '450'],
+                    ['1220', '350'],
+                    ['1220', '400'],
+                    ['1220', '450']
+                ]
+            }
+        ]
     },
     {
         id: 'bandeja-con-divisiones',
@@ -430,8 +532,10 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         name: 'Bandeja Con Divisiones',
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/bandejas/bandeja-divisiones/gallery2d/divisiones1.png',
         desc: 'Bandeja metálica fabricada en plancha de acero de alta resistencia con múltiples ranuras internas y separadores ajustables. Permite crear compartimentos a medida para clasificar mercadería pequeña, papelería, accesorios o productos variados de forma ordenada y sin que se mezclen en la góndola.',
-        viewer3d: { empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/bandejas/bandeja-divisiones/viewer3d/Bandeja_con_divisiones_GBL_comp.glb',
-             full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/bandejas/bandeja-divisiones/viewer3d/Bandeja_con_divisiones_GBL_comp.glb' },
+        viewer3d: {
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/bandejas/bandeja-divisiones/viewer3d/Bandeja_con_divisiones_GBL_comp.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/bandejas/bandeja-divisiones/viewer3d/Bandeja_con_divisiones_GBL_comp.glb'
+        },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/bandejas/bandeja-divisiones/gallery2d/divisiones1.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/bandejas/bandeja-divisiones/gallery2d/divisiones2.png',
@@ -442,7 +546,31 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/bandejas/bandeja-divisiones/gallery2d/divisiones7.png'
         ],
         galleryReal: [],
-        specs: []
+        specs: [
+            { label: 'Medidas Disponibles de Frente', value: '570, 855, 955, 1220 [mm]' },
+            { label: 'Medidas Disponibles de Fondo', value: '350, 400, 450 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ],
+        specTables: [
+            {
+                title: 'Combinaciones Disponibles (Frente × Fondo)',
+                columns: ['Frente [mm]', 'Fondo [mm]'],
+                rows: [
+                    ['570', '350'],
+                    ['570', '400'],
+                    ['570', '450'],
+                    ['855', '350'],
+                    ['855', '400'],
+                    ['855', '450'],
+                    ['955', '350'],
+                    ['955', '400'],
+                    ['955', '450'],
+                    ['1220', '350'],
+                    ['1220', '400'],
+                    ['1220', '450']
+                ]
+            }
+        ]
     },
     {
         id: 'soporte-balones',
@@ -486,15 +614,17 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         galleryReal: [],
         specs: []
     },
-    {
+{
         id: 'blister-para-ganchos',
         familyId: 'gondolas',
         subfamilyId: 'portaprecios',
         name: 'Blister Para Ganchos',
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/portaprecios/blister-para-ganchos/gallery2d/blister1.png',
         desc: 'Porta-etiqueta individual fabricado en PVC con clip superior cilíndrico de sujeción a presión para varillas de ganchos dobles y frontal transparente de fácil inserción. Permite exhibir precios, códigos de barras y descripciones de forma nítida, ordenada y protegida frente al manejo diario en tienda.',
-        viewer3d: { empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/portaprecios/blister-para-ganchos/viewer3d/Blisters_para_ganchos_GBL_comp.glb',
-             full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/portaprecios/blister-para-ganchos/viewer3d/Blisters_para_ganchos_GBL_comp.glb' },
+        viewer3d: {
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/portaprecios/blister-para-ganchos/viewer3d/Blisters_para_ganchos_GBL_comp.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/portaprecios/blister-para-ganchos/viewer3d/Blisters_para_ganchos_GBL_comp.glb'
+        },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/portaprecios/blister-para-ganchos/gallery2d/blister1.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/portaprecios/blister-para-ganchos/gallery2d/blister2.png',
@@ -505,17 +635,22 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/portaprecios/blister-para-ganchos/gallery2d/blister7.png'
         ],
         galleryReal: [],
-        specs: []
+        specs: [
+            { label: 'Medidas Generales (Frente × Alto)', value: '70 × 43 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ]
     },
-    {
+{
         id: 'flejes-para-bandejas',
         familyId: 'gondolas',
         subfamilyId: 'portaprecios',
         name: 'Flejes Para Bandejas',
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/portaprecios/flejes-para-bandejas/gallery2d/fleje1.png',
         desc: 'Perfil continuo fabricado en PVC de alta resistencia con visor frontal transparente y canal posterior de fijación para el borde delantero de bandejas y repisas. Facilita el deslizamiento, cambio rápido y lectura uniforme de etiquetas de precio y códigos de barra a lo largo de toda la góndola.',
-        viewer3d: { empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/portaprecios/flejes-para-bandejas/viewer3d/Flejes_para_bandeja_GBL_comp.glb',
-             full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/portaprecios/flejes-para-bandejas/viewer3d/Flejes_para_bandeja_GBL_comp.glb' },
+        viewer3d: {
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/portaprecios/flejes-para-bandejas/viewer3d/Flejes_para_bandeja_GBL_comp.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/portaprecios/flejes-para-bandejas/viewer3d/Flejes_para_bandeja_GBL_comp.glb'
+        },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/portaprecios/flejes-para-bandejas/gallery2d/fleje1.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/portaprecios/flejes-para-bandejas/gallery2d/fleje2.png',
@@ -526,7 +661,10 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/portaprecios/flejes-para-bandejas/gallery2d/fleje7.png'
         ],
         galleryReal: [],
-        specs: []
+        specs: [
+            { label: 'Medidas Disponibles de Frente', value: '570, 855, 955, 1220 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ]
     },
     {
         id: 'portarotulos-iluminado',
@@ -535,8 +673,10 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         name: 'Porta-Rótulos Iluminado',
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/portarotulos/iluminado/gallery2d/iluminado1.png',
         desc: 'Caja de luz superior fabricada en estructura metálica de acero con panel frontal translúcido para gráfica publicitaria, soportes laterales de enganche a la góndola y cable de alimentación eléctrica integrado. Proporciona retroiluminación uniforme de alto impacto visual para resaltar secciones, marcas o promociones clave en el punto de venta.',
-        viewer3d: { empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/portarotulos/iluminado/viewer3d/Portarotulo_con_iluminacion_GBL_comp.glb',
-             full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/portarotulos/iluminado/viewer3d/Portarotulo_con_iluminacion_GBL_comp.glb' },
+        viewer3d: {
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/portarotulos/iluminado/viewer3d/Portarotulo_con_iluminacion_GBL_comp.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/portarotulos/iluminado/viewer3d/Portarotulo_con_iluminacion_GBL_comp.glb'
+        },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/portarotulos/iluminado/gallery2d/iluminado1.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/portarotulos/iluminado/gallery2d/iluminado2.png',
@@ -547,7 +687,11 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/portarotulos/iluminado/gallery2d/iluminado7.png'
         ],
         galleryReal: [],
-        specs: []
+        specs: [
+            { label: 'Medidas Disponibles de Frente', value: '570, 855, 955, 1220 [mm]' },
+            { label: 'Medida de Altura', value: '200 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ]
     },
     {
         id: 'portarotulos-sin-iluminacion',
@@ -556,8 +700,10 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         name: 'Porta-Rótulos Sin Iluminación',
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/portarotulos/sin-iluminacion/gallery2d/sin-iluminacion1.png',
         desc: 'Cenefa metálica superior fabricada en plancha de acero plegada con rieles de sujeción superior e inferior para gráfica intercambiable y brazos laterales de fijación rápida a la góndola. Ofrece una solución limpia, duradera y de fácil actualización para señalizar pasillos, categorías y publicidad sin requerir conexión eléctrica.',
-        viewer3d: { empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/portarotulos/sin-iluminacion/viewer3d/Portarotulo_sin_iluminacion_GBL_comp.glb',
-             full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/portarotulos/sin-iluminacion/viewer3d/Portarotulo_sin_iluminacion_GBL_comp.glb' },
+        viewer3d: {
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/portarotulos/sin-iluminacion/viewer3d/Portarotulo_sin_iluminacion_GBL_comp.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/portarotulos/sin-iluminacion/viewer3d/Portarotulo_sin_iluminacion_GBL_comp.glb'
+        },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/portarotulos/sin-iluminacion/gallery2d/sin-iluminacion1.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/portarotulos/sin-iluminacion/gallery2d/sin-iluminacion2.png',
@@ -568,7 +714,11 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/portarotulos/sin-iluminacion/gallery2d/sin-iluminacion7.png'
         ],
         galleryReal: [],
-        specs: []
+        specs: [
+            { label: 'Medidas Disponibles de Frente', value: '570, 855, 955, 1220 [mm]' },
+            { label: 'Medida de Altura', value: '150 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ]
     },
     {
         id: 'barras',
@@ -577,8 +727,10 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         name: 'Barras',
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/barras/gallery2d/barra3.png',
         desc: 'Barra metálica fabricada en acero de alta resistencia con perfil rectangular y acoples laterales tipo uña para fijación directa en los postes de la góndola. Diseñada para exhibición colgada de productos mediante ganchos blíster o soportes, brindando máxima estabilidad y aprovechamiento vertical en el punto de venta.',
-        viewer3d: { empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/barras/viewer3d/Barras_GBL_comp.glb',
-             full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/barras/viewer3d/Barras_GBL_comp.glb' },
+        viewer3d: {
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/barras/viewer3d/Barras_GBL_comp.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/barras/viewer3d/Barras_GBL_comp.glb'
+        },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/barras/gallery2d/barra1.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/barras/gallery2d/barra2.png',
@@ -589,8 +741,11 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/barras/gallery2d/barra7.png'
         ],
         galleryReal: [],
-        specs: []
-    },
+        specs: [
+            { label: 'Medidas Disponibles de Frente', value: '570, 855, 955, 1220 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ]
+    },  
     {
         id: 'bumpers',
         familyId: 'gondolas',
@@ -598,8 +753,10 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         name: 'Bumpers',
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/bumpers/gallery2d/bumper6.png',
         desc: 'Defensa metálica perimetral fabricada en acero de alta resistencia con tubo frontal redondeado y soportes de anclaje directo a la estructura de la góndola. Diseñada para absorber y desviar impactos de coches de compras, transpaletas o carritos de carga, protegiendo la base y la mercadería exhibida en pasillos de alto tráfico.',
-        viewer3d: { empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/bumpers/viewer3d/Bumper_GBL_comp.glb',
-             full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/bumpers/viewer3d/Bumper_GBL_comp.glb' },
+        viewer3d: {
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/bumpers/viewer3d/Bumper_GBL_comp.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/bumpers/viewer3d/Bumper_GBL_comp.glb'
+        },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/bumpers/gallery2d/bumper1.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/bumpers/gallery2d/bumper2.png',
@@ -610,7 +767,10 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/bumpers/gallery2d/bumper7.png'
         ],
         galleryReal: [],
-        specs: []
+        specs: [
+            { label: 'Medidas Disponibles de Frente', value: '570, 855, 955, 1220 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ]
     },
     {
         id: 'gondola-esquinera',
@@ -736,7 +896,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         ],
         specs: []
     },
-    {
+{
         id: 'gondola-cuatro-lados',
         familyId: 'gondolas',
         subfamilyId: '',
@@ -765,7 +925,11 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-cuatro-lados/gallery-real/4lados6.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-cuatro-lados/gallery-real/4lados7.png'
         ],
-        specs: []
+        specs: [
+            { label: 'Medidas Góndola 4 Lados (Frente × Fondo × Altura)', value: '1054 × 1054 × 1590 [mm] / 1104 × 1104 × 1590 [mm]' },
+            { label: 'Medidas de Bandejas (Frente × Fondo)', value: '570 × 300 [mm] / 570 × 350 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ]
     },
     {
         id: 'gondola-impulso',
@@ -796,8 +960,15 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-impulso/gallery-real/impulso6.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-impulso/gallery-real/impulso7.png'
         ],
-        specs: []
+        specs: [
+            { label: 'Medidas de Góndola Impulso (Frente × Fondo × Altura)', value: '500 × 765 × 1400 [mm]' },
+            { label: 'Medidas de Bandejas (Frente × Fondo)', value: '570 × 180 [mm]' },
+            { label: 'Frente de la Barra', value: '570 [mm]' },
+            { label: 'Medida del Gancho', value: '148 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ]
     },
+
     {
         id: 'gondola-rack',
         familyId: 'gondolas',
@@ -827,9 +998,74 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-rack/gallery-real/rack6.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-rack/gallery-real/rack7.png'
         ],
-        specs: []
+        specs: [
+            { label: 'Frente de bandejas y bases', value: '570, 855, 955, 1220 [mm]' },
+            { label: 'Fondo de bases y bandejas', value: '250, 300, 350, 400, 450 [mm]' },
+            { label: 'Altura de postes', value: '1200, 1480, 1680, 1970, 2170 [mm]' },
+            { label: 'Altura de escalerillas', value: '3000, 3500, 4000 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ],
+        specTables: [
+            {
+                title: 'Medidas de Bandejas y Bases (mm)',
+                columns: ['Frente [mm]', 'Fondo [mm]'],
+                rows: [
+                    ['570', '250'],
+                    ['570', '300'],
+                    ['570', '350'],
+                    ['570', '400'],
+                    ['570', '450'],
+                    ['855', '250'],
+                    ['855', '300'],
+                    ['855', '350'],
+                    ['855', '400'],
+                    ['855', '450'],
+                    ['955', '250'],
+                    ['955', '300'],
+                    ['955', '350'],
+                    ['955', '400'],
+                    ['955', '450'],
+                    ['1220', '250'],
+                    ['1220', '300'],
+                    ['1220', '350'],
+                    ['1220', '400'],
+                    ['1220', '450']
+                ]
+            },
+            {
+                title: 'Medidas de Postes (mm)',
+                columns: ['Altura [mm]', 'Fondo [mm]'],
+                rows: [
+                    ['1200', '250'],
+                    ['1200', '300'],
+                    ['1200', '350'],
+                    ['1200', '400'],
+                    ['1200', '450'],
+                    ['1480', '250'],
+                    ['1480', '300'],
+                    ['1480', '350'],
+                    ['1480', '400'],
+                    ['1480', '450'],
+                    ['1680', '250'],
+                    ['1680', '300'],
+                    ['1680', '350'],
+                    ['1680', '400'],
+                    ['1680', '450'],
+                    ['1970', '250'],
+                    ['1970', '300'],
+                    ['1970', '350'],
+                    ['1970', '400'],
+                    ['1970', '450'],
+                    ['2170', '250'],
+                    ['2170', '300'],
+                    ['2170', '350'],
+                    ['2170', '400'],
+                    ['2170', '450']
+                ]
+            }
+        ]
     },
-    {
+{
         id: 'gondola-heavy-duty',
         familyId: 'gondolas',
         subfamilyId: '',
@@ -858,26 +1094,74 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-heavy-duty/gallery-real/duty6.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-heavy-duty/gallery-real/duty7.png'
         ],
-        specs: []
-    },
-        {
-        id: '0',
-        familyId: '',
-        subfamilyId: '',
-        name: 'Compuertas',
-        image: '',
-        desc: '',
-        viewer3d: {
-            empty: '',
-            full: ''
-        },
-        gallery2d: [
-            ''
+        specs: [
+            { label: 'Frente de bandejas y bases', value: '570, 855, 955, 1220 [mm]' },
+            { label: 'Fondo de bases y bandejas', value: '250, 300, 350, 400, 450 [mm]' },
+            { label: 'Altura de postes', value: '1200, 1480, 1680, 1970, 2170 [mm]' },
+            { label: 'Altura de escalerillas', value: '3000, 3500, 4000 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
         ],
-        galleryReal: [],
-        specs: []
+        specTables: [
+            {
+                title: 'Medidas de Bandejas y Bases (mm)',
+                columns: ['Frente [mm]', 'Fondo [mm]'],
+                rows: [
+                    ['570', '250'],
+                    ['570', '300'],
+                    ['570', '350'],
+                    ['570', '400'],
+                    ['570', '450'],
+                    ['855', '250'],
+                    ['855', '300'],
+                    ['855', '350'],
+                    ['855', '400'],
+                    ['855', '450'],
+                    ['955', '250'],
+                    ['955', '300'],
+                    ['955', '350'],
+                    ['955', '400'],
+                    ['955', '450'],
+                    ['1220', '250'],
+                    ['1220', '300'],
+                    ['1220', '350'],
+                    ['1220', '400'],
+                    ['1220', '450']
+                ]
+            },
+            {
+                title: 'Medidas de Postes (mm)',
+                columns: ['Altura [mm]', 'Fondo [mm]'],
+                rows: [
+                    ['1200', '250'],
+                    ['1200', '300'],
+                    ['1200', '350'],
+                    ['1200', '400'],
+                    ['1200', '450'],
+                    ['1480', '250'],
+                    ['1480', '300'],
+                    ['1480', '350'],
+                    ['1480', '400'],
+                    ['1480', '450'],
+                    ['1680', '250'],
+                    ['1680', '300'],
+                    ['1680', '350'],
+                    ['1680', '400'],
+                    ['1680', '450'],
+                    ['1970', '250'],
+                    ['1970', '300'],
+                    ['1970', '350'],
+                    ['1970', '400'],
+                    ['1970', '450'],
+                    ['2170', '250'],
+                    ['2170', '300'],
+                    ['2170', '350'],
+                    ['2170', '400'],
+                    ['2170', '450']
+                ]
+            }
+        ]
     },
-    {
+{
         id: 'locker-con-candado-4-puertas',
         familyId: 'lockers',
         subfamilyId: 'lockers-con-candado',
@@ -906,7 +1190,10 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-candado-4-puertas/gallery-real/candado-4puertas6.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-candado-4-puertas/gallery-real/candado-4puertas7.png'            
         ],
-        specs: []
+        specs: [
+            { label: 'Medidas (Frente × Fondo × Altura)', value: '720 × 400 × 1800 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ]
     },
     {
         id: 'locker-con-candado-6-puertas',
@@ -937,7 +1224,10 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-candado-6-puertas/gallery-real/candado-6puertas6.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-candado-6-puertas/gallery-real/candado-6puertas7.png'
         ],
-        specs: []
+        specs: [
+            { label: 'Medidas (Frente × Fondo × Altura)', value: '1070 × 400 × 1800 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ]
     },
     {
         id: 'lockers-con-candado-9-puertas',
@@ -967,9 +1257,11 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-candado-9-puertas/gallery-real/candado-9puertas5.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-candado-9-puertas/gallery-real/candado-9puertas6.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-candado-9-puertas/gallery-real/candado-9puertas7.png'
-
         ],
-        specs: []
+        specs: [
+            { label: 'Medidas (Frente × Fondo × Altura)', value: '1070 × 400 × 1800 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ]
     },
     {
         id: 'locker-con-candado-12-puertas',
@@ -1000,7 +1292,10 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-candado-12-puertas/gallery-real/candado-12puertas6.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-candado-12-puertas/gallery-real/candado-12puertas7.png'
         ],
-        specs: []
+        specs: [
+            { label: 'Medidas (Frente × Fondo × Altura)', value: '1420 × 400 × 1800 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ]
     },
     {
         id: 'lockers-con-cerradura-4-puertas',
@@ -1031,9 +1326,12 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-cerradura-4-puertas/gallery-real/cerradura-4puertas6.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-cerradura-4-puertas/gallery-real/cerradura-4puertas7.png'
         ],
-        specs: []
+        specs: [
+            { label: 'Medidas (Frente × Fondo × Altura)', value: '720 × 400 × 1800 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ]
     },
-        {
+    {
         id: 'lockers-con-cerradura-6-puertas',
         familyId: 'lockers',
         subfamilyId: 'lockers-con-cerradura',
@@ -1062,7 +1360,10 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-cerradura-6-puertas/gallery-real/cerradura-6puertas6.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-cerradura-6-puertas/gallery-real/cerradura-6puertas7.png'
         ],
-        specs: []
+        specs: [
+            { label: 'Medidas (Frente × Fondo × Altura)', value: '1070 × 400 × 1800 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ]
     },
     {
         id: 'lockers-con-cerradura-9-puertas',
@@ -1094,7 +1395,8 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-cerradura-9-puertas/gallery-real/cerradura-9puertas7.png'
         ],
         specs: [
-            { label: 'Estructura', value: 'Tubo de acero con recubrimiento anticorrosivo' }
+            { label: 'Medidas (Frente × Fondo × Altura)', value: '1070 × 400 × 1800 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
         ]
     },
     {
@@ -1126,7 +1428,10 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-cerradura-12-puertas/gallery-real/cerradura-12puertas6.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-cerradura-12-puertas/gallery-real/cerradura-12puertas7.png'
         ],
-        specs: []
+        specs: [
+            { label: 'Medidas (Frente × Fondo × Altura)', value: '1420 × 400 × 1800 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ]
     },
     {
         id: 'caja-tipo-c-perfil-plastico',
@@ -1157,7 +1462,22 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/caja-tipo-c-plastico/gallery-real/C6.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/caja-tipo-c-plastico/gallery-real/C7.png'
         ],
-        specs: []
+        specs: [
+            { label: 'Medidas Disponibles de Frente', value: '2000, 2400 [mm]' },
+            { label: 'Fondo', value: '1160 [mm]' },
+            { label: 'Altura', value: '900 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ],
+        specTables: [
+            {
+                title: 'Medidas Generales Disponibles (Frente × Fondo × Altura)',
+                columns: ['Frente [mm]', 'Fondo [mm]', 'Altura [mm]'],
+                rows: [
+                    ['2000', '1160', '900'],
+                    ['2400', '1160', '900']
+                ]
+            }
+        ]
     },
     {
         id: 'caja-tipo-c-perfil-acero-inoxidable',
@@ -1188,7 +1508,22 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/caja-tipo-c-acero/gallery-real/C6.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/caja-tipo-c-acero/gallery-real/C7.png'
         ],
-        specs: []
+        specs: [
+            { label: 'Medidas Disponibles de Frente', value: '2000, 2400 [mm]' },
+            { label: 'Fondo', value: '1160 [mm]' },
+            { label: 'Altura', value: '900 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ],
+        specTables: [
+            {
+                title: 'Medidas Generales Disponibles (Frente × Fondo × Altura)',
+                columns: ['Frente [mm]', 'Fondo [mm]', 'Altura [mm]'],
+                rows: [
+                    ['2000', '1160', '900'],
+                    ['2400', '1160', '900']
+                ]
+            }
+        ]
     },
     {
         id: 'caja-tipo-l-perfil-plastico',
@@ -1219,7 +1554,23 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/caja-tipo-l-plastico/gallery-real/L6.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/caja-tipo-l-plastico/gallery-real/L7.png'
         ],
-        specs: []
+        specs: [
+            { label: 'Medidas Disponibles de Frente', value: '1300, 1500, 1800 [mm]' },
+            { label: 'Fondo', value: '1160 [mm]' },
+            { label: 'Altura', value: '900 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ],
+        specTables: [
+            {
+                title: 'Medidas Generales Disponibles (Frente × Fondo × Altura)',
+                columns: ['Frente [mm]', 'Fondo [mm]', 'Altura [mm]'],
+                rows: [
+                    ['1300', '1160', '900'],
+                    ['1500', '1160', '900'],
+                    ['1800', '1160', '900']
+                ]
+            }
+        ]
     },
     {
         id: 'caja-tipo-l-acero-inoxidable',
@@ -1250,7 +1601,23 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/caja-tipo-l-acero/gallery-real/L6.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/caja-tipo-l-acero/gallery-real/L7.png'
         ],
-        specs: []
+        specs: [
+            { label: 'Medidas Disponibles de Frente', value: '1300, 1500, 1800 [mm]' },
+            { label: 'Fondo', value: '1160 [mm]' },
+            { label: 'Altura', value: '900 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ],
+        specTables: [
+            {
+                title: 'Medidas Generales Disponibles (Frente × Fondo × Altura)',
+                columns: ['Frente [mm]', 'Fondo [mm]', 'Altura [mm]'],
+                rows: [
+                    ['1300', '1160', '900'],
+                    ['1500', '1160', '900'],
+                    ['1800', '1160', '900']
+                ]
+            }
+        ]
     },
     {
         id: 'compuertas-cajas-de-pago',
@@ -1273,7 +1640,12 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-cajas-de-pago/compuertas/gallery2d/Compuerta_7.png'
         ],
         galleryReal: [],
-        specs: []
+        specs: [
+            { label: 'Frente (Puerta Cerrada)', value: '520 [mm]' },
+            { label: 'Frente (Puerta Abierta)', value: '1540 [mm]' },
+            { label: 'Altura', value: '1070 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ]
     },
     {
         id: 'soporte-dual-check-&-key',
@@ -1296,7 +1668,12 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-cajas-de-pago/soporte-dual-check-%26-key/gallery2d/soporte7.png'
         ],
         galleryReal: [],
-        specs: []
+        specs: [
+            { label: 'Frente', value: '550 [mm]' },
+            { label: 'Fondo', value: '220 [mm]' },
+            { label: 'Altura', value: '350 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ]
     },
     {
         id: 'bloqueo-de-pasillo',
@@ -1319,7 +1696,12 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-cajas-de-pago/bloqueo-de-pasillo/gallery2d/bloqueo7.png'
         ],
         galleryReal: [],
-        specs: []
+        specs: [
+            { label: 'Frente de Apertura 1', value: '500 [mm]' },
+            { label: 'Frente de Apertura 2', value: '600 [mm]' },
+            { label: 'Altura', value: '280 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ]
     },
     {
         id: 'poste-de-numeracion',
@@ -1342,7 +1724,12 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-cajas-de-pago/poste-de-numeracion/gallery2d/poste7.png'
         ],
         galleryReal: [],
-        specs: []
+        specs: [
+            { label: 'Frente', value: '300 [mm]' },
+            { label: 'Fondo', value: '270 [mm]' },
+            { label: 'Altura', value: '2000 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ]
     },
     {
         id: 'banda-transportadora',
@@ -1365,8 +1752,13 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-cajas-de-pago/banda-transportadora/gallery2d/banda7.png'
         ],
         galleryReal: [],
-        specs: []
+        specs: [
+            { label: 'Frente', value: '800 [mm]' },
+            { label: 'Fondo', value: '500 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ]
     },
+
     {
         id: 'stand-scanner',
         familyId: 'cajas-de-pago',
@@ -1388,7 +1780,12 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-cajas-de-pago/stand-scanner/gallery2d/stand7.png'
         ],
         galleryReal: [],
-        specs: []
+        specs: [
+            { label: 'Frente', value: '294 [mm]' },
+            { label: 'Fondo', value: '352 [mm]' },
+            { label: 'Altura', value: '100 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ]
     },
     {
         id: 'gancho-para-fundas',
@@ -1411,7 +1808,12 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-cajas-de-pago/gancho-para-fundas/gallery2d/gancho7.png'
         ],
         galleryReal: [],
-        specs: []
+        specs: [
+            { label: 'Frente', value: '30 [mm]' },
+            { label: 'Fondo', value: '60 [mm]' },
+            { label: 'Altura', value: '70 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ]
     },
     {
         id: 'separador-de-productos',
@@ -1457,7 +1859,12 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-cajas-de-pago/pin-pad/gallery2d/pinpad7.png'
         ],
         galleryReal: [],
-        specs: []
+        specs: [
+            { label: 'Frente', value: '88 [mm]' },
+            { label: 'Fondo', value: '185 [mm]' },
+            { label: 'Altura', value: '150 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ]
     },
     {
         id: 'fruver-pared',
@@ -1488,7 +1895,12 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/fruver-pared/gallery-real/pared6.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/fruver-pared/gallery-real/pared7.png'
         ],
-        specs: []
+        specs: [
+            { label: 'Frente', value: '2000 [mm]' },
+            { label: 'Fondo', value: '500 [mm]' },
+            { label: 'Altura', value: '2000 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ]
     },
     {
         id: 'fruver-tope',
@@ -1519,7 +1931,12 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/fruver-tope/gallery-real/tope6.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/fruver-tope/gallery-real/tope7.png'
         ],
-        specs: []
+        specs: [
+            { label: 'Frente', value: '1000 [mm]' },
+            { label: 'Fondo', value: '750 [mm]' },
+            { label: 'Altura', value: '1345 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ]
     },
     {
         id: 'fruver-bilateral',
@@ -1550,7 +1967,12 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/fruver-bilateral/gallery-real/fruver6.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/fruver-bilateral/gallery-real/fruver7.png'
         ],
-        specs: []
+        specs: [
+            { label: 'Frente', value: '1340 [mm]' },
+            { label: 'Fondo', value: '1200 [mm]' },
+            { label: 'Altura', value: '1420 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ]
     },
     {
         id: 'vitrina-convexa',
@@ -1581,7 +2003,12 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/vitrina-convexa/gallery-real/convexa6.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/vitrina-convexa/gallery-real/convexa7.png'
         ],
-        specs: []
+        specs: [
+            { label: 'Frente', value: '1800 [mm]' },
+            { label: 'Fondo', value: '2560 [mm]' },
+            { label: 'Altura', value: '1025 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ]
     },
     {
         id: 'vitrina-concava',
@@ -1612,9 +2039,14 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/vitrina-concava/gallery-real/concava6.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/vitrina-concava/gallery-real/concava7.png'
         ],
-        specs: []
+        specs: [
+            { label: 'Frente', value: '3440 [mm]' },
+            { label: 'Fondo', value: '1760 [mm]' },
+            { label: 'Altura', value: '1025 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ]
     },
-    {
+{
         id: 'counters',
         familyId: 'mobiliario',
         subfamilyId: '',
@@ -1643,7 +2075,12 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/counters/gallery-real/counter6.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/counters/gallery-real/counter7.png'
         ],
-        specs: []
+        specs: [
+            { label: 'Frente', value: '3000 [mm]' },
+            { label: 'Fondo', value: '670 [mm]' },
+            { label: 'Altura', value: '1180 [mm]' },
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+        ]
     },
     {
         id: 'coche-de-supermercado-60-litros',

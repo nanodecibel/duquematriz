@@ -13,8 +13,9 @@ export class ProductInfo {
   @Input() product!: Product;
   @Input() accentColor: string = '#f26a28';
 
-  // Cambiar this.product?.specs por this.product.specs
   get hasSpecs(): boolean {
-    return !!(this.product.specs && this.product.specs.length > 0);
+    const hasBasicSpecs = !!(this.product.specs && this.product.specs.length > 0);
+    const hasTables = !!(this.product.specTables && this.product.specTables.length > 0);
+    return hasBasicSpecs || hasTables;
   }
 }

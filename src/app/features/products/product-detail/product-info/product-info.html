@@ -1,13 +1,10 @@
 <div class="product-info-card" *ngIf="product" [style.--accent]="accentColor">
   <header class="main-header">
-    <!-- Reemplazar product?.familyId por product.familyId -->
     <span class="family-tag">{{ product.familyId | uppercase }}</span>
-    <!-- Reemplazar product?.name por product.name -->
     <h1><span class="highlight">{{ product.name }}</span></h1>
   </header>
 
   <div class="content-section">
-    <!-- Reemplazar product?.desc por product.desc -->
     <p class="main-description">{{ product.desc }}</p>
   </div>
 
@@ -18,9 +15,39 @@
     </div>
 
     <div class="specs-list">
+      <!-- Filas clave-valor estándar -->
       <div class="spec-row" *ngFor="let spec of product.specs">
         <span class="spec-label">{{ spec.label }}</span>
         <span class="spec-value">{{ spec.value }}</span>
+      </div>
+
+      <!-- Tablas desplegables para matrices de combinaciones -->
+      <div class="spec-tables-wrapper" *ngIf="product.specTables && product.specTables.length > 0">
+        <details class="spec-accordion" *ngFor="let table of product.specTables">
+          <summary class="accordion-header">
+            <span class="accordion-title">{{ table.title }}</span>
+            <span class="accordion-badge">{{ table.rows.length }} medidas</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </summary>
+
+          <div class="accordion-body">
+            <div class="table-scroll">
+              <table class="mini-spec-table">
+                <thead>
+                  <tr>
+                    <th *ngFor="let col of table.columns">{{ col }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let row of table.rows">
+                    <td *ngFor="let cell of row">{{ cell }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-note" *ngIf="table.note">{{ table.note }}</p>
+          </div>
+        </details>
       </div>
     </div>
   </div>

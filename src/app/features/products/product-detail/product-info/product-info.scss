@@ -78,25 +78,156 @@ $font-bebas: 'Bebas Neue', sans-serif;
   .spec-row {
     display: flex;
     justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
     padding-bottom: 8px;
-    border-bottom: 1px solid rgba(0,0,0,0.03);
+    border-bottom: 1px solid rgba(0,0,0,0.04);
 
     &:last-child { border: none; padding-bottom: 0; }
 
     .spec-label {
       font-family: 'Roboto', sans-serif;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: #777;
       text-transform: uppercase;
+      flex-shrink: 0;
+      max-width: 52%;
     }
 
     .spec-value {
       font-family: 'Roboto', sans-serif;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: $dark;
       font-weight: 500;
+      text-align: right;
+      line-height: 1.4;
     }
+  }
+}
+
+// Acordeones para matrices de combinaciones
+.spec-tables-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.spec-accordion {
+  background: #ffffff;
+  border: 1px solid #e6e8ec;
+  border-radius: 12px;
+  overflow: hidden;
+
+  &[open] {
+    border-color: var(--accent, #f26a28);
+
+    .accordion-header i {
+      transform: rotate(180deg);
+      color: var(--accent, #f26a28);
+    }
+  }
+
+  .accordion-header {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 14px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s ease;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:hover {
+      background: #f4f6fa;
+    }
+
+    .accordion-title {
+      font-family: 'Roboto', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: $dark;
+      text-transform: uppercase;
+      flex: 1;
+    }
+
+    .accordion-badge {
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent, #f26a28);
+      background: rgba(0, 0, 0, 0.04);
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    i {
+      font-size: 0.75rem;
+      color: #888;
+      transition: transform 0.2s ease;
+    }
+  }
+
+  .accordion-body {
+    border-top: 1px solid #eef0f3;
+    padding: 10px 14px 12px;
+  }
+
+  .table-scroll {
+    max-height: 210px;
+    overflow-y: auto;
+    border-radius: 8px;
+    border: 1px solid #eef0f3;
+  }
+
+  .mini-spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.82rem;
+
+    thead th {
+      position: sticky;
+      top: 0;
+      background: #f1f3f7;
+      color: #555;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.74rem;
+      padding: 7px 10px;
+      text-align: center;
+      border-bottom: 1px solid #e2e5ec;
+    }
+
+    tbody td {
+      padding: 6px 10px;
+      text-align: center;
+      color: $dark;
+      border-bottom: 1px solid #f2f4f7;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #fafbfc;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+  }
+
+  .table-note {
+    margin: 8px 0 0;
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.76rem;
+    color: #666;
+    line-height: 1.35;
   }
 }
 
@@ -109,7 +240,7 @@ $font-bebas: 'Bebas Neue', sans-serif;
     display: flex;
     align-items: center;
     gap: 8px;
-    background: rgba(0, 0, 0, 0.03); // Fondo sutil adaptativo
+    background: rgba(0, 0, 0, 0.03);
     padding: 8px 16px;
     border-radius: 100px;
     
@@ -131,4 +262,10 @@ $font-bebas: 'Bebas Neue', sans-serif;
 @media (max-width: 768px) {
   .product-info-card { padding: 25px; }
   .main-header h1 { font-size: 2.5rem; }
+  .specs-list .spec-row {
+    flex-direction: column;
+    gap: 4px;
+    .spec-label { max-width: 100%; }
+    .spec-value { text-align: left; }
+  }
 }
