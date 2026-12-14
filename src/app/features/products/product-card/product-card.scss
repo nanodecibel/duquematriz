@@ -62,7 +62,7 @@ $transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
   }
 }
 
-// Bloque 1: Contenedor de la Imagen
+// Bloque 1: Contenedor de la Imagen (Vista 16:9 / Desktop)
 .image-wrapper {
   width: 240px;
   height: 180px;
@@ -81,7 +81,7 @@ $transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
     height: 100%;
     max-width: 100%;
     max-height: 100%;
-    object-fit: cover; // Usa 'cover' o 'contain' según prefieras el encuadre
+    object-fit: contain;
     transition: $transition-smooth;
   }
 }
@@ -109,6 +109,8 @@ $transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
     line-height: 1.5;
     margin: 0;
     max-width: 600px;
+    text-align: justify;
+    text-align-last: left;
   }
 }
 
@@ -144,24 +146,28 @@ $transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
   }
 }
 
-/* --- SOLUCIÓN RESPONSIVE COMPLETA --- */
+/* --- SOLUCIÓN RESPONSIVE COMPLETA (Vista 9:16 / Móvil) --- */
 @media (max-width: 992px) {
   .banner-product-card {
     flex-direction: column;
     align-items: center;
     text-align: center;
     gap: 15px;
-    padding: 15px;
+    padding: 20px 16px;
     border-radius: 20px;
 
     .line-indicator {
-      left: 0; right: 0; top: 0;
-      width: auto; height: 4px;
+      left: 0;
+      right: 0;
+      top: 0;
+      bottom: auto;
+      width: auto;
+      height: 4px;
     }
-    
+
     &:hover {
       transform: translateY(-5px);
-      
+
       .line-indicator {
         height: 8px;
         width: auto;
@@ -171,10 +177,20 @@ $transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 
   .image-wrapper {
     width: 100%;
-    max-width: 100%;
-    height: 150px;
+    max-width: 280px;
+    height: auto;
+    max-height: none;
+    aspect-ratio: 4 / 3;
     background: transparent;
-    padding: 0;
+    padding: 8px 0;
+    margin: 0 auto;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
   }
 
   .info-content {
@@ -184,11 +200,15 @@ $transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
     .product-name {
       font-size: 1rem;
       margin-bottom: 6px;
+      text-align: center;
     }
-    
+
     .short-desc {
       font-size: 0.8rem;
       line-height: 1.4;
+      margin: 0 auto;
+      text-align: justify;
+      text-align-last: left;
     }
   }
 

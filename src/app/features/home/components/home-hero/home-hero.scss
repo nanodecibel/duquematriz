@@ -3,9 +3,8 @@
 // Variables
 $orange-duque: #f26a28;
 $font-bebas: 'Bebas Neue', sans-serif;
-$transition-carousel: opacity 1.2s ease-in-out;
 
-.hero-carousel {
+.hero-video-section {
   position: relative;
   height: 100vh;
   min-height: 500px;
@@ -17,43 +16,47 @@ $transition-carousel: opacity 1.2s ease-in-out;
     height: 85vh;
   }
 
-  .carousel-container {
+  .video-container {
     height: 100%;
     width: 100%;
     position: relative;
   }
 
-  .slide {
+  .hero-bg-video {
     position: absolute;
     inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
     opacity: 0;
-    transition: $transition-carousel;
     z-index: 1;
+    pointer-events: none;
+    transition: opacity 0.8s ease-in-out;
 
     &.active {
       opacity: 1;
       z-index: 2;
     }
+  }
 
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-    }
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.72) 0%,
+      rgba(0, 0, 0, 0.45) 50%,
+      rgba(0, 0, 0, 0.75) 100%
+    );
+    z-index: 3;
 
-    .overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to bottom,
-          rgba(0, 0, 0, 0.7) 0%,
-          rgba(0, 0, 0, 0.4) 50%,
-          rgba(0, 0, 0, 0.7) 100%);
-      z-index: 3;
-
-      @media (min-width: 992px) {
-        background: linear-gradient(75deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.2) 100%);
-      }
+    @media (min-width: 992px) {
+      background: linear-gradient(
+        75deg,
+        rgba(0, 0, 0, 0.85) 0%,
+        rgba(0, 0, 0, 0.25) 100%
+      );
     }
   }
 
@@ -83,18 +86,21 @@ $transition-carousel: opacity 1.2s ease-in-out;
       text-transform: uppercase;
       margin-bottom: 1.5rem;
 
-      // Estilo de la palabra animada
       .animated-word {
         display: inline-block;
         color: #ffffff;
         transition: all 0.5s ease-in-out;
         opacity: 1;
         transform: translateY(0);
-        min-width: 320px; // Evita que el resto del texto salte
+        min-width: 320px;
+
+        @media (max-width: 576px) {
+          min-width: auto;
+        }
 
         &.fade {
           opacity: 0;
-          transform: translateY(20px); // Se desliza hacia abajo al irse
+          transform: translateY(20px);
         }
       }
 
@@ -125,11 +131,13 @@ $transition-carousel: opacity 1.2s ease-in-out;
   }
 }
 
-// Estilos del botón y dots se mantienen igual...
 .hero-actions {
   display: flex;
   justify-content: center;
-  @media (min-width: 992px) { justify-content: flex-start; }
+
+  @media (min-width: 992px) {
+    justify-content: flex-start;
+  }
 }
 
 .btn-orange {
@@ -144,32 +152,10 @@ $transition-carousel: opacity 1.2s ease-in-out;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   border: 2px solid $orange-duque;
   display: inline-block;
+
   &:hover {
     background: transparent;
     color: $orange-duque;
     transform: scale(1.05);
-  }
-}
-
-.carousel-dots {
-  position: absolute;
-  bottom: 30px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 20;
-  display: flex;
-  gap: 15px;
-  span {
-    width: 12px;
-    height: 12px;
-    border: 1.5px solid white;
-    border-radius: 50%;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    &.active {
-      background: white;
-      width: 30px;
-      border-radius: 10px;
-    }
   }
 }

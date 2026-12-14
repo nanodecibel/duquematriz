@@ -10,6 +10,11 @@ export interface SpecTable {
   note?: string;       // Nota opcional al pie de la tabla
 }
 
+export interface ProductColor {
+  name: string;
+  hex: string;
+}
+
 export interface Product {
   id: string;
   familyId: string;
@@ -29,7 +34,8 @@ export interface Product {
 
   // Ficha técnica opcional
   specs?: SpecItem[];
-  specTables?: SpecTable[]; // NUEVO: Tablas desplegables para combinaciones extensas
+  specTables?: SpecTable[]; // Tablas desplegables para combinaciones extensas
+  colors?: ProductColor[];  // Paleta de colores disponibles
 
   // Información extendida de producto
   longDesc?: string;

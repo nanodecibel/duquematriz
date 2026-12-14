@@ -1,92 +1,154 @@
-<section class="detail-page" *ngIf="proyecto">
-  <div class="hero-banner" [style.background-color]="proyecto.color">
-    <div class="container">
-      <h1>{{ proyecto.titulo }}</h1>
-      <span class="line-badge">Línea {{ proyecto.linea | titlecase }}</span>
-    </div>
-  </div>
+<section class="project-detail-page" *ngIf="proyecto" [style.--accent]="proyecto.color">
+  <div class="detail-container">
 
-  <div class="container main-content">
-    
-    <div class="back-navigation">
-      <button class="btn-back-nav" (click)="goBack()">
+    <!-- BARRA SUPERIOR UNIFICADA (Estilo Product Detail) -->
+    <header class="detail-top-bar">
+      <button type="button" class="btn-back-pill" (click)="goBack()">
         <i class="fa-solid fa-arrow-left"></i>
         <span>VOLVER A PROYECTOS</span>
       </button>
-    </div>
 
-    <div class="content-grid">
-      
-      <div class="description-side">
-        <div class="gallery-wrapper">
-          <div class="main-img" (click)="openModal(0)">
-            <img [src]="proyecto.imagenes[0]" alt="Imagen Principal">
+      <div class="line-pill">
+        <span class="line-dot"></span>
+        <span>LÍNEA {{ proyecto.linea | uppercase }}</span>
+      </div>
+    </header>
+
+    <!-- GRID PRINCIPAL DE 2 COLUMNAS -->
+    <div class="detail-main-grid">
+
+      <!-- COLUMNA IZQUIERDA: VISOR DE GALERÍA -->
+      <div class="media-panel">
+        <div class="viewer-card">
+          <button
+            type="button"
+            class="btn-expand-viewer"
+            (click)="openModal(selectedImageIndex)"
+            title="Ver en pantalla completa"
+            aria-label="Ampliar fotografía">
+            <i class="fa-solid fa-expand"></i>
+          </button>
+
+          <div class="main-stage" (click)="openModal(selectedImageIndex)">
+            <img
+              [src]="proyecto.imagenes[selectedImageIndex]"
+              [alt]="proyecto.titulo + ' - Vista ' + (selectedImageIndex + 1)">
           </div>
-          <div class="thumbs-container">
-            <ng-container *ngFor="let img of proyecto.imagenes; let i = index">
-              <img *ngIf="i > 0" [src]="img" class="thumb-img" (click)="openModal(i)">
-            </ng-container>
+
+          <!-- Control flotante inferior estilo visor -->
+          <div class="viewer-floating-bar" *ngIf="proyecto.imagenes.length > 1">
+            <button type="button" class="stage-nav-btn" (click)="prevStagePhoto($event)" aria-label="Foto anterior">
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <span class="stage-counter">
+              FOTO {{ selectedImageIndex + 1 }} DE {{ proyecto.imagenes.length }}
+            </span>
+            <button type="button" class="stage-nav-btn" (click)="nextStagePhoto($event)" aria-label="Foto siguiente">
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
           </div>
         </div>
 
-        <div class="text-block">
-          <h2>Sobre el Proyecto</h2>
-          <p>{{ proyecto.descripcionLarga }}</p>
+        <!-- TIRA DE MINIATURAS -->
+        <div class="thumbnails-strip" *ngIf="proyecto.imagenes.length > 1">
+          <button
+            type="button"
+            *ngFor="let img of proyecto.imagenes; let i = index"
+            class="thumb-btn"
+            [class.active]="selectedImageIndex === i"
+            (click)="selectImage(i)"
+            [attr.aria-label]="'Seleccionar fotografía ' + (i + 1)">
+            <img [src]="img" [alt]="'Miniatura ' + (i + 1)" loading="lazy">
+          </button>
         </div>
       </div>
 
-      <aside class="info-sidebar">
-        <div class="sticky-card">
-          <div class="info-item">
-            <label>Ubicación</label>
-            <span>{{ proyecto.ubicacion }}</span>
-          </div>
-          <div class="info-item">
-            <label>Año de Ejecución</label>
-            <span>{{ proyecto.anio }}</span>
-          </div>
-          <div class="info-item">
-            <label>Área Intervenida</label>
-            <span>{{ proyecto.area }}</span>
+      <!-- COLUMNA DERECHA: FICHA TÉCNICA DEL PROYECTO -->
+      <aside class="specs-panel">
+        <div class="specs-card">
+          <span class="project-code-tag">CASO DE ÉXITO &bull; {{ proyecto.id | uppercase }}</span>
+          <h1 class="project-title">{{ proyecto.titulo }}</h1>
+
+          <p class="project-description">
+            {{ proyecto.descripcionLarga }}
+          </p>
+
+          <div class="section-divider">
+            <span>DATOS DEL PROYECTO</span>
           </div>
 
-          <div class="equipos-list">
-            <h3>Equipos Instalados</h3>
-            <ul>
-              <li *ngFor="let equipo of proyecto.equipos">
-                <i class="dot" [style.background-color]="proyecto.color"></i>
-                {{ equipo }}
-              </li>
-            </ul>
+          <!-- TABLA DE DATOS CLAVE (Estilo Especificaciones Técnicas) -->
+          <div class="specs-table-box">
+            <div class="spec-row">
+              <span class="spec-label">UBICACIÓN</span>
+              <span class="spec-value">{{ proyecto.ubicacion }}</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">AÑO DE EJECUCIÓN</span>
+              <span class="spec-value">{{ proyecto.anio }}</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">ÁREA INTERVENIDA</span>
+              <span class="spec-value">{{ proyecto.area }}</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">LÍNEA DE INGENIERÍA</span>
+              <span class="spec-value">{{ proyecto.linea | titlecase }}</span>
+            </div>
           </div>
 
-          <button (click)="contactarWhatsApp()" class="btn-contact" [style.background-color]="proyecto.color">
-            Cotizar proyecto similar
+          <!-- PÍLDORAS DE EQUIPOS INSTALADOS -->
+          <div class="equipos-section">
+            <span class="equipos-heading">EQUIPOS INSTALADOS</span>
+            <div class="equipos-pills">
+              <span class="equipo-pill" *ngFor="let equipo of proyecto.equipos">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>{{ equipo }}</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- BOTÓN DE COTIZACIÓN -->
+          <button type="button" (click)="contactarWhatsApp()" class="btn-quote-whatsapp">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span>COTIZAR PROYECTO SIMILAR</span>
           </button>
-          
-          </div>
+        </div>
       </aside>
 
     </div>
   </div>
 </section>
 
-<div class="modal-zoom" *ngIf="showModal" (click)="closeModal()">
-  <span class="close-icon">&times;</span>
-  <button class="nav-btn prev" (click)="prevPhoto($event)">&#10094;</button>
+<!-- MODAL LIGHTBOX PANTALLA COMPLETA -->
+<div class="modal-zoom" *ngIf="showModal && proyecto" (click)="closeModal()">
+  <button type="button" class="close-icon" (click)="closeModal()" aria-label="Cerrar galería">
+    <i class="fa-solid fa-xmark"></i>
+  </button>
+
+  <button type="button" class="nav-btn prev" (click)="prevPhoto($event)" aria-label="Anterior">
+    <i class="fa-solid fa-chevron-left"></i>
+  </button>
+
   <div class="modal-body" (click)="$event.stopPropagation()">
-    <img [src]="proyecto.imagenes[currentIndex]" class="img-full">
+    <img [src]="proyecto.imagenes[currentIndex]" [alt]="proyecto.titulo" class="img-full">
     <div class="counter">{{ currentIndex + 1 }} / {{ proyecto.imagenes.length }}</div>
   </div>
-  <button class="nav-btn next" (click)="nextPhoto($event)">&#10095;</button>
+
+  <button type="button" class="nav-btn next" (click)="nextPhoto($event)" aria-label="Siguiente">
+    <i class="fa-solid fa-chevron-right"></i>
+  </button>
 </div>
 
+<!-- ESTADO NO ENCONTRADO -->
 <div *ngIf="!proyecto" class="not-found">
-  <div class="container">
-    <h2>Proyecto no encontrado</h2>
-    <button class="btn-back-nav" (click)="goBack()">
+  <div class="not-found-card">
+    <i class="fa-solid fa-folder-open"></i>
+    <h2>PROYECTO NO ENCONTRADO</h2>
+    <p>El proyecto solicitado no está disponible o fue movido.</p>
+    <button type="button" class="btn-back-pill" (click)="goBack()">
       <i class="fa-solid fa-arrow-left"></i>
-      Regresar a la lista
+      <span>VOLVER A PROYECTOS</span>
     </button>
   </div>
 </div>

@@ -1,4 +1,17 @@
-import { Family, Product, Subfamily } from './product.model';
+import { Family, Product, ProductColor, Subfamily } from './product.model';
+
+export const COMMERCIAL_STANDARD_COLORS: ProductColor[] = [
+  { name: 'Blanco', hex: '#ffffff' },
+  { name: 'Negro', hex: '#000000' },
+  { name: 'Verde', hex: '#159f28' },
+  { name: 'Gris Oscuro', hex: '#6d6b6c' },
+  { name: 'Naranja', hex: '#ff8a00' },
+  { name: 'Rojo', hex: '#fe0000' },
+  { name: 'Azul', hex: '#004aad' },
+  { name: 'Amarillo', hex: '#ffde00' },
+  { name: 'Concho de Vino', hex: '#8a1b1a' },
+  { name: 'Gris Claro', hex: '#c9c8c6' }
+];
 
 // 1. FAMILIAS DE LA LÍNEA COMERCIAL
 export const COMMERCIAL_FAMILIES: Family[] = [
@@ -170,7 +183,7 @@ export const COMMERCIAL_SUBFAMILIES: Subfamily[] = [
 ];
 
 // 3. PRODUCTOS DE LA LÍNEA COMERCIAL (vinculados por familyId y subfamilyId)
-export const COMMERCIAL_PRODUCTS: Product[] = [
+export const RAW_COMMERCIAL_PRODUCTS: Product[] = [
     {
         id: 'cerco-lateral-varilla',
         familyId: 'gondolas',
@@ -194,7 +207,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         galleryReal: [],
         specs: [
             { label: 'Medidas Disponibles de Fondo', value: '250, 300, 350, 400, 450 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ]
     },
     {
@@ -220,7 +233,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         galleryReal: [],
         specs: [
             { label: 'Medidas Disponibles de Fondo', value: '250, 300, 350, 400, 450 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ]
     },
     {
@@ -246,7 +259,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         galleryReal: [],
         specs: [
             { label: 'Medidas Disponibles de Frente', value: '570, 855, 955, 1220 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ]
     },
     {
@@ -272,7 +285,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         galleryReal: [],
         specs: [
             { label: 'Medidas Disponibles de Frente', value: '570, 855, 955, 1220 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ]
     },
 {
@@ -298,7 +311,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         galleryReal: [],
         specs: [
             { label: 'Medidas Disponibles de Largo', value: '200, 250, 300, 350, 400 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ]
     },
     {
@@ -324,7 +337,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         galleryReal: [],
         specs: [
             { label: 'Medidas Disponibles de Largo', value: '200, 250, 300, 350, 400 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ]
     },
     {
@@ -350,7 +363,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         galleryReal: [],
         specs: [
             { label: 'Medidas Disponibles de Largo', value: '200, 250, 300, 350, 400 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ]
     },
     {
@@ -376,7 +389,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         galleryReal: [],
         specs: [
             { label: 'Medidas Disponibles de Largo', value: '200, 250, 300, 350, 400 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ]
     },
     {
@@ -402,7 +415,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         galleryReal: [],
         specs: [
             { label: 'Medidas Disponibles de Largo', value: '200, 250, 300, 350, 400 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ]
     },
     {
@@ -428,7 +441,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         galleryReal: [],
         specs: [
             { label: 'Medidas Disponibles de Largo', value: '200, 250, 300, 350, 400 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ]
     },
     {
@@ -439,8 +452,8 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/bandejas/bandeja-libros-varilla/gallery2d/varilla1.png',
         desc: 'Bandeja exhibidora escalonada fabricada en varilla de acero de alta resistencia con soportes laterales de enganche directo a la góndola. Su estructura abierta tipo rejilla aporta ligereza visual, evita la acumulación de polvo y permite exhibir libros, revistas o catálogos en varios niveles de altura con total visibilidad.',
         viewer3d: {
-            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/bandejas/bandeja-libros-varilla/viewer3d/Bandeja_para_libros_con_varilla_GBL_comp.glb',
-            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/bandejas/bandeja-libros-varilla/viewer3d/Bandeja_para_libros_con_varilla_GBL_comp.glb'
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/bandejas/bandeja-libros-varilla/viewer3d/empty-opt.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/bandejas/bandeja-libros-varilla/viewer3d/empty-opt.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-gondolas/bandejas/bandeja-libros-varilla/gallery2d/varilla1.png',
@@ -455,7 +468,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         specs: [
             { label: 'Medidas Disponibles de Frente', value: '570, 855, 955, 1220 [mm]' },
             { label: 'Medidas Disponibles de Fondo', value: '350, 400, 450 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ],
         specTables: [
             {
@@ -502,7 +515,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         specs: [
             { label: 'Medidas Disponibles de Frente', value: '570, 855, 955, 1220 [mm]' },
             { label: 'Medidas Disponibles de Fondo', value: '350, 400, 450 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ],
         specTables: [
             {
@@ -549,7 +562,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         specs: [
             { label: 'Medidas Disponibles de Frente', value: '570, 855, 955, 1220 [mm]' },
             { label: 'Medidas Disponibles de Fondo', value: '350, 400, 450 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ],
         specTables: [
             {
@@ -637,7 +650,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         galleryReal: [],
         specs: [
             { label: 'Medidas Generales (Frente × Alto)', value: '70 × 43 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ]
     },
 {
@@ -663,7 +676,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         galleryReal: [],
         specs: [
             { label: 'Medidas Disponibles de Frente', value: '570, 855, 955, 1220 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ]
     },
     {
@@ -690,7 +703,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         specs: [
             { label: 'Medidas Disponibles de Frente', value: '570, 855, 955, 1220 [mm]' },
             { label: 'Medida de Altura', value: '200 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ]
     },
     {
@@ -717,7 +730,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         specs: [
             { label: 'Medidas Disponibles de Frente', value: '570, 855, 955, 1220 [mm]' },
             { label: 'Medida de Altura', value: '150 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ]
     },
     {
@@ -743,7 +756,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         galleryReal: [],
         specs: [
             { label: 'Medidas Disponibles de Frente', value: '570, 855, 955, 1220 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ]
     },  
     {
@@ -769,7 +782,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         galleryReal: [],
         specs: [
             { label: 'Medidas Disponibles de Frente', value: '570, 855, 955, 1220 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ]
     },
     {
@@ -780,17 +793,17 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-esquinera/gallery-real/esquinera6.png',
         desc: 'Las góndolas esquineras son estructuras metálicas diseñadas para optimizar los espacios en esquinas comerciales, ofreciendo una exhibición eficiente y accesible de productos. Su diseño funcional, resistente y versátil permite una integración estética con la línea de mobiliario comercial, maximizando el aprovechamiento del área de venta.',
         viewer3d: {
-            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-esquinera/viewer3d/Gondola_Esquinera_empty_GBL_comp.glb',
-            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-esquinera/viewer3d/Gondola_Esquinera_full_GBL_comp.glb'
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-esquinera/viewer3d/empty_opt.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-esquinera/viewer3d/full_opt.glb'
         },
         gallery2d: [
-            'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-esquinera/gallery2d/esquinera1.png',
-            'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-esquinera/gallery2d/esquinera2.png',
-            'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-esquinera/gallery2d/esquinera3.png',
-            'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-esquinera/gallery2d/esquinera4.png',
-            'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-esquinera/gallery2d/esquinera5.png',
-            'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-esquinera/gallery2d/esquinera6.png',
-            'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-esquinera/gallery2d/esquinera7.png'
+            'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-esquinera/gallery2d/gesquinera1.png',
+            'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-esquinera/gallery2d/gesquinera2.png',
+            'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-esquinera/gallery2d/gesquinera3.png',
+            'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-esquinera/gallery2d/gesquinera4.png',
+            'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-esquinera/gallery2d/gesquinera5.png',
+            'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-esquinera/gallery2d/gesquinera6.png',
+            'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-esquinera/gallery2d/gesquinera7.png'
         ],
         galleryReal: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-esquinera/gallery-real/esquinera1.png',
@@ -801,7 +814,9 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-esquinera/gallery-real/esquinera6.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-esquinera/gallery-real/esquinera7.png'
         ],
-        specs: []
+        specs: [
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
+        ]
     },
     {
         id: 'gondola-bilateral',
@@ -811,8 +826,8 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-bilateral/gallery-real/bilateral1.png',
         desc: 'La góndola bilateral es un sistema de exhibición comercial fabricado en acero de alta resistencia, diseñado para exhibir y optimizar el espacio de venta, además de facilitar la organización de productos por ambos lados. Su diseño modular permite ajustar las bandejas en altura, ofreciendo versatilidad, estabilidad y una presentación ordenada y atractiva de la mercadería.',
         viewer3d: {
-            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-bilateral/viewer3d/Gondola_Bilateral_GBL_empty_comp.glb',
-            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-bilateral/viewer3d/Gondola_Bilateral_GBL_full_comp.glb'
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-bilateral/viewer3d/empty_opt.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-bilateral/viewer3d/full_opt.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-bilateral/gallery2d/bilateral1.png',
@@ -842,8 +857,8 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-pared/gallery-real/pared1.png',
         desc: 'Las góndolas de pared son estructuras metálicas modulares diseñadas para optimizar el espacio comercial, facilitar la exhibición de productos y maximizar el aprovechamiento vertical. Cuenta con bandejas ajustables, alta resistencia estructural y un acabado duradero, combinando funcionalidad, estabilidad y una presentación profesional.',
         viewer3d: {
-            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-pared/viewer3d/Gondola_Pared_empty_GBL_comp.glb',
-            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-pared/viewer3d/Gondola_Pared_full_GBL_comp.glb'
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-pared/viewer3d/empty_opt.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-pared/viewer3d/full_opt.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-pared/gallery2d/pared1.png',
@@ -863,7 +878,9 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-pared/gallery-real/pared6.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-pared/gallery-real/pared7.png'
         ],
-        specs: []
+        specs: [
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
+        ]
     },
     {
         id: 'gondola-tope',
@@ -873,8 +890,8 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-tope/gallery-real/tope1.png',
         desc: 'Las góndola de tope o cabeceras son estructuras metálicas diseñadas para optimizar la exhibición de productos en los extremos de los pasillos, maximizando la visibilidad comercial y aprovechando eficientemente el espacio de venta. Su diseño funcional, resistente y versátil permite organizar diferentes categorías de productos, favoreciendo la accesibilidad y estimulando la compra por impulso.',
         viewer3d: {
-            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-tope/viewer3d/Gondola_Tope_empty_GBL_comp.glb',
-            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-tope/viewer3d/Gondola_Tope_full_GBL_comp.glb'
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-tope/viewer3d/empty_opt.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-tope/viewer3d/full_opt.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-tope/gallery2d/tope1.png',
@@ -894,18 +911,20 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-tope/gallery-real/tope6.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-tope/gallery-real/tope7.png'
         ],
-        specs: []
+        specs: [
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
+        ]
     },
 {
         id: 'gondola-cuatro-lados',
         familyId: 'gondolas',
         subfamilyId: '',
-        name: 'Gondola De Cuatro Lados',
+        name: 'Gondola Cuatro Lados',
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-cuatro-lados/gallery-real/4lados4.png',
         desc: 'La góndola de cuatro lados es una estructura metálica de exhibición diseñada para optimizar el espacio comercial y maximizar la visibilidad de los productos. Su diseño versátil de cuatro frentes permite la exhibición perimetral de mercancía, ofreciendo resistencia, estabilidad y accesibilidad desde todos sus lados.',
         viewer3d: {
-            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-cuatro-lados/viewer3d/Gondola_Cuatro_Lados_empty_GBL_comp.glb',
-            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-cuatro-lados/viewer3d/Gondola_Cuatro_Lados_full_GBL_comp.glb'
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-cuatro-lados/viewer3d/empty_opt.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-cuatro-lados/viewer3d/full_opt.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-cuatro-lados/gallery2d/4lados1.png',
@@ -928,7 +947,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         specs: [
             { label: 'Medidas Góndola 4 Lados (Frente × Fondo × Altura)', value: '1054 × 1054 × 1590 [mm] / 1104 × 1104 × 1590 [mm]' },
             { label: 'Medidas de Bandejas (Frente × Fondo)', value: '570 × 300 [mm] / 570 × 350 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ]
     },
     {
@@ -939,8 +958,8 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-impulso/gallery-real/impulso1.png',
         desc: 'La góndola impulso es un exhibidor comercial diseñado para maximizar la visibilidad y fomentar la compra espontánea de productos. Su estructura resistente y funcional permite una organización eficiente de la mercadería, optimizando el espacio de exhibición en zonas estratégicas del punto de venta.',
         viewer3d: {
-            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-impulso/viewer3d/Gondola_Golosinera_empty_GBL_comp.glb',
-            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-impulso/viewer3d/Gondola_Golosinera_full_GBL_comp.glb'
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-impulso/viewer3d/empty_opt.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-impulso/viewer3d/full_opt.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-impulso/gallery2d/impulso1.png',
@@ -965,7 +984,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             { label: 'Medidas de Bandejas (Frente × Fondo)', value: '570 × 180 [mm]' },
             { label: 'Frente de la Barra', value: '570 [mm]' },
             { label: 'Medida del Gancho', value: '148 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ]
     },
 
@@ -977,8 +996,8 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-rack/gallery-real/rack4.png',
         desc: 'La góndola tipo rack combina la funcionalidad industrial, integra perfiles de resistencia estructural tipo rack, ofreciendo una mayor capacidad de carga y estabilidad. Ideal para la exhibición y almacenamiento de productos de mayor peso, optimizando el espacio y garantizando durabilidad y eficiencia en el punto de venta.',
         viewer3d: {
-            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-rack/viewer3d/Gondola_Rack_empty_GBL_comp.glb',
-            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-rack/viewer3d/Gondola_Rack_full_GBL_comp.glb'
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-rack/viewer3d/empty_opt.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-rack/viewer3d/full_opt.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-rack/gallery2d/rack1.png',
@@ -1003,7 +1022,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             { label: 'Fondo de bases y bandejas', value: '250, 300, 350, 400, 450 [mm]' },
             { label: 'Altura de postes', value: '1200, 1480, 1680, 1970, 2170 [mm]' },
             { label: 'Altura de escalerillas', value: '3000, 3500, 4000 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ],
         specTables: [
             {
@@ -1073,8 +1092,8 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-heavy-duty/gallery-real/duty1.png',
         desc: 'La góndola heavy duty es un sistema de exhibición y almacenamiento de alta resistencia, diseñado para soportar cargas elevadas y optimizar el espacio comercial. Su estructura firme permite exhibir productos en bandejas y almacenar cajas adicionales en la parte superior, maximizando la capacidad de almacenamiento y aprovechando la altura del establecimiento.',
         viewer3d: {
-            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-heavy-duty/viewer3d/Gondola_Heavy_Duty_empty_GBL_comp.glb',
-            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-heavy-duty/viewer3d/Gondola_Heavy_Duty_full_GBL_comp.glb'
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-heavy-duty/viewer3d/empty_opt.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-heavy-duty/viewer3d/full_opt.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/gondola-heavy-duty/gallery2d/duty1.png',
@@ -1099,7 +1118,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             { label: 'Fondo de bases y bandejas', value: '250, 300, 350, 400, 450 [mm]' },
             { label: 'Altura de postes', value: '1200, 1480, 1680, 1970, 2170 [mm]' },
             { label: 'Altura de escalerillas', value: '3000, 3500, 4000 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ],
         specTables: [
             {
@@ -1169,8 +1188,8 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-candado-4-puertas/gallery-real/candado-4puertas1.png',
         desc: 'Cancel metálico fabricado en acero de alta resistencia con cuatro amplios compartimentos individuales. Su mayor altura interna permite guardar mochilas, cascos, indumentaria y equipos voluminosos de forma segura mediante cierre portacandado, ofreciendo máxima durabilidad y ventilación para industrias, gimnasios y centros operativos.',
         viewer3d: {
-            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-candado-4-puertas/viewer3d/Locker_4_Puertas_Candado_GBL_close_empty_comp.glb',
-            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-candado-4-puertas/viewer3d/Locker_4_Puertas_Candado_GBL_open_full_comp.glb'
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-candado-4-puertas/viewer3d/empty_opt.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-candado-4-puertas/viewer3d/full_opt.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-candado-4-puertas/gallery2d/candado-4puertas1.png',
@@ -1192,7 +1211,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         ],
         specs: [
             { label: 'Medidas (Frente × Fondo × Altura)', value: '720 × 400 × 1800 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ]
     },
     {
@@ -1203,8 +1222,8 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-candado-6-puertas/gallery-real/candado-6puertas1.png',
         desc: 'Cancel metálico estructurado en acero de alta resistencia con seis compartimentos abatibles independientes. Diseñado para equilibrar capacidad de almacenamiento y optimización de espacio en vestidores y áreas de personal, incorpora cierre para candado y ranuras de ventilación para un resguardo seguro en comercios, talleres y oficinas.',
         viewer3d: {
-            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-candado-6-puertas/viewer3d/Locker_6_Puertas_Candado_GBL_close_empty_comp.glb',
-            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-candado-6-puertas/viewer3d/Locker_6_Puertas_Candado_GBL_open_full_comp.glb'
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-candado-6-puertas/viewer3d/empty_opt.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-candado-6-puertas/viewer3d/full_opt.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-candado-6-puertas/gallery2d/candado-6puertas1.png',
@@ -1226,7 +1245,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         ],
         specs: [
             { label: 'Medidas (Frente × Fondo × Altura)', value: '1070 × 400 × 1800 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ]
     },
     {
@@ -1237,8 +1256,8 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-candado-9-puertas/gallery-real/candado-9puertas2.png',
         desc: 'Cancel metálico de nueve compartimentos individuales fabricado en acero de alta resistencia con sistema de cierre para candado. Su distribución modular permite atender a un mayor número de usuarios en áreas reducidas, siendo ideal para guardar bolsos, dispositivos y pertenencias personales en supermercados, instituciones educativas y centros comerciales.',
         viewer3d: {
-            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-candado-9-puertas/viewer3d/Locker_9_Puertas_Candado_GBL_close_empty_comp.glb',
-            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-candado-9-puertas/viewer3d/Locker_9_Puertas_Candado_GBL_open_full_comp.glb'
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-candado-9-puertas/viewer3d/empty_opt.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-candado-9-puertas/viewer3d/full_opt.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-candado-9-puertas/gallery2d/candado-9puertas1.png',
@@ -1260,7 +1279,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         ],
         specs: [
             { label: 'Medidas (Frente × Fondo × Altura)', value: '1070 × 400 × 1800 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ]
     },
     {
@@ -1271,8 +1290,8 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-candado-12-puertas/gallery-real/candado-12puertas1.png',
         desc: 'Cancel metálico de alta densidad con doce compartimentos independientes fabricado en acero de alta resistencia. Optimiza al máximo el espacio disponible para el resguardo organizado de objetos personales mediante cierre portacandado, brindando una solución robusta, ventilada y funcional para personal operativo de alto flujo en plantas industriales, comercios y corporativos.',
         viewer3d: {
-            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-candado-12-puertas/viewer3d/Locker_12_Puertas_Candado_GBL_close_empty_comp.glb',
-            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-candado-12-puertas/viewer3d/Locker_12_Puertas_Candado_GBL_open_full_comp.glb'
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-candado-12-puertas/viewer3d/empty_opt.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-candado-12-puertas/viewer3d/full_opt.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-candado-12-puertas/gallery2d/candado-12puertas1.png',
@@ -1294,7 +1313,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         ],
         specs: [
             { label: 'Medidas (Frente × Fondo × Altura)', value: '1420 × 400 × 1800 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ]
     },
     {
@@ -1305,8 +1324,8 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-cerradura-4-puertas/gallery-real/cerradura-4puertas2.png',
         desc: 'Cancel metálico fabricado en acero de alta resistencia con cuatro compartimentos amplios e individuales equipados con cerradura independiente con llave. Su mayor altura interior permite resguardar mochilas, cascos, indumentaria y equipos de trabajo de gran volumen con acceso controlado, brindando máxima durabilidad y seguridad en plantas industriales, oficinas y centros operativos.',
         viewer3d: {
-            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-cerradura-4-puertas/viewer3d/Locker_4_Puertas_Cerradura_close_empty_GBL_comp.glb',
-            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-cerradura-4-puertas/viewer3d/Locker_4_Puertas_Cerradura_open_full_GBL_comp.glb'
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-cerradura-4-puertas/viewer3d/empty_opt.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-cerradura-4-puertas/viewer3d/full_opt.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-cerradura-4-puertas/gallery2d/cerradura-4puertas1.png',
@@ -1328,7 +1347,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         ],
         specs: [
             { label: 'Medidas (Frente × Fondo × Altura)', value: '720 × 400 × 1800 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ]
     },
     {
@@ -1339,8 +1358,8 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-cerradura-6-puertas/gallery-real/cerradura-6puertas5.png',
         desc: 'Cancel metálico estructurado en acero de alta resistencia con seis compartimentos abatibles independientes y sistema de cierre mediante cerradura con llave. Diseñado para ofrecer un equilibrio óptimo entre capacidad de almacenamiento y aprovechamiento del espacio en vestidores y salas de personal, incorpora ventilación integrada para un resguardo práctico y seguro en comercios, talleres y corporativos.',
         viewer3d: {
-            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-cerradura-6-puertas/viewer3d/Locker_6_Puertas_Cerradura_close_empty_GBL_comp.glb',
-            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-cerradura-6-puertas/viewer3d/Locker_6_Puertas_Cerradura_open_full_GBL_comp.glb'
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-cerradura-6-puertas/viewer3d/empty_opt.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-cerradura-6-puertas/viewer3d/full_opt.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-cerradura-6-puertas/gallery2d/cerradura-6puertas1.png',
@@ -1362,7 +1381,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         ],
         specs: [
             { label: 'Medidas (Frente × Fondo × Altura)', value: '1070 × 400 × 1800 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ]
     },
     {
@@ -1373,8 +1392,8 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-cerradura-9-puertas/gallery-real/cerradura-9puertas1.png',
         desc: 'Cancel metálico de nueve compartimentos individuales fabricado en acero de alta resistencia con cerradura con llave en cada puerta. Su configuración modular permite dar cobertura a un mayor número de usuarios en áreas compactas, siendo ideal para guardar bolsos, dispositivos y artículos personales con total privacidad en supermercados, instituciones educativas y centros administrativos.',
         viewer3d: {
-            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-cerradura-9-puertas/viewer3d/Locker_9_Puertas_Cerradura_close_empty_GBL_comp.glb',
-            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-cerradura-9-puertas/viewer3d/Locker_9_Puertas_Cerradura_open_full_GBL_comp.glb'
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-cerradura-9-puertas/viewer3d/empty_opt.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-cerradura-9-puertas/viewer3d/full_opt.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-cerradura-9-puertas/gallery2d/cerradura-9puertas1.png',
@@ -1396,7 +1415,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         ],
         specs: [
             { label: 'Medidas (Frente × Fondo × Altura)', value: '1070 × 400 × 1800 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ]
     },
     {
@@ -1407,8 +1426,8 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-cerradura-12-puertas/gallery-real/cerradura-12puertas1.png',
         desc: 'Cancel metálico de alta densidad con doce compartimentos independientes fabricado en acero de alta resistencia y sistema de cierre mediante cerradura con llave. Maximiza la capacidad de resguardo por metro cuadrado para el almacenamiento organizado de objetos personales, ofreciendo una solución robusta, ventilada y segura para personal de alto flujo en industrias, comercios y empresas.',
         viewer3d: {
-            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-cerradura-12-puertas/viewer3d/Locker_12_Puertas_Cerradura_close_empty_GBL_comp.glb',
-            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-cerradura-12-puertas/viewer3d/Locker_12_Puertas_Cerradura_open_full_GBL_comp.glb'
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-cerradura-12-puertas/viewer3d/empty_opt.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-cerradura-12-puertas/viewer3d/full_opt.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/locker-cerradura-12-puertas/gallery2d/cerradura-12puertas1.png',
@@ -1430,7 +1449,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         ],
         specs: [
             { label: 'Medidas (Frente × Fondo × Altura)', value: '1420 × 400 × 1800 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ]
     },
     {
@@ -1441,8 +1460,8 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/caja-tipo-c-plastico/gallery-real/C2.png',
         desc: 'Caja de pago tipo C, fabricada con acero de alta resistencia y equipada con protecciones plásticas que reducen el impacto y el desgaste en zonas de contacto, garantizando mayor seguridad, durabilidad y funcionalidad en el punto de venta.',
         viewer3d: {
-            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/caja-tipo-c-plastico/viewer3d/Caja_de_pago_tipo_c_plastica_empty_GBL_comp.glb',
-            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/caja-tipo-c-plastico/viewer3d/Caja_de_pago_tipo_c_plastica_full_GBL_comp.glb'
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/caja-tipo-c-plastico/viewer3d/empty_opt.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/caja-tipo-c-plastico/viewer3d/full_opt.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/caja-tipo-c-plastico/gallery2d/C1.png',
@@ -1466,7 +1485,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             { label: 'Medidas Disponibles de Frente', value: '2000, 2400 [mm]' },
             { label: 'Fondo', value: '1160 [mm]' },
             { label: 'Altura', value: '900 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ],
         specTables: [
             {
@@ -1487,8 +1506,8 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/caja-tipo-c-acero/gallery-real/C2.png',
         desc: 'Caja de pago tipo C, fabricada con acero de alta resistencia y equipada con protecciones de acero inoxidable, que ofrecen mayor durabilidad, protección contra el desgaste y un acabado moderno. Su diseño ergonómico y funcional optimiza el espacio de trabajo, facilita la atención al cliente y garantiza eficiencia en el punto de venta.',
         viewer3d: {
-            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/caja-tipo-c-acero/viewer3d/Caja_de_pago_tipo_C_inox_empty_GBL_comp.glb',
-            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/caja-tipo-c-acero/viewer3d/Caja_de_pago_tipo_C_inox_full_GBL_comp.glb'
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/caja-tipo-c-acero/viewer3d/empty-opt.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/caja-tipo-c-acero/viewer3d/full-opt.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/caja-tipo-c-acero/gallery2d/C1.png',
@@ -1512,7 +1531,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             { label: 'Medidas Disponibles de Frente', value: '2000, 2400 [mm]' },
             { label: 'Fondo', value: '1160 [mm]' },
             { label: 'Altura', value: '900 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ],
         specTables: [
             {
@@ -1533,8 +1552,8 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/caja-tipo-l-plastico/gallery-real/L2.png',
         desc: 'Caja de pago tipo L, fabricada con acero de alta resistencia y equipada con protecciones plásticas que reducen el impacto y el desgaste en zonas de contacto, garantizando mayor seguridad, durabilidad y funcionalidad en el punto de venta.',
         viewer3d: {
-            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/caja-tipo-l-plastico/viewer3d/Caja_de_pago_tipo_L_plastica_empty_GBL_comp.glb',
-            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/caja-tipo-l-plastico/viewer3d/Caja_de_pago_tipo_L_plastica_full_GBL_comp.glb'
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/caja-tipo-l-plastico/viewer3d/empty_opt.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/caja-tipo-l-plastico/viewer3d/full_opt.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/caja-tipo-l-plastico/gallery2d/L1.png',
@@ -1558,7 +1577,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             { label: 'Medidas Disponibles de Frente', value: '1300, 1500, 1800 [mm]' },
             { label: 'Fondo', value: '1160 [mm]' },
             { label: 'Altura', value: '900 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ],
         specTables: [
             {
@@ -1580,8 +1599,8 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/caja-tipo-l-acero/gallery-real/L3.png',
         desc: 'Caja de pago tipo L, fabricada con acero de alta resistencia y equipada con protecciones de acero inoxidable, que ofrecen mayor durabilidad, protección contra el desgaste y un acabado moderno. Su diseño ergonómico y funcional optimiza el espacio de trabajo, facilita la atención al cliente y garantiza eficiencia en el punto de venta.',
         viewer3d: {
-            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/caja-tipo-l-acero/viewer3d/Caja_de_pago_tipo_L_inox_empty_GBL_comp.glb',
-            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/caja-tipo-l-acero/viewer3d/Caja_de_pago_tipo_L_inox_full_GBL_comp.glb'
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/caja-tipo-l-acero/viewer3d/empty_opt.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/caja-tipo-l-acero/viewer3d/full_opt.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/caja-tipo-l-acero/gallery2d/L1.png',
@@ -1605,7 +1624,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             { label: 'Medidas Disponibles de Frente', value: '1300, 1500, 1800 [mm]' },
             { label: 'Fondo', value: '1160 [mm]' },
             { label: 'Altura', value: '900 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ],
         specTables: [
             {
@@ -1644,7 +1663,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             { label: 'Frente (Puerta Cerrada)', value: '520 [mm]' },
             { label: 'Frente (Puerta Abierta)', value: '1540 [mm]' },
             { label: 'Altura', value: '1070 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ]
     },
     {
@@ -1672,7 +1691,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             { label: 'Frente', value: '550 [mm]' },
             { label: 'Fondo', value: '220 [mm]' },
             { label: 'Altura', value: '350 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ]
     },
     {
@@ -1700,7 +1719,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             { label: 'Frente de Apertura 1', value: '500 [mm]' },
             { label: 'Frente de Apertura 2', value: '600 [mm]' },
             { label: 'Altura', value: '280 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ]
     },
     {
@@ -1728,7 +1747,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             { label: 'Frente', value: '300 [mm]' },
             { label: 'Fondo', value: '270 [mm]' },
             { label: 'Altura', value: '2000 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ]
     },
     {
@@ -1755,7 +1774,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         specs: [
             { label: 'Frente', value: '800 [mm]' },
             { label: 'Fondo', value: '500 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ]
     },
 
@@ -1784,7 +1803,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             { label: 'Frente', value: '294 [mm]' },
             { label: 'Fondo', value: '352 [mm]' },
             { label: 'Altura', value: '100 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ]
     },
     {
@@ -1812,7 +1831,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             { label: 'Frente', value: '30 [mm]' },
             { label: 'Fondo', value: '60 [mm]' },
             { label: 'Altura', value: '70 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ]
     },
     {
@@ -1823,8 +1842,8 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-cajas-de-pago/separador-productos/gallery2d/separador6.png',
         desc: 'Barra divisoria de sección triangular diseñada para delimitar los artículos de cada cliente sobre la banda transportadora o mesa de cobro. Ligera, resistente al impacto y personalizable, evita confusiones durante el registro de compra en supermercados y autoservicios.',
         viewer3d: {
-            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-cajas-de-pago/separador-productos/viewer3d/Separador_de_productos_GBL_comp.glb',
-            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-cajas-de-pago/separador-productos/viewer3d/Separador_de_productos_GBL_comp.glb'
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-cajas-de-pago/separador-productos/viewer3d/empty_opt.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-cajas-de-pago/separador-productos/viewer3d/empty_opt.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/accesorios-cajas-de-pago/separador-productos/gallery2d/separador1.png',
@@ -1863,7 +1882,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             { label: 'Frente', value: '88 [mm]' },
             { label: 'Fondo', value: '185 [mm]' },
             { label: 'Altura', value: '150 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ]
     },
     {
@@ -1874,8 +1893,8 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/fruver-pared/gallery-real/pared3.png',
         desc: 'Es una estructura de acero resistente y diseñado para la exhibición y organización de frutas y verduras, optimizando el espacio disponible mediante un sistema vertical con canastas plásticas inclinadas. Su diseño funcional facilita el acceso a los productos, mejora su visibilidad y contribuye a una presentación ordenada, atractiva e higiénica.',
         viewer3d: {
-            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/fruver-pared/viewer3d/Fruve_Pared_empty_GBL_comp.glb',
-            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/fruver-pared/viewer3d/Fruve_Pared_full_GBL_comp.glb'
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/fruver-pared/viewer3d/empty_opt.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/fruver-pared/viewer3d/full_opt.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/fruver-pared/galery2d/pared1.png',
@@ -1899,7 +1918,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             { label: 'Frente', value: '2000 [mm]' },
             { label: 'Fondo', value: '500 [mm]' },
             { label: 'Altura', value: '2000 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ]
     },
     {
@@ -1910,8 +1929,8 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/fruver-tope/gallery-real/tope5.png',
         desc: 'Son estructuras metálicas diseñadas para optimizar la exhibición de frutas y verduras en los extremos de los pasillos, maximizando la visibilidad comercial y aprovechando eficientemente el espacio de venta. Su diseño funcional facilita el acceso a los productos, mejora su visibilidad y contribuye a una presentación ordenada, atractiva e higiénica.',
         viewer3d: {
-            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/fruver-tope/viewer3d/Fruver_Tope_empty_GBL_comp.glb',
-            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/fruver-tope/viewer3d/Fruver_Tope_full_GBL_comp.glb'
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/fruver-tope/viewer3d/empty_opt.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/fruver-tope/viewer3d/full_opt.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/fruver-tope/gallery2d/tope1.png',
@@ -1935,7 +1954,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             { label: 'Frente', value: '1000 [mm]' },
             { label: 'Fondo', value: '750 [mm]' },
             { label: 'Altura', value: '1345 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ]
     },
     {
@@ -1946,8 +1965,8 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/fruver-bilateral/gallery-real/fruver2.png',
         desc: 'Es una estructura de acero resistente y diseñado para la exhibición y organización de frutas y verduras por ambos lados, optimizando el espacio de venta y facilitando el acceso del cliente. Su estructura funcional permite una presentación ordenada, atractiva y eficiente de productos frescos.',
         viewer3d: {
-            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/fruver-bilateral/viewer3d/Fruver_Bilateral_empty_GBL_comp.glb',
-            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/fruver-bilateral/viewer3d/Fruver_Bilateral_full_GBL_comp.glb'
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/fruver-bilateral/viewer3d/empty_opt.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/fruver-bilateral/viewer3d/full_opt.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/fruver-bilateral/gallery2d/bilateral1.png',
@@ -1971,7 +1990,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             { label: 'Frente', value: '1340 [mm]' },
             { label: 'Fondo', value: '1200 [mm]' },
             { label: 'Altura', value: '1420 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ]
     },
     {
@@ -1982,8 +2001,8 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/vitrina-convexa/gallery-real/convexa7.png',
         desc: 'Mobiliario comercial diseñado con frente curvo y estructura resistente, ideal para la exhibición y protección de productos. Su diseño ergonómico y elegante optimiza la visibilidad de la mercancía, aportando funcionalidad y estética al espacio comercial.',
         viewer3d: {
-            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/vitrina-convexa/viewer3d/Vitrina_Convexa_empty_GBL_comp.glb',
-            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/vitrina-convexa/viewer3d/Vitrina_Convexa_full_GBL_comp.glb'
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/vitrina-convexa/viewer3d/empty_web.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/vitrina-convexa/viewer3d/full_we.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/vitrina-convexa/gallery2d/convexa1.png',
@@ -2007,7 +2026,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             { label: 'Frente', value: '1800 [mm]' },
             { label: 'Fondo', value: '2560 [mm]' },
             { label: 'Altura', value: '1025 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ]
     },
     {
@@ -2018,8 +2037,8 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/vitrina-concava/gallery-real/concava4.png',
         desc: 'Mobiliario comercial diseñado con una estructura frontal curva que aporta elegancia, visibilidad y una presentación atractiva de los productos. Fabricada con materiales resistentes y acabados de alta calidad, optimiza la exhibición y mejora la experiencia visual en espacios comerciales.',
         viewer3d: {
-            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/vitrina-concava/viewer3d/Vitrina_concava_empty_GBL_comp.glb',
-            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/vitrina-concava/viewer3d/Vitrina_concava_full_GBL_comp.glb'
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/vitrina-concava/viewer3d/empty_web.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/vitrina-concava/viewer3d/full_web.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/vitrina-concava/gallery2d/concavo1.png',
@@ -2043,7 +2062,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             { label: 'Frente', value: '3440 [mm]' },
             { label: 'Fondo', value: '1760 [mm]' },
             { label: 'Altura', value: '1025 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ]
     },
 {
@@ -2051,11 +2070,11 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
         familyId: 'mobiliario',
         subfamilyId: '',
         name: 'Counters',
-        image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/counters/gallery-real/counter1.png',
+        image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/counters/gallery-real/counter3.png',
         desc: 'Mobiliario comercial fabricado con materiales resistentes y acabados de alta calidad, diseñado para optimizar la atención al cliente, facilitar las transacciones y proyectar una imagen profesional del negocio. Su estructura funcional combina durabilidad, ergonomía y estética, adaptándose a diferentes espacios comerciales.',
         viewer3d: {
-            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/counters/viewer3d/Counter_empty_GBL_comp.glb',
-            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/counters/viewer3d/Counter_full_GBL_comp.glb'
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/counters/viewer3d/empty_opt.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/counters/viewer3d/full_opt.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/commercial-products-data/counters/gallery2d/counter1.png',
@@ -2079,7 +2098,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
             { label: 'Frente', value: '3000 [mm]' },
             { label: 'Fondo', value: '670 [mm]' },
             { label: 'Altura', value: '1180 [mm]' },
-            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del área de D+D' }
+            { label: 'Nota', value: 'Si se requiere de otra medida que no está en la lista se lo puede realizar bajo la supervisión del asesor comercial' }
         ]
     },
     {
@@ -2178,3 +2197,7 @@ export const COMMERCIAL_PRODUCTS: Product[] = [
 
 
 ];
+export const COMMERCIAL_PRODUCTS: Product[] = RAW_COMMERCIAL_PRODUCTS.map(product => ({
+  ...product,
+  colors: product.colors ?? COMMERCIAL_STANDARD_COLORS
+}));

@@ -45,8 +45,7 @@ export const INDUSTRIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/estanter%C3%ADas-metalicas/gallery-real/estanteria5.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/estanter%C3%ADas-metalicas/gallery-real/estanteria6.png',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/estanter%C3%ADas-metalicas/gallery-real/estanteria7.png',
-            'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/estanter%C3%ADas-metalicas/gallery-real/estanteria8.png',
-            'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/estanter%C3%ADas-metalicas/gallery-real/estatneria9.png'
+            'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/estanter%C3%ADas-metalicas/gallery-real/estanteria8.png'
         ],
         specs: [
             { label: 'Medidas en frentes de entrepaño', value: '600, 800, 900, 1000, 1120 [mm]' },
@@ -177,8 +176,8 @@ export const INDUSTRIAL_PRODUCTS: Product[] = [
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/rack-cantilever-horizontal/gallery-real/cantilever-horizontal6.jpg',
         desc: 'Estructura de brazos voladizos diseñada para cargas largas como tuberías o madera. Permite acceso frontal libre para optimizar la logística de materiales irregulares.',
         viewer3d: {
-            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/rack-cantilever-horizontal/viewer3d/empty-opt.glb',
-            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/rack-cantilever-horizontal/viewer3d/full-opt.glb'
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/rack-cantilever-horizontal/viewer3d/empty.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/rack-cantilever-horizontal/viewer3d/full_web.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/rack-cantilever-horizontal/gallery2d/rack-cantilever-horizontal1.png',
@@ -308,8 +307,8 @@ export const INDUSTRIAL_PRODUCTS: Product[] = [
         image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/rack-shuttle/gallery-real/shuttle1.png',
         desc: 'Sistema de alta densidad con carro satélite. Automatiza la carga y elimina el ingreso de montacargas, maximizando velocidad y seguridad operativa.',
         viewer3d: {
-            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/rack-shuttle/viewer3d/empty-opt5.glb',
-            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/rack-shuttle/viewer3d/full-opt4.glb'
+            empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/rack-shuttle/viewer3d/empty-opt.glb',
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/rack-shuttle/viewer3d/full-opt.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/rack-shuttle/gallery2d/shuttle1.png',
@@ -440,7 +439,7 @@ export const INDUSTRIAL_PRODUCTS: Product[] = [
         desc: 'Solución técnica de acero para organizar equipos industriales. Facilita el control de inventario y protege herramientas en entornos exigentes de fábricas y almacenes.',
         viewer3d: {
             empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/armario-para-herramientas/viewer3d/empty.glb',
-            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/armario-para-herramientas/viewer3d/full-opt.glb'
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/armario-para-herramientas/viewer3d/full.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/armario-para-herramientas/gallery2d/armario1.png',
@@ -467,11 +466,11 @@ export const INDUSTRIAL_PRODUCTS: Product[] = [
         id: 'tableros-de-madera',
         familyId: 'accesorios',
         name: 'Tableros de Madera',
-        image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/tableros-de-madera/gallery-real/madera8.jpg',
+        image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/tableros-de-madera/gallery-real/madera7.jpg',
         desc: 'Superficies resistentes para mercancía no paletizada. Convierten racks en estantes versátiles para picking manual o productos irregulares.',
         viewer3d: {
             empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/tableros-de-madera/viewer3d/empty.glb',
-            full: ''
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/tableros-de-madera/viewer3d/empty.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/tableros-de-madera/gallery2d/madera1.jpg',
@@ -491,8 +490,7 @@ export const INDUSTRIAL_PRODUCTS: Product[] = [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/tableros-de-madera/gallery-real/madera4.jpg',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/tableros-de-madera/gallery-real/madera5.jpg',
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/tableros-de-madera/gallery-real/madera6.jpg',
-            'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/tableros-de-madera/gallery-real/madera7.jpg',
-            'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/tableros-de-madera/gallery-real/madera8.jpg'
+            'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/tableros-de-madera/gallery-real/madera7.jpg'
 
         ]
     },
@@ -504,7 +502,7 @@ export const INDUSTRIAL_PRODUCTS: Product[] = [
         desc: 'Barrera de acero contra impactos de montacargas. Protege la estructura del rack y garantiza seguridad en pasillos de alto tráfico.',
         viewer3d: {
             empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/protector-lateral/viewer3d/empty.glb',
-            full: ''
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/protector-lateral/viewer3d/empty.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/protector-lateral/gallery2d/protector-lateral1.png',
@@ -535,7 +533,7 @@ export const INDUSTRIAL_PRODUCTS: Product[] = [
         desc: 'Blindaje de acero para bases de columnas contra colisiones de montacargas. Garantiza la estabilidad del rack y previene paros operativos por daños estructurales.',
         viewer3d: {
             empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/protector-frontal-f1/viewer3d/empty.glb',
-            full: ''
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/protector-frontal-f1/viewer3d/empty.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/protector-frontal-f1/gallery2d/f1-1.png',
@@ -567,7 +565,7 @@ export const INDUSTRIAL_PRODUCTS: Product[] = [
         desc: 'Protege las bases contra impactos de maquinaria pesada. Su estructura de acero minimiza riesgos de colapso y blinda columnas en zonas de carga constante.',
         viewer3d: {
             empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/protector-frontal-f2/viewer3d/empty.glb',
-            full: ''
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/protector-frontal-f2/viewer3d/empty.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/protector-frontal-f2/gallery2d/f2-1.png',
@@ -594,7 +592,7 @@ export const INDUSTRIAL_PRODUCTS: Product[] = [
         desc: 'Blindaje para columnas en tráfico pesado. Absorbe impactos críticos, asegura estabilidad y minimiza costos de mantenimiento.',
         viewer3d: {
             empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/protector-frontal-f3/viewer3d/empty.glb',
-            full: ''
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/protector-frontal-f3/viewer3d/empty.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/protector-frontal-f3/gallery2d/f3-1.png',
@@ -624,7 +622,7 @@ export const INDUSTRIAL_PRODUCTS: Product[] = [
         desc: 'Refuerzo de seguridad de alta visibilidad diseñado para proteger las esquinas exteriores de los racks contra golpes de maquinaria.',
         viewer3d: {
             empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/protector-esquinero/viewer3d/empty.glb',
-            full: ''
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/protector-esquinero/viewer3d/empty.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/protector-esquinero/gallery2d/esquinero1.png',
@@ -652,7 +650,7 @@ export const INDUSTRIAL_PRODUCTS: Product[] = [
         desc: 'Equipo hidráulico para mover pallets a nivel de suelo. Su diseño permite manipular cargas pesadas con mínimo esfuerzo, optimizando el traslado y la eficiencia logística.',
         viewer3d: {
             empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/paleteras/viewer3d/empty.glb',
-            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/paleteras/viewer3d/full.glb'
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/paleteras/viewer3d/full-opt.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/paleteras/gallery2d/paletera1.png',
@@ -680,7 +678,7 @@ export const INDUSTRIAL_PRODUCTS: Product[] = [
         desc: 'Superficies resistentes para niveles de carga ventilados. Permiten el paso de luz y agua para sistemas contra incendios, facilitando el almacenaje de cajas o productos diversos.',
         viewer3d: {
             empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/mallas-metalicas/viewer3d/empty.glb',
-            full: ''
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/mallas-metalicas/viewer3d/empty.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/mallas-metalicas/gallery2d/malla1.png',
@@ -711,7 +709,7 @@ export const INDUSTRIAL_PRODUCTS: Product[] = [
         desc: 'Escalera industrial móvil con ruedas diseñada para facilitar el acceso seguro a niveles intermedios de estanterías y zonas de picking manual.',
         viewer3d: {
             empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/grada-corta/viewer3d/empty.glb',
-            full: ''
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/grada-corta/viewer3d/empty.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/grada-corta/gallery2d/corta1.png',
@@ -742,7 +740,7 @@ export const INDUSTRIAL_PRODUCTS: Product[] = [
         desc: 'Escalera de gran alcance con ruedas y bloqueo para niveles elevados. Permite realizar picking y mantenimiento en altura con máxima estabilidad.',
         viewer3d: {
             empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/grada-alta/viewer3d/empty.glb',
-            full: ''
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/grada-alta/viewer3d/empty.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/grada-alta/gallery2d/alta1.png',
@@ -773,7 +771,7 @@ export const INDUSTRIAL_PRODUCTS: Product[] = [
         desc: 'Travesaño de acero diseñado para conectar y rigidizar los parantes del rack mediante un sistema de fijación atornillado.',
         viewer3d: {
             empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/durmiente-a/viewer3d/empty.glb',
-            full: ''
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/durmiente-a/viewer3d/empty.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/durmiente-a/gallery2d/durmiente-a1.png',
@@ -799,7 +797,7 @@ export const INDUSTRIAL_PRODUCTS: Product[] = [
         desc: 'Componente de acero para unir y rigidizar parantes mediante pernos de alta resistencia. Asegura la alineación y estabilidad del sistema de almacenamiento.',
         viewer3d: {
             empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/durmiente-b/viewer3d/empty.glb',
-            full: ''
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/durmiente-b/viewer3d/empty.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/durmiente-b/gallery2d/durmiente-b1.png',
@@ -826,7 +824,7 @@ export const INDUSTRIAL_PRODUCTS: Product[] = [
         desc: 'Componente de acero diseñado para instalarse transversalmente sobre los durmientes base, creando una superficie de apoyo adicional para mercancía de dimensiones irregulares.',
         viewer3d: {
             empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/durmiente-c/viewer3d/empty.glb',
-            full: ''
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/durmiente-c/viewer3d/empty.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/durmiente-c/gallery2d/durmiente-c1.png',
@@ -910,7 +908,7 @@ export const INDUSTRIAL_PRODUCTS: Product[] = [
         desc: 'Superficie de acero resistente para niveles de carga lisos y duraderos. Facilita la limpieza y proporciona apoyo estable, optimizando la higiene y seguridad.',
         viewer3d: {
             empty: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/bandeja-metalica/viewer3d/empty.glb',
-            full: ''
+            full: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/bandeja-metalica/viewer3d/empty.glb'
         },
         gallery2d: [
             'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/products-data/accesorios/bandeja-metalica/gallery2d/bandeja1.png',

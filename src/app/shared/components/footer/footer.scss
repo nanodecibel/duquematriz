@@ -8,23 +8,30 @@ $transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
 .main-footer {
   background-color: #000000;
-  padding: 40px 0; // Un poco más de aire vertical para los tres bloques
+  padding: 42px 0 30px 0;
   width: 100%;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .footer-container {
   display: flex;
-  align-items: center;
-  justify-content: space-between; // Reparte equitativamente los 3 bloques en PC
+  flex-direction: column;
   width: 90%;
   max-width: 1200px;
   margin: 0 auto;
+  gap: 26px;
+}
+
+/* --- FILA SUPERIOR: REDES + CONTACTO --- */
+.footer-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 30px;
 
   @media (max-width: 992px) {
     flex-direction: column;
-    gap: 30px;
+    gap: 24px;
     text-align: center;
   }
 }
@@ -32,11 +39,11 @@ $transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 .social-section {
   display: flex;
   align-items: center;
-  gap: 25px;
+  gap: 22px;
 
   @media (max-width: 768px) {
     flex-direction: column;
-    gap: 15px;
+    gap: 14px;
   }
 }
 
@@ -70,22 +77,23 @@ $transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 }
 
-// Estilos de la nueva sección de contacto unificada
 .contact-info-section {
   display: flex;
-  gap: 30px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 26px;
   align-items: center;
 
   @media (max-width: 768px) {
     flex-direction: column;
-    gap: 15px;
+    gap: 14px;
   }
 
   .contact-link {
     display: flex;
     align-items: center;
-    gap: 10px;
-    color: rgba(255, 255, 255, 0.7); // Tono grisáceo elegante para mantener el minimalismo
+    gap: 9px;
+    color: rgba(255, 255, 255, 0.72);
     text-decoration: none;
     font-family: $font-roboto;
     font-size: 0.9rem;
@@ -100,16 +108,132 @@ $transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
     &:hover {
       color: #ffffff;
-      
+
       i {
-        color: $orange-duque; // Cambia a naranja sutilmente
+        color: $orange-duque;
         transform: scale(1.1);
       }
     }
   }
 }
 
-// Estilos para nanodecibel
+.email-contact-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  .copy-email-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: $transition;
+
+    &:hover {
+      border-color: $orange-duque;
+      background: rgba($orange-duque, 0.15);
+      color: #ffffff;
+    }
+
+    &.copied {
+      border-color: #22c55e;
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+    }
+
+    .copy-tooltip {
+      position: absolute;
+      bottom: calc(100% + 7px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #16181c;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-family: $font-roboto;
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+      animation: backdropFadeIn 0.2s ease-out;
+    }
+  }
+}
+
+/* --- FILA INTERMEDIA: AVISO DE PROPIEDAD INTELECTUAL --- */
+.footer-legal-notice {
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+  p {
+    font-family: $font-roboto;
+    font-size: 0.76rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.45);
+    margin: 0;
+    text-align: justify;
+    text-align-last: center;
+
+    @media (max-width: 768px) {
+      text-align: center;
+    }
+  }
+
+  .legal-link-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    color: rgba(255, 255, 255, 0.78);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba($orange-duque, 0.65);
+    font-weight: 500;
+    cursor: pointer;
+    transition: $transition;
+
+    &:hover {
+      color: $orange-duque;
+      text-decoration-color: $orange-duque;
+    }
+  }
+}
+
+/* --- FILA INFERIOR: COPYRIGHT + CRÉDITOS --- */
+.footer-bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .copyright-text {
+    font-family: $font-roboto;
+    font-size: 0.76rem;
+    color: rgba(255, 255, 255, 0.45);
+    margin: 0;
+    letter-spacing: 0.4px;
+  }
+}
+
 .footer-credits {
   p {
     font-family: $font-roboto;
@@ -135,5 +259,268 @@ $transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       color: $orange-duque;
       transform: translateY(-1px);
     }
+  }
+}
+
+/* =========================================================
+   MODAL DE TÉRMINOS DE USO Y PROPIEDAD INTELECTUAL
+   ========================================================= */
+.legal-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(10, 12, 15, 0.78);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: backdropFadeIn 0.25s ease-out forwards;
+}
+
+.legal-modal-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  max-height: 86vh;
+  background: #ffffff;
+  border-radius: 20px;
+  border: 1px solid #d8dce2;
+  border-top: 5px solid $orange-duque;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: modalSlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+
+  .modal-laser-accent {
+    position: absolute;
+    top: 0;
+    left: -30%;
+    width: 30%;
+    height: 2px;
+    pointer-events: none;
+    z-index: 5;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.9),
+      transparent
+    );
+    animation: modalLaserSweep 5.5s ease-in-out infinite;
+  }
+}
+
+.legal-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 26px 18px 26px;
+  border-bottom: 1px solid #e5e7eb;
+  background-color: #f6f8fa;
+  background-image:
+    radial-gradient(rgba(28, 30, 34, 0.08) 1px, transparent 1px),
+    linear-gradient(135deg, #eef1f5 0%, #ffffff 60%, #ebeff4 100%);
+  background-size: 16px 16px, 100% 100%;
+
+  .header-title-group {
+    .legal-badge {
+      display: inline-block;
+      font-family: $font-roboto;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      color: $orange-duque;
+      background: rgba($orange-duque, 0.1);
+      border: 1px solid rgba($orange-duque, 0.25);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-family: $font-bebas;
+      font-size: clamp(1.55rem, 3.5vw, 2rem);
+      color: #16181c;
+      letter-spacing: 1.3px;
+      margin: 0;
+      line-height: 1.05;
+    }
+  }
+
+  .modal-close-btn {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid #d1d5db;
+    background: #ffffff;
+    color: #374151;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: $transition;
+
+    &:hover {
+      background: #16181c;
+      border-color: #16181c;
+      color: #ffffff;
+      transform: rotate(90deg);
+    }
+  }
+}
+
+.legal-modal-body {
+  padding: 24px 26px;
+  overflow-y: auto;
+  font-family: $font-roboto;
+  color: #374151;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #f3f4f6;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 999px;
+  }
+
+  .legal-intro {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #4b5563;
+    margin: 0 0 20px 0;
+    padding-bottom: 16px;
+    border-bottom: 1px dashed #e5e7eb;
+
+    strong {
+      color: #111827;
+    }
+  }
+
+  .legal-clause {
+    margin-bottom: 18px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    h3 {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: $font-roboto;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #111827;
+      margin: 0 0 6px 0;
+
+      .clause-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-family: $font-bebas;
+        font-size: 0.92rem;
+        letter-spacing: 0.8px;
+        color: #ffffff;
+        background: #1c1e22;
+        border-left: 3px solid $orange-duque;
+        padding: 2px 7px;
+        border-radius: 4px;
+      }
+    }
+
+    p {
+      font-size: 0.87rem;
+      line-height: 1.62;
+      color: #4b5563;
+      margin: 0;
+      text-align: justify;
+
+      strong {
+        color: #1f2937;
+        font-weight: 600;
+      }
+    }
+  }
+}
+
+.legal-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 26px;
+  background: #f9fafb;
+  border-top: 1px solid #e5e7eb;
+
+  @media (max-width: 480px) {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-doc-meta {
+    font-family: $font-roboto;
+    font-size: 0.78rem;
+    color: #6b7280;
+  }
+
+  .btn-accept-legal {
+    font-family: $font-bebas;
+    font-size: 1.15rem;
+    letter-spacing: 1px;
+    background: #16181c;
+    color: #ffffff;
+    border: 1.5px solid #16181c;
+    padding: 8px 26px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: $transition;
+
+    &:hover {
+      background: $orange-duque;
+      border-color: $orange-duque;
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+  }
+}
+
+/* =========================================================
+   ANIMACIONES DEL MODAL
+   ========================================================= */
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modalLaserSweep {
+  0% {
+    left: -30%;
+  }
+  100% {
+    left: 115%;
   }
 }

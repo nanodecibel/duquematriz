@@ -1,5 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { ActivatedRoute, Router } from '@angular/router';
 import { LineSelector, ProductLine } from './line-selector/line-selector';
 import { FamilyNav } from './family-nav/family-nav';
 import { ProductCard } from './product-card/product-card';
@@ -19,7 +20,6 @@ import { COMMERCIAL_FAMILIES, COMMERCIAL_SUBFAMILIES, COMMERCIAL_PRODUCTS } from
 export class Products implements OnInit {
   selectedLine: ProductLine | null = null;
   selectedFamily: Family | null = null;
-  selectedSubfamily: Subfamily | null = null;
   subfamilyStack: Subfamily[] = [];
 
   industrialFamilies: Family[] = INDUSTRIAL_FAMILIES;
@@ -31,7 +31,83 @@ export class Products implements OnInit {
 
   filteredProducts: Product[] = [];
 
-  ngOnInit() {}
+  private readonly availableLines: ProductLine[] = [
+    {
+      id: 'industrial',
+      name: 'INDUSTRIAL',
+      color: '#f26a28',
+      image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/line-selector/industrial.jpg'
+    },
+    {
+      id: 'comercial',
+      name: 'COMERCIAL',
+      color: '#1750a0',
+      image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/line-selector/comercial.jpg'
+    },
+    {
+      id: 'retail',
+      name: 'RETAIL',
+      color: '#76b82a',
+      image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/line-selector/retail.jpg'
+    }
+  ];
+
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router,
+    private hostRef: ElementRef<HTMLElement>
+  ) {}
+
+  ngOnInit() {
+    this.route.queryParamMap.subscribe(params => {
+      const lineId = params.get('line');
+      const familyId = params.get('family');
+      const subfamilyId = params.get('subfamily');
+
+      if (!lineId) return;
+
+      const foundLine = this.availableLines.find(l => l.id === lineId);
+      if (!foundLine) return;
+
+      this.selectedLine = foundLine;
+      this.selectedFamily = null;
+      this.subfamilyStack = [];
+      this.filteredProducts = [];
+
+      if (familyId) {
+        const familiesList = lineId === 'comercial' ? this.commercialFamilies : this.industrialFamilies;
+        const foundFamily = familiesList.find(f => f.id === familyId);
+
+        if (foundFamily) {
+          this.selectedFamily = foundFamily;
+
+          if (lineId === 'industrial') {
+            this.filteredProducts = this.industrialProducts.filter(p => p.familyId === foundFamily.id);
+          } else if (lineId === 'comercial' && subfamilyId) {
+            this.restoreCommercialSubfamily(subfamilyId);
+          }
+        }
+      }
+    });
+  }
+
+  private restoreCommercialSubfamily(targetSubfamilyId: string) {
+    const chain: Subfamily[] = [];
+    let current = this.commercialSubfamilies.find(s => s.id === targetSubfamilyId);
+
+    while (current) {
+      chain.unshift(current);
+      if (current.parentId && current.parentId.trim() !== '') {
+        current = this.commercialSubfamilies.find(s => s.id === current!.parentId);
+      } else {
+        current = undefined;
+      }
+    }
+
+    if (chain.length > 0) {
+      this.subfamilyStack = chain;
+    }
+  }
 
   get currentFamilies(): Family[] {
     return this.selectedLine?.id === 'comercial'
@@ -42,22 +118,22 @@ export class Products implements OnInit {
   onLineSelected(line: ProductLine) {
     this.selectedLine = line;
     this.selectedFamily = null;
-    this.selectedSubfamily = null;
     this.subfamilyStack = [];
     this.filteredProducts = [];
+    this.clearQueryParams();
     this.scrollToTop();
   }
 
   onFamilySelected(family: Family) {
     this.selectedFamily = family;
-    this.selectedSubfamily = null;
     this.subfamilyStack = [];
 
     if (this.selectedLine?.id === 'industrial') {
       this.filteredProducts = this.industrialProducts.filter(p => p.familyId === family.id);
     }
 
-    this.scrollToTop();
+    this.clearQueryParams();
+    this.scrollAfterNavigation();
   }
 
   get currentDrillSubfamily(): Subfamily | null {
@@ -66,10 +142,7 @@ export class Products implements OnInit {
       : null;
   }
 
-  usesDrillDown(subfamily: Subfamily): boolean {
-    if (this.subfamilyStack.length > 0) {
-      return true;
-    }
+  hasSubcategories(subfamily: Subfamily): boolean {
     return this.commercialSubfamilies.some(s => s.parentId === subfamily.id);
   }
 
@@ -99,48 +172,54 @@ export class Products implements OnInit {
     );
   }
 
-  get accordionProducts(): Product[] {
-    if (!this.selectedSubfamily) return [];
-    return this.commercialProducts.filter(p => p.subfamilyId === this.selectedSubfamily?.id);
-  }
-
-  onSubfamilyClick(subfamily: Subfamily) {
-    if (this.usesDrillDown(subfamily)) {
-      this.enterSubfamily(subfamily);
-    } else {
-      this.toggleSubfamily(subfamily);
-    }
-  }
-
   enterSubfamily(subfamily: Subfamily) {
-    this.selectedSubfamily = null;
     this.subfamilyStack = [...this.subfamilyStack, subfamily];
-    this.scrollToTop();
+    this.scrollAfterNavigation();
   }
 
   goBackSubfamily() {
-    this.selectedSubfamily = null;
     this.subfamilyStack = this.subfamilyStack.slice(0, -1);
-    this.scrollToTop();
+    this.scrollAfterNavigation();
   }
 
   navigateToRoot() {
-    this.selectedSubfamily = null;
     this.subfamilyStack = [];
-    this.scrollToTop();
+    this.scrollAfterNavigation();
   }
 
   jumpToBreadcrumb(index: number) {
-    this.selectedSubfamily = null;
     this.subfamilyStack = this.subfamilyStack.slice(0, index + 1);
-    this.scrollToTop();
+    this.scrollAfterNavigation();
   }
 
-  toggleSubfamily(subfamily: Subfamily) {
-    this.selectedSubfamily = this.selectedSubfamily?.id === subfamily.id ? null : subfamily;
+  private clearQueryParams() {
+    if (this.route.snapshot.queryParamMap.keys.length > 0) {
+      this.router.navigate([], {
+        relativeTo: this.route,
+        queryParams: {},
+        replaceUrl: true
+      });
+    }
   }
 
   private scrollToTop() {
     window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  private scrollAfterNavigation() {
+    const isMobileOrTablet = window.innerWidth < 1024;
+
+    if (!isMobileOrTablet) {
+      this.scrollToTop();
+      return;
+    }
+
+    // Esperamos un frame para que Angular renderice los nuevos cards antes de calcular su posición
+    requestAnimationFrame(() => {
+      const gridArea = this.hostRef.nativeElement.querySelector('.grid-area');
+      if (gridArea) {
+        gridArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
   }
 }

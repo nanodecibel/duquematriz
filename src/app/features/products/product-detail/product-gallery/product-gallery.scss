@@ -3,6 +3,7 @@ $font-bebas: 'Bebas Neue', sans-serif;
 $font-roboto: 'Roboto', sans-serif;
 
 .gallery-wrapper {
+  --accent: #{$orange-ndb};
   margin-bottom: 60px;
   padding: 20px 0;
 }
@@ -16,7 +17,7 @@ $font-roboto: 'Roboto', sans-serif;
   }
   
   .ndb-badge {
-    color: $orange-ndb;
+    color: var(--accent, #{$orange-ndb});
     font-size: 0.7rem;
     letter-spacing: 3px;
     font-weight: 800;
@@ -42,19 +43,18 @@ $font-roboto: 'Roboto', sans-serif;
     
     i { 
       animation: slideHint 1.5s infinite; 
-      color: $orange-ndb;
+      color: var(--accent, #{$orange-ndb});
     }
   }
 }
 
-// NUEVO ENVOLTORIO PARA LAS FLECHAS DE LAS MINIATURAS
+// ENVOLTORIO PARA LAS FLECHAS DE LAS MINIATURAS
 .carousel-container-wrapper {
   position: relative;
   width: 100%;
   display: flex;
   align-items: center;
 
-  // Estilo general de las flechas de miniaturas inferiores
   .track-nav {
     position: absolute;
     top: 50%;
@@ -75,16 +75,15 @@ $font-roboto: 'Roboto', sans-serif;
     transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
 
     &:hover {
-      background: $orange-ndb;
+      background: var(--accent, #{$orange-ndb});
       color: #ffffff;
-      border-color: $orange-ndb;
-      box-shadow: 0 6px 20px rgba($orange-ndb, 0.3);
+      border-color: var(--accent, #{$orange-ndb});
+      box-shadow: 0 6px 20px color-mix(in srgb, var(--accent, #{$orange-ndb}) 30%, transparent);
     }
 
     &.prev-track { left: 15px; }
     &.next-track { right: 15px; }
 
-    // En pantallas táctiles muy pequeñas las ocultamos ya que el gesto nativo de arrastre basta
     @media (max-width: 600px) {
       display: none;
     }
@@ -100,7 +99,7 @@ $font-roboto: 'Roboto', sans-serif;
   scroll-snap-type: x mandatory; 
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
-  padding: 15px 0 35px 0; // Ajustado ligeramente para centrar verticalmente las flechas
+  padding: 15px 0 35px 0;
 
   &::-webkit-scrollbar { display: none; }
   -ms-overflow-style: none;
@@ -110,7 +109,7 @@ $font-roboto: 'Roboto', sans-serif;
 .carousel-track {
   display: flex;
   padding-left: 40px; 
-  padding-right: 40px; // Añadido para que la última foto deje margen al avanzar con flechas
+  padding-right: 40px;
   gap: 20px;
 
   @media (max-width: 768px) {
@@ -149,23 +148,34 @@ $font-roboto: 'Roboto', sans-serif;
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 10; 
-  background: #f5f5f5;
+  background: #f7f7f7;
   border-radius: 24px;
   overflow: hidden;
-  box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+  padding: 14px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+  border: 2px solid transparent;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
   cursor: pointer;
+
+  @media (max-width: 768px) {
+    padding: 10px;
+  }
 
   img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     display: block;
   }
 
   .overlay {
     position: absolute;
     inset: 0;
-    background: rgba($orange-ndb, 0.25);
+    background: color-mix(in srgb, var(--accent, #{$orange-ndb}) 24%, transparent);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -176,35 +186,40 @@ $font-roboto: 'Roboto', sans-serif;
     i { 
       color: white; 
       font-size: 2.2rem; 
-      filter: drop-shadow(0 2px 10px rgba(0,0,0,0.3));
+      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.3));
     }
   }
 
-  &:hover .overlay { 
-    opacity: 1; 
+  &:hover {
+    border-color: color-mix(in srgb, var(--accent, #{$orange-ndb}) 45%, transparent);
+    box-shadow: 0 14px 32px color-mix(in srgb, var(--accent, #{$orange-ndb}) 16%, transparent);
+
+    .overlay { 
+      opacity: 1; 
+    }
   }
 }
 
-// LIGHTBOX / MODAL DE ALTA RESOLUCIÓN (CORREGIDO A COLOR BLANCO)
+// LIGHTBOX / MODAL DE ALTA RESOLUCIÓN
 .lightbox {
   position: fixed;
   inset: 0;
-  background: rgba(255, 255, 255, 0.96); // Modificado a blanco con opacidad alta
+  background: rgba(255, 255, 255, 0.96);
   z-index: 9999;
   display: flex;
   justify-content: center;
   align-items: center;
   padding: 20px;
-  backdrop-filter: blur(15px); // Blur un poco más pronunciado para dar elegancia
+  backdrop-filter: blur(15px);
   animation: fadeIn 0.3s ease;
 
   .nav-btn {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    background: rgba(0, 0, 0, 0.04); // Botones oscuros suaves sobre fondo claro
+    background: rgba(0, 0, 0, 0.04);
     border: 1px solid rgba(0, 0, 0, 0.05);
-    color: #222;                     // Iconos oscuros
+    color: #222;
     width: 60px;
     height: 60px;
     border-radius: 50%;
@@ -217,9 +232,9 @@ $font-roboto: 'Roboto', sans-serif;
     z-index: 10000;
 
     &:hover {
-      background: $orange-ndb;
+      background: var(--accent, #{$orange-ndb});
       color: white;
-      border-color: $orange-ndb;
+      border-color: var(--accent, #{$orange-ndb});
       transform: translateY(-50%) scale(1.1);
     }
 
@@ -239,7 +254,7 @@ $font-roboto: 'Roboto', sans-serif;
   .counter {
     position: absolute;
     bottom: -40px;
-    color: #666; // Texto oscuro legible sobre fondo claro
+    color: #666;
     font-family: $font-roboto;
     font-size: 0.9rem;
     letter-spacing: 2px;
@@ -258,8 +273,8 @@ $font-roboto: 'Roboto', sans-serif;
       max-height: 85vh;
       object-fit: contain;
       border-radius: 16px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08); // Sombra difuminada de objeto claro
-      border: 4px solid #ffffff; // Marco limpio blanco para la foto en HD
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+      border: 4px solid #ffffff;
     }
 
     .close-x {
@@ -268,13 +283,13 @@ $font-roboto: 'Roboto', sans-serif;
       right: 0;
       background: none; 
       border: none;
-      color: #222; // Botón "X" oscuro para contraste impecable
+      color: #222;
       font-size: 3.5rem;
       font-weight: 200;
       cursor: pointer;
       transition: color 0.2s;
 
-      &:hover { color: $orange-ndb; }
+      &:hover { color: var(--accent, #{$orange-ndb}); }
 
       @media (max-width: 768px) {
         top: -50px;

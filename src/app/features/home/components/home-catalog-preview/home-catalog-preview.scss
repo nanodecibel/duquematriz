@@ -50,9 +50,17 @@ $font-roboto: 'Roboto', sans-serif;
 .catalogo-card {
   background: white;
   border-radius: 40px;
-  overflow: visible; // 🔥 CLAVE: antes estaba hidden
+  overflow: visible;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
   transition: transform 0.3s ease;
+
+  &:nth-child(2) .card-body .card-diagonal-ray {
+    animation-delay: 2.2s;
+  }
+
+  &:nth-child(3) .card-body .card-diagonal-ray {
+    animation-delay: 4.4s;
+  }
 
   &:hover {
     transform: translateY(-10px);
@@ -72,13 +80,9 @@ $font-roboto: 'Roboto', sans-serif;
     flex-direction: column;
     justify-content: center;
 
-    /* 🔥 AHORA SÍ: 4 ESQUINAS REDONDEADAS */
     border-radius: 40px;
-
-    /* 🔥 SEPARACIÓN PARA QUE SE NOTE */
     margin: 0 15px;
-
-    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
 
     h3 {
       font-family: $font-bebas;
@@ -87,7 +91,9 @@ $font-roboto: 'Roboto', sans-serif;
       margin-bottom: 15px;
       line-height: 1.2;
 
-      span { color: $orange-duque; }
+      span {
+        color: $orange-duque;
+      }
     }
 
     p {
@@ -99,8 +105,10 @@ $font-roboto: 'Roboto', sans-serif;
   }
 
   .card-body {
+    position: relative;
+    overflow: hidden;
     padding: 40px 20px;
-    margin-top: 15px; // 🔥 separación entre cápsulas
+    margin-top: 15px;
 
     background: linear-gradient(to bottom, #ffffff 0%, #e8e8e8 100%);
     border-radius: 40px;
@@ -109,7 +117,29 @@ $font-roboto: 'Roboto', sans-serif;
     justify-content: center;
     align-items: center;
 
+    .card-diagonal-ray {
+      position: absolute;
+      top: -60%;
+      left: -20%;
+      width: 2px;
+      height: 220%;
+      transform: rotate(28deg);
+      pointer-events: none;
+      z-index: 1;
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        color-mix(in srgb, $orange-duque 22%, transparent) 45%,
+        rgba(255, 255, 255, 0.92) 50%,
+        color-mix(in srgb, $orange-duque 22%, transparent) 55%,
+        transparent 100%
+      );
+      animation: catalogDiagonalRay 7.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
     .icon-wrapper {
+      position: relative;
+      z-index: 2;
       width: 150px;
       height: 150px;
 
@@ -122,8 +152,25 @@ $font-roboto: 'Roboto', sans-serif;
         max-height: 100%;
         object-fit: contain;
         transition: transform 0.5s ease;
-        filter: drop-shadow(0 10px 15px rgba(0,0,0,0.2));
+        filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.2));
       }
     }
+  }
+}
+
+@keyframes catalogDiagonalRay {
+  0% {
+    left: -20%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    left: 120%;
+    opacity: 0;
   }
 }

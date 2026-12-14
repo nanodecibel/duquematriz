@@ -11,6 +11,7 @@ import { CommonModule } from '@angular/common';
 export class ProductGallery {
   @Input() title: string = '';
   @Input() images: string[] = [];
+  @Input() accentColor: string = '#f26a28';
 
   // Entradas individuales requeridas por el template de product-detail
   @Input() gallery2d: string[] = [];

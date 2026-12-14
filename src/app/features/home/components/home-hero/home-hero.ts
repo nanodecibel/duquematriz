@@ -1,5 +1,16 @@
-import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import {
+  Component,
+  OnInit,
+  AfterViewInit,
+  OnDestroy,
+  ChangeDetectorRef,
+  ViewChildren,
+  QueryList,
+  ElementRef,
+  Inject,
+  PLATFORM_ID
+} from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 
 @Component({
@@ -9,70 +20,78 @@ import { RouterModule } from '@angular/router';
   templateUrl: './home-hero.html',
   styleUrl: './home-hero.scss'
 })
-export class HomeHero implements OnInit, OnDestroy {
-  images: string[] = [
-    'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/home-page/hero1.jpg',
-    'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/home-page/hero2.png',
-    'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/home-page/hero3.jpg',
-    'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/home-page/hero4.jpg',
-    'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/home-page/hero5.jpg',
-    'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/home-page/hero6.jpg',
-    'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/home-page/hero7.jpg'
+export class HomeHero implements OnInit, AfterViewInit, OnDestroy {
+  @ViewChildren('bgVideo') bgVideosRef?: QueryList<ElementRef<HTMLVideoElement>>;
 
+  // Reemplaza estas URLs con los enlaces directos de tus 2 videos en Cloudflare R2
+  videos: string[] = [
+    'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/home-page/heroVid1.mp4',
+    'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/home-page/heroVid2.mp4'
   ];
 
-  currentSlide: number = 0;
-  private intervalId: any;
-  
+  posterUrl: string = 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/home-page/hero1.jpg';
+  currentVideoIndex: number = 0;
+
   // Lógica de la palabra animada
-  words: string[] = ['ALMACENAJE', 'EXHIBICIÓN', 'METALMECÁNICA'];
+  words: string[] = ['ALMACENAJE', 'EXHIBICIÓN', 'RETAIL', 'METALMECÁNICA'];
   currentWordIndex: number = 0;
   isChanging: boolean = false;
   private wordIntervalId: any;
+  private wordTimeoutId: any;
 
-  constructor(private cdr: ChangeDetectorRef) {}
+  constructor(
+    private cdr: ChangeDetectorRef,
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) {}
 
   ngOnInit(): void {
-    this.startAutoPlay();
-    this.startWordAnimation();
+    if (isPlatformBrowser(this.platformId)) {
+      this.startWordAnimation();
+    }
   }
 
-  startAutoPlay(): void {
-    this.stopAutoPlay();
-    this.intervalId = setInterval(() => {
-      this.nextSlide();
-    }, 4000);
+  ngAfterViewInit(): void {
+    if (isPlatformBrowser(this.platformId)) {
+      this.playVideoAtIndex(0);
+    }
+  }
+
+  onVideoEnded(endedIndex: number): void {
+    if (endedIndex !== this.currentVideoIndex) return;
+
+    const nextIndex = (this.currentVideoIndex + 1) % this.videos.length;
+    this.currentVideoIndex = nextIndex;
+    this.cdr.detectChanges();
+    this.playVideoAtIndex(nextIndex);
+  }
+
+  private playVideoAtIndex(index: number): void {
+    const videoElements = this.bgVideosRef?.toArray();
+    if (!videoElements || !videoElements[index]) return;
+
+    const targetVideo = videoElements[index].nativeElement;
+    targetVideo.muted = true;
+    targetVideo.currentTime = 0;
+    targetVideo.play().catch(() => {
+      // Fallback silencioso si el navegador restringe autoplay
+    });
   }
 
   startWordAnimation(): void {
     this.wordIntervalId = setInterval(() => {
-      this.isChanging = true; // Inicia desvanecimiento
+      this.isChanging = true;
       this.cdr.detectChanges();
 
-      setTimeout(() => {
+      this.wordTimeoutId = setTimeout(() => {
         this.currentWordIndex = (this.currentWordIndex + 1) % this.words.length;
-        this.isChanging = false; // Aparece nueva palabra
+        this.isChanging = false;
         this.cdr.detectChanges();
-      }, 500); // Duración de la transición de salida
-    }, 3000); // Cambia cada 3 segundos
-  }
-
-  stopAutoPlay(): void {
-    if (this.intervalId) clearInterval(this.intervalId);
-    if (this.wordIntervalId) clearInterval(this.wordIntervalId);
-  }
-
-  nextSlide(): void {
-    this.currentSlide = (this.currentSlide + 1) % this.images.length;
-    this.cdr.detectChanges();
-  }
-
-  setSlide(index: number): void {
-    this.currentSlide = index;
-    this.startAutoPlay();
+      }, 500);
+    }, 3000);
   }
 
   ngOnDestroy(): void {
-    this.stopAutoPlay();
+    if (this.wordIntervalId) clearInterval(this.wordIntervalId);
+    if (this.wordTimeoutId) clearTimeout(this.wordTimeoutId);
   }
 }

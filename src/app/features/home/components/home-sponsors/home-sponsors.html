@@ -1,0 +1,45 @@
+<section class="sponsors-section">
+  <div class="tech-grid-bg" aria-hidden="true"></div>
+
+  <div class="sponsors-header">
+    <h2>ELLOS HAN <span>CONFIADO</span> EN NOSOTROS</h2>
+    <div class="header-divider" aria-hidden="true"></div>
+    <p class="subtitle">
+      Algunas de las marcas y empresas que respaldan nuestra trayectoria en equipamiento comercial e industrial.
+    </p>
+  </div>
+
+  <div class="marquee-container">
+    <!-- FILA 1: Desplazamiento hacia la izquierda -->
+    <div class="marquee-row">
+      <div class="marquee-track track-left">
+        <div class="sponsor-card" *ngFor="let sponsor of topRowSponsors">
+          <span class="card-accent"></span>
+          <img [src]="sponsor.logoUrl" [alt]="sponsor.name" loading="lazy" />
+        </div>
+      </div>
+      <div class="marquee-track track-left" aria-hidden="true">
+        <div class="sponsor-card" *ngFor="let sponsor of topRowSponsors">
+          <span class="card-accent"></span>
+          <img [src]="sponsor.logoUrl" [alt]="sponsor.name" loading="lazy" />
+        </div>
+      </div>
+    </div>
+
+    <!-- FILA 2: Desplazamiento hacia la derecha -->
+    <div class="marquee-row">
+      <div class="marquee-track track-right">
+        <div class="sponsor-card" *ngFor="let sponsor of bottomRowSponsors">
+          <span class="card-accent"></span>
+          <img [src]="sponsor.logoUrl" [alt]="sponsor.name" loading="lazy" />
+        </div>
+      </div>
+      <div class="marquee-track track-right" aria-hidden="true">
+        <div class="sponsor-card" *ngFor="let sponsor of bottomRowSponsors">
+          <span class="card-accent"></span>
+          <img [src]="sponsor.logoUrl" [alt]="sponsor.name" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

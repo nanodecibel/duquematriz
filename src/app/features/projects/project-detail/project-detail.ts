@@ -1,6 +1,6 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { Component, HostListener, Inject, OnDestroy, OnInit, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-project-detail',
@@ -9,12 +9,12 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
   templateUrl: './project-detail.html',
   styleUrl: './project-detail.scss',
 })
-export class ProjectDetail implements OnInit {
+export class ProjectDetail implements OnInit, OnDestroy {
   proyecto: any = null;
+  selectedImageIndex = 0;
   showModal = false;
   currentIndex = 0;
 
-  // Reemplaza este número con el tuyo (incluye código de país, sin el + ni espacios)
   private readonly WHATSAPP_NUMBER = '593997778888';
 
   private proyectosData = [
@@ -47,8 +47,9 @@ export class ProjectDetail implements OnInit {
       ubicacion: 'Santo Domingo, Ecuador',
       anio: '2025',
       area: '127 m²',
-      equipos: ['Gondolas Bilaterales', 'Goldolas Tope', 'Vitrinas'],
-      imagenes: ['https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/projects/montero-bomboli/1.jpg',
+      equipos: ['Góndolas Bilaterales', 'Góndolas Tope', 'Vitrinas'],
+      imagenes: [
+        'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/projects/montero-bomboli/1.jpg',
         'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/projects/montero-bomboli/2.jpg',
         'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/projects/montero-bomboli/3.jpg',
         'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/projects/montero-bomboli/4.jpg',
@@ -62,13 +63,14 @@ export class ProjectDetail implements OnInit {
       titulo: 'Proyecto 3',
       linea: 'retail',
       color: '#6cbc44',
-      descripcionLarga: 'Equipamos un nuevo local en Loja con muebles de retail de alta gama. La perfecta combinacion de metal y madera no solo aporta una estetica sofisticada, sino que garantiza la versatilidad y la resistencia necesarias para soportar cualquier tipo de carga. Un mobiliario diseñado para hacer resaltar cada producto y cautivar a los clientes durante sus compras.',
+      descripcionLarga: 'Equipamos un nuevo local en Loja con muebles de retail de alta gama. La perfecta combinación de metal y madera no solo aporta una estética sofisticada, sino que garantiza la versatilidad y la resistencia necesarias para soportar cualquier tipo de carga. Un mobiliario diseñado para hacer resaltar cada producto y cautivar a los clientes durante sus compras.',
       ubicacion: 'Loja, Ecuador',
       anio: '2025',
       area: '1044 m²',
       equipos: ['Muebles Premium Retail'],
-      imagenes: ['https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/projects/papeler%C3%ADa-megasantiago/1.jpg', 
-        'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/projects/papeler%C3%ADa-megasantiago/2.jpg', 
+      imagenes: [
+        'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/projects/papeler%C3%ADa-megasantiago/1.jpg',
+        'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/projects/papeler%C3%ADa-megasantiago/2.jpg',
         'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/projects/papeler%C3%ADa-megasantiago/3.jpg',
         'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/projects/papeler%C3%ADa-megasantiago/4.jpg',
         'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/projects/papeler%C3%ADa-megasantiago/5.jpg',
@@ -80,47 +82,93 @@ export class ProjectDetail implements OnInit {
 
   constructor(
     private route: ActivatedRoute,
-    private router: Router
-  ) { }
+    private router: Router,
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) {}
 
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
-    this.proyecto = this.proyectosData.find(p => p.id === id);
+    this.proyecto = this.proyectosData.find(p => p.id === id) || null;
+    this.selectedImageIndex = 0;
   }
 
-  /**
-   * Navega de regreso a la sección de proyectos
-   */
   goBack(): void {
-    this.router.navigate(['/projects']);
+    if (this.proyecto?.linea) {
+      this.router.navigate(['/projects'], { queryParams: { line: this.proyecto.linea } });
+    } else {
+      this.router.navigate(['/projects']);
+    }
   }
 
-  // --- MÉTODOS DE LA GALERÍA ---
-  openModal(index: number) {
+  // --- MÉTODOS DEL VISOR PRINCIPAL ---
+  selectImage(index: number): void {
+    this.selectedImageIndex = index;
+  }
+
+  nextStagePhoto(e: Event): void {
+    e.stopPropagation();
+    if (!this.proyecto?.imagenes?.length) return;
+    this.selectedImageIndex = (this.selectedImageIndex + 1) % this.proyecto.imagenes.length;
+  }
+
+  prevStagePhoto(e: Event): void {
+    e.stopPropagation();
+    if (!this.proyecto?.imagenes?.length) return;
+    this.selectedImageIndex =
+      (this.selectedImageIndex - 1 + this.proyecto.imagenes.length) % this.proyecto.imagenes.length;
+  }
+
+  // --- MÉTODOS DEL MODAL PANTALLA COMPLETA ---
+  openModal(index: number): void {
     this.currentIndex = index;
     this.showModal = true;
-    document.body.style.overflow = 'hidden';
+    this.toggleBodyScroll(true);
   }
 
-  closeModal() {
+  closeModal(): void {
     this.showModal = false;
-    document.body.style.overflow = 'auto';
+    this.toggleBodyScroll(false);
   }
 
-  nextPhoto(e: Event) {
+  nextPhoto(e: Event): void {
     e.stopPropagation();
     this.currentIndex = (this.currentIndex + 1) % this.proyecto.imagenes.length;
   }
 
-  prevPhoto(e: Event) {
+  prevPhoto(e: Event): void {
     e.stopPropagation();
-    this.currentIndex = (this.currentIndex - 1 + this.proyecto.imagenes.length) % this.proyecto.imagenes.length;
+    this.currentIndex =
+      (this.currentIndex - 1 + this.proyecto.imagenes.length) % this.proyecto.imagenes.length;
   }
 
-  // --- MÉTODO WHATSAPP ---
-  contactarWhatsApp() {
-    const mensaje = `Hola, me interesa cotizar un proyecto similar a: ${this.proyecto.titulo}`;
+  @HostListener('document:keydown', ['$event'])
+  onKeyDown(event: KeyboardEvent): void {
+    if (!this.showModal) return;
+
+    if (event.key === 'Escape') {
+      this.closeModal();
+    } else if (event.key === 'ArrowRight') {
+      this.currentIndex = (this.currentIndex + 1) % this.proyecto.imagenes.length;
+    } else if (event.key === 'ArrowLeft') {
+      this.currentIndex =
+        (this.currentIndex - 1 + this.proyecto.imagenes.length) % this.proyecto.imagenes.length;
+    }
+  }
+
+  contactarWhatsApp(): void {
+    if (!isPlatformBrowser(this.platformId) || !this.proyecto) return;
+    const mensaje = `Hola DuqueMatriz, me interesa cotizar un proyecto similar a: ${this.proyecto.titulo} (Línea ${this.proyecto.linea}).`;
     const url = `https://wa.me/${this.WHATSAPP_NUMBER}?text=${encodeURIComponent(mensaje)}`;
-    window.open(url, '_blank');
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+
+  private toggleBodyScroll(lock: boolean): void {
+    if (isPlatformBrowser(this.platformId)) {
+      document.body.style.overflow = lock ? 'hidden' : '';
+    }
+  }
+
+  ngOnDestroy(): void {
+    this.toggleBodyScroll(false);
   }
 }

@@ -1,75 +1,163 @@
 $font-bebas: 'Bebas Neue', sans-serif;
 $font-roboto: 'Roboto', sans-serif;
 $orange-ndb: #f26a28;
+$steel-border: #d8dce2;
 
 .product-detail-page {
+  --accent: #{$orange-ndb};
   max-width: 1400px;
   margin: 0 auto;
-  padding: 40px 20px;
+  padding: 32px 20px 60px 20px;
   animation: fadeIn 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-// Estilos para la navegación de regreso
-.back-navigation {
-  max-width: 1200px;
-  margin: 0 auto 2rem auto;
-  
-  .btn-back {
+/* =========================================================
+   BARRA SUPERIOR EN ACERO SATINADO MICROPERFORADO
+   ========================================================= */
+.top-steel-bar {
+  position: relative;
+  max-width: 1280px;
+  margin: 0 auto 2.5rem auto;
+  padding: 12px 22px;
+  border-radius: 16px;
+  border: 1px solid $steel-border;
+  overflow: hidden;
+
+  background-color: #f5f7f9;
+  background-image:
+    radial-gradient(rgba(28, 30, 34, 0.09) 1.1px, transparent 1.1px),
+    linear-gradient(135deg, #eceff3 0%, #ffffff 50%, #e9ecf1 100%);
+  background-size: 18px 18px, 100% 100%;
+  box-shadow:
+    0 6px 20px rgba(18, 22, 28, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent 0px,
+      transparent 28px,
+      rgba(255, 255, 255, 0.45) 30px,
+      color-mix(in srgb, var(--accent) 5%, transparent) 32px,
+      transparent 34px
+    );
+    background-size: 200% 200%;
+    animation: subtleSteelSheen 18s linear infinite;
+  }
+
+  .steel-diagonal-ray {
+    position: absolute;
+    top: -60%;
+    left: -15%;
+    width: 2px;
+    height: 220%;
+    transform: rotate(28deg);
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      color-mix(in srgb, var(--accent) 35%, transparent) 45%,
+      rgba(255, 255, 255, 0.9) 50%,
+      color-mix(in srgb, var(--accent) 35%, transparent) 55%,
+      transparent 100%
+    );
+    animation: diagonalRayPass 7.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  .bar-inner {
+    position: relative;
+    z-index: 2;
     display: flex;
     align-items: center;
-    gap: 12px;
-    background: transparent;
-    
-    // --- Transformación a Botón con Borde ---
-    border: 1px solid #e0e0e0;
-    border-radius: 8px;
-    padding: 8px 20px;
-    
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(28, 30, 34, 0.12);
+    border-radius: 10px;
+    padding: 8px 18px;
     cursor: pointer;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    
-    // El icono conserva el naranja de la marca
+
     i {
-      color: $orange-ndb;
-      font-size: 1rem;
-      transition: transform 0.3s ease;
+      color: var(--accent, #{$orange-ndb});
+      font-size: 0.95rem;
+      transition: transform 0.3s ease, color 0.3s ease;
     }
 
-    // El texto usa la fuente Bebas
     span {
       font-family: $font-bebas;
-      font-size: 1.1rem;
-      color: #888;
+      font-size: 1.08rem;
+      color: #525863;
       letter-spacing: 1.5px;
       transition: color 0.3s ease;
     }
 
     &:hover {
-      background-color: $orange-ndb;
-      border-color: white;
-      
+      background-color: var(--accent, #{$orange-ndb});
+      border-color: var(--accent, #{$orange-ndb});
+      box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 25%, transparent);
+
       i {
-        transform: translateX(-5px); // Animación de retroceso
+        transform: translateX(-4px);
         color: white;
       }
-      
+
       span {
-        color: white; // El texto gana peso visual
+        color: white;
       }
     }
 
     &:active {
-      transform: scale(0.97); // Feedback táctil de presión
-      background-color: #f0f0f0;
+      transform: scale(0.97);
+    }
+  }
+
+  .line-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+    font-family: $font-bebas;
+    font-size: 1rem;
+    letter-spacing: 1.8px;
+    color: #1c1e22;
+
+    @media (max-width: 520px) {
+      display: none;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
     }
   }
 }
+
+/* =========================================================
+   LAYOUT PRINCIPAL 2 COLUMNAS (VISOR + INFO)
+   ========================================================= */
 .hero-container {
-  margin-bottom: 80px;
+  margin-bottom: 52px;
 
   .content-wrapper {
     display: grid;
-    grid-template-columns: 1.2fr 0.8fr; 
+    grid-template-columns: 1.2fr 0.8fr;
     gap: 60px;
     align-items: start;
 
@@ -82,11 +170,34 @@ $orange-ndb: #f26a28;
 
 .viewer-column {
   position: sticky;
-  top: 120px; 
+  top: 120px;
   z-index: 10;
-  
+
   @media (max-width: 1100px) {
     position: static;
+  }
+
+  .viewer-steel-frame {
+    position: relative;
+    border-radius: 26px;
+    padding: 4px;
+    border: 1px solid color-mix(in srgb, var(--accent) 22%, $steel-border);
+    background: linear-gradient(145deg, #f3f5f8 0%, #ffffff 55%, #eceff4 100%);
+    box-shadow: 0 12px 32px rgba(18, 22, 28, 0.05);
+    overflow: hidden;
+
+    .frame-laser-glint {
+      position: absolute;
+      top: 0;
+      left: -35%;
+      width: 32%;
+      height: 2px;
+      pointer-events: none;
+      z-index: 5;
+      background: linear-gradient(90deg, transparent, var(--accent), rgba(255, 255, 255, 0.9), transparent);
+      opacity: 0.75;
+      animation: frameGlintSweep 6.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
   }
 
   .no-3d-placeholder {
@@ -121,16 +232,97 @@ $orange-ndb: #f26a28;
 .info-column {
   display: flex;
   flex-direction: column;
-  gap: 0; 
+  gap: 0;
 }
 
+/* =========================================================
+   SECCIÓN DE GALERÍAS Y PAR DE LÁSERES OPUESTOS
+   ========================================================= */
 .galleries-section {
   display: flex;
   flex-direction: column;
-  gap: 100px; 
-  margin-top: 60px;
-  border-top: 1px solid #f0f0f0;
-  padding-top: 80px;
+  gap: 0;
+  padding-top: 12px;
+}
+
+.dual-laser-divider {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 1200px;
+  width: 100%;
+  margin: -14px auto;
+  padding: 2px 0;
+
+  .laser-rail {
+    position: relative;
+    width: 100%;
+    height: 1.5px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(28, 30, 34, 0.08) 20%,
+      rgba(28, 30, 34, 0.08) 80%,
+      transparent 100%
+    );
+    overflow: hidden;
+  }
+
+  .laser-ray {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 26%;
+    border-radius: 999px;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow:
+        0 0 4px 1px #ffffff,
+        0 0 10px 2.5px var(--accent);
+    }
+
+    // Haz 1: Izquierda a Derecha
+    &.ray-ltr {
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        color-mix(in srgb, var(--accent) 40%, transparent) 45%,
+        var(--accent) 95%,
+        #ffffff 100%
+      );
+      animation: laserLeftToRight 3.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+      &::after {
+        right: -2px;
+      }
+    }
+
+    // Haz 2: Derecha a Izquierda
+    &.ray-rtl {
+      background: linear-gradient(
+        270deg,
+        transparent 0%,
+        color-mix(in srgb, var(--accent) 40%, transparent) 45%,
+        var(--accent) 95%,
+        #ffffff 100%
+      );
+      animation: laserRightToLeft 4.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+      &::after {
+        left: -2px;
+      }
+    }
+  }
 }
 
 .loading-state {
@@ -145,7 +337,7 @@ $orange-ndb: #f26a28;
     width: 50px;
     height: 50px;
     border: 4px solid #f3f3f3;
-    border-top: 4px solid $orange-ndb;
+    border-top: 4px solid var(--accent, #{$orange-ndb});
     border-radius: 50%;
     animation: spin 1s linear infinite;
   }
@@ -158,12 +350,94 @@ $orange-ndb: #f26a28;
   }
 }
 
+/* =========================================================
+   ANIMACIONES
+   ========================================================= */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes subtleSteelSheen {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 100% 100%;
+  }
+}
+
+@keyframes diagonalRayPass {
+  0% {
+    left: -15%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    left: 115%;
+    opacity: 0;
+  }
+}
+
+@keyframes frameGlintSweep {
+  0% {
+    left: -35%;
+  }
+  100% {
+    left: 115%;
+  }
+}
+
+@keyframes laserLeftToRight {
+  0% {
+    left: -28%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    left: 105%;
+    opacity: 0;
+  }
+}
+
+@keyframes laserRightToLeft {
+  0% {
+    right: -28%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    right: 105%;
+    opacity: 0;
+  }
 }

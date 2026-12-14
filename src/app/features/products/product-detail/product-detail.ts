@@ -18,6 +18,7 @@ import { ProductGallery } from './product-gallery/product-gallery';
 })
 export class ProductDetail implements OnInit {
   product?: Product;
+  lineId: 'industrial' | 'comercial' = 'industrial';
   accentColor: string = '#f26a28'; // Naranja industrial por defecto
 
   constructor(
@@ -35,6 +36,7 @@ export class ProductDetail implements OnInit {
 
         if (indProduct) {
           this.product = { ...indProduct };
+          this.lineId = 'industrial';
           this.accentColor = '#f26a28'; // Naranja Industrial
           return;
         }
@@ -44,6 +46,7 @@ export class ProductDetail implements OnInit {
 
         if (comProduct) {
           this.product = { ...comProduct };
+          this.lineId = 'comercial';
           this.accentColor = '#1e40af'; // Azul Comercial
           return;
         }
@@ -55,6 +58,20 @@ export class ProductDetail implements OnInit {
   }
 
   goBack(): void {
-    this.router.navigate(['/products']);
+    if (!this.product) {
+      this.router.navigate(['/products']);
+      return;
+    }
+
+    const queryParams: Record<string, string> = {
+      line: this.lineId,
+      family: this.product.familyId
+    };
+
+    if (this.product.subfamilyId && this.product.subfamilyId.trim() !== '') {
+      queryParams['subfamily'] = this.product.subfamilyId;
+    }
+
+    this.router.navigate(['/products'], { queryParams });
   }
 }

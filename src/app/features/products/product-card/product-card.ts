@@ -42,7 +42,6 @@ export class ProductCard {
       event.preventDefault();
       this.cardClick.emit();
     } else if (this.product) {
-      // Navegación dinámica limpia a /products/:id
       this.router.navigate(['/products', this.product.id]);
     }
   }

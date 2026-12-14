@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 export interface ProductLine {
@@ -16,9 +16,8 @@ export interface ProductLine {
   styleUrl: './line-selector.scss'
 })
 export class LineSelector {
+  @Input() selectedId: string = '';
   @Output() lineSelected = new EventEmitter<ProductLine>();
-  
-  selectedId: string = '';
 
   // Orden corregido: Industrial -> Comercial -> Retail
   lines: ProductLine[] = [
@@ -32,7 +31,7 @@ export class LineSelector {
       id: 'comercial', 
       name: 'COMERCIAL', 
       color: '#1750a0', 
-      image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/line-selector/comercial.jpg' 
+      image: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/products/line-selector/comercial1.jpg' 
     },
     { 
       id: 'retail', 

@@ -1,11 +1,20 @@
-<div class="product-detail-page" *ngIf="product">
+<div class="product-detail-page" *ngIf="product" [style.--accent]="accentColor">
     
-    <!-- Navegación de regreso -->
-    <div class="back-navigation">
-        <button class="btn-back" (click)="goBack()">
-            <i class="fa-solid fa-arrow-left"></i>
-            <span>VOLVER A PRODUCTOS</span>
-        </button>
+    <!-- Barra superior en acero satinado con destello diagonal sutil -->
+    <div class="top-steel-bar">
+        <span class="steel-diagonal-ray" aria-hidden="true"></span>
+
+        <div class="bar-inner">
+            <button type="button" class="btn-back" (click)="goBack()">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>VOLVER A PRODUCTOS</span>
+            </button>
+
+            <div class="line-badge" aria-hidden="true">
+                <span class="badge-dot"></span>
+                <span>LÍNEA {{ lineId === 'industrial' ? 'INDUSTRIAL' : 'COMERCIAL' }}</span>
+            </div>
+        </div>
     </div>
 
     <!-- Layout principal 2 columnas (Visor + Info) -->
@@ -13,7 +22,13 @@
         <div class="content-wrapper">
             
             <div class="viewer-column">
-                <app-viewer3d [viewerData]="product.viewer3d"></app-viewer3d>
+                <div class="viewer-steel-frame">
+                    <span class="frame-laser-glint" aria-hidden="true"></span>
+                    <app-viewer3d 
+                        [viewerData]="product.viewer3d"
+                        [accentColor]="accentColor">
+                    </app-viewer3d>
+                </div>
             </div>
 
             <div class="info-column">
@@ -30,14 +45,30 @@
     <div class="galleries-section">
         <app-product-gallery 
             *ngIf="product.gallery2d && product.gallery2d.length > 0"
-            title="RENDERS 3D & VISTAS TÉCNICAS"
-            [gallery2d]="product.gallery2d">
+            title="RENDERS"
+            [gallery2d]="product.gallery2d"
+            [accentColor]="accentColor">
         </app-product-gallery>
+
+        <!-- Par de haces láser en sentido contrario entre Renders y Fotografías -->
+        <div
+            class="dual-laser-divider"
+            *ngIf="(product.gallery2d && product.gallery2d.length > 0) && (product.galleryReal && product.galleryReal.length > 0)"
+            aria-hidden="true"
+        >
+            <div class="laser-rail">
+                <span class="laser-ray ray-ltr"></span>
+            </div>
+            <div class="laser-rail">
+                <span class="laser-ray ray-rtl"></span>
+            </div>
+        </div>
 
         <app-product-gallery 
             *ngIf="product.galleryReal && product.galleryReal.length > 0"
-            title="GALERÍA DE PROYECTOS REALES"
-            [galleryReal]="product.galleryReal">
+            title="FOTOGRAFÍAS"
+            [galleryReal]="product.galleryReal"
+            [accentColor]="accentColor">
         </app-product-gallery>
     </div>
 

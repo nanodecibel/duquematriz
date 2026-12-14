@@ -16,10 +16,12 @@ export class FamilyNav {
   // Recibe el listado de familias según la línea de negocio seleccionada
   @Input() families: Family[] = [];
 
+  // Recibe el ID de la familia seleccionada desde el componente padre (Products)
+  @Input() selectedFamilyId: string = '';
+
   // Emite la familia seleccionada al componente padre (Products)
   @Output() familySelected = new EventEmitter<Family>();
 
-  selectedFamilyId: string = '';
   isExpanded: boolean = false;
 
   selectFamily(family: Family) {

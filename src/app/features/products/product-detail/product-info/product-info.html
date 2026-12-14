@@ -53,13 +53,37 @@
   </div>
 
   <div class="bottom-details">
-    <div class="detail-pill">
+    <div class="detail-pill" *ngIf="!isExcludedFromColors">
       <i class="fa-solid fa-palette"></i>
       <span>Pintura Electrostática</span>
     </div>
     <div class="detail-pill">
       <i class="fa-solid fa-shield-halved"></i>
       <span>Alta Resistencia</span>
+    </div>
+  </div>
+
+  <!-- PALETA DE COLORES DISPONIBLES (Solo productos que tengan colors y no estén excluidos) -->
+  <div class="colors-section" *ngIf="hasColors">
+    <div class="colors-header">
+      <span class="colors-title">COLORES DISPONIBLES</span>
+      <span class="active-color-name" *ngIf="activeColorName">{{ activeColorName }}</span>
+    </div>
+
+    <div class="swatches-grid" role="list" aria-label="Colores disponibles">
+      <button
+        type="button"
+        class="color-swatch"
+        *ngFor="let color of product.colors"
+        [style.background-color]="color.hex"
+        [class.is-light]="isLightColor(color.hex)"
+        [class.is-selected]="selectedColor?.hex === color.hex"
+        [attr.aria-label]="color.name"
+        [attr.data-tooltip]="color.name"
+        (mouseenter)="hoveredColor = color"
+        (mouseleave)="hoveredColor = null"
+        (click)="selectColor(color)">
+      </button>
     </div>
   </div>
 </div>

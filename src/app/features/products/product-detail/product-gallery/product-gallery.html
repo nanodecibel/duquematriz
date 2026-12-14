@@ -1,4 +1,4 @@
-<div class="gallery-wrapper" *ngIf="displayImages && displayImages.length > 0">
+<div class="gallery-wrapper" [style.--accent]="accentColor" *ngIf="displayImages && displayImages.length > 0">
   
   <div class="gallery-header">
     <h2>{{ title }}</h2>

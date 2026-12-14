@@ -1,4 +1,30 @@
-<div class="viewer-wrapper" *ngIf="viewerData">
+<div #viewerWrapper class="viewer-wrapper" [class.is-fullscreen]="isFullscreen" [style.--accent]="accentColor" *ngIf="viewerData">
+
+  <!-- Botón de Pantalla Completa (visible en todos los casos) -->
+  <button
+    type="button"
+    class="fullscreen-btn"
+    (click)="toggleFullscreen()"
+    [attr.aria-label]="isFullscreen ? 'Salir de pantalla completa' : 'Expandir a pantalla completa'"
+    [title]="isFullscreen ? 'Salir de pantalla completa' : 'Pantalla completa'">
+    <i class="fa-solid" [ngClass]="isFullscreen ? 'fa-compress' : 'fa-expand'"></i>
+  </button>
+
+  <!-- Overlay de Carga con Porcentaje y Barra de Progreso -->
+  <div class="loader-overlay" [class.is-hidden]="isModelReady" aria-live="polite">
+    <div class="loader-card">
+      <div class="spinner-ring">
+        <div class="ndb-spinner"></div>
+        <span class="progress-number">{{ loadProgress }}%</span>
+      </div>
+
+      <span class="loading-text">CARGANDO MODELO 3D</span>
+
+      <div class="progress-track">
+        <div class="progress-fill" [style.width.%]="loadProgress"></div>
+      </div>
+    </div>
+  </div>
 
   <div class="canvas-box" [class.is-loaded]="isModelReady">
 
@@ -19,29 +45,27 @@
       interpolation-decay="200"
       power-preference="high-performance"
 
+      (progress)="handleProgress($event)"
       (load)="handleLoad()"
       (error)="handleError($event)"
 
       touch-action="pan-y"
       alt="Visor Industrial Duque Matriz">
 
-      <div slot="poster" class="model-poster">
-        <div class="loader-content">
-          <div class="ndb-spinner"></div>
-          <span class="loading-text">CARGANDO MODELO 3D</span>
-        </div>
-      </div>
+      <!-- Vaciamos el poster por defecto para usar nuestro overlay visible -->
+      <div slot="poster"></div>
 
     </model-viewer>
 
   </div>
 
   <div class="controls-overlay">
-    <div class="switch-card">
-      <div class="toggle-container">
+    <div class="switch-card" [class.hint-only]="!hasLoadStates">
+      <div class="toggle-container" *ngIf="hasLoadStates">
         <span [class.active]="!showFull">Vacío</span>
 
         <button
+          type="button"
           class="ndb-switch"
           (click)="toggleView()"
           [class.is-on]="showFull"

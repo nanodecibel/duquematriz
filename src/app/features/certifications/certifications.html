@@ -1,38 +1,122 @@
 <section class="certifications-page">
   <div class="certifications-title-banner">
-    <h1>CERTIFICACIÓN</h1>
+    <h1>NORMATIVA & CERTIFICACIÓN</h1>
   </div>
 
-  <div class="container">
-    <div class="certification-card">
-      <div class="card-content">
-        <p class="intro-bold">
-          <strong>Bureau Veritas S.A.</strong> es una compañía global de servicios de ensayo, inspección y certificación.
-        </p>
-        
-        <p>
-          <strong>Bureau Veritas</strong> ofrece servicios y soluciones para asegurar que los activos de sus clientes, productos, infraestructura y procesos cumplen con las normas y reglamentos en materia de calidad, salud y seguridad, protección medioambiental y responsabilidad social.
-        </p>
+  <!-- BLOQUE 1: NORMATIVA DE DISEÑO -->
+  <div class="container normatives-block">
+    <div class="blueprint-panel">
+      <div class="laser-field" aria-hidden="true">
+        <span class="laser-ray ray-1"></span>
+        <span class="laser-ray ray-2"></span>
+      </div>
 
-        <p>
-          A finales de 2025, el grupo cuenta con más de 78.000 empleados en más de 1.400 oficinas y laboratorios ubicados en 140 países.
-        </p>
+      <div class="panel-body">
+        <header class="section-header">
+          <h2>NORMATIVA DE DISEÑO</h2>
+          <p class="section-intro">
+            En <strong>Duquematriz</strong>, cada sistema de almacenaje se analiza y diseña con base en normas internacionales reconocidas, adaptadas a las condiciones sísmicas y de carga del Ecuador:
+          </p>
+        </header>
 
-        <div class="seal-container">
-          <div class="seal-box">
-            <div class="seal-text">
-              <span class="certified">CERTIFIED</span>
-              <span class="iso">ISO 9001</span>
+        <!-- Franja limpia con los 3 Logos Oficiales (ANSI, RMI, NEC) -->
+        <div class="logos-showcase">
+          <div class="logo-unit" *ngFor="let logo of normativeLogos">
+            <div class="logo-visual">
+              <img [src]="logo.src" [alt]="logo.name + ' - ' + logo.fullName" loading="lazy" />
             </div>
-            <img src="https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/certifications/certifications1.png" alt="Bureau Veritas Logo" class="seal-logo">
+            <span class="logo-caption">{{ logo.fullName }}</span>
+          </div>
+        </div>
+
+        <!-- Especificación técnica limpia -->
+        <div class="standards-spec-grid">
+          <div
+            class="spec-entry"
+            *ngFor="let item of standards"
+            [class.is-rectora]="item.isPrimary"
+          >
+            <div class="spec-heading">
+              <span class="spec-code">{{ item.code }}</span>
+              <span class="rectora-tag" *ngIf="item.isPrimary">NORMA RECTORA</span>
+            </div>
+            <p class="spec-desc">{{ item.description }}</p>
+          </div>
+        </div>
+
+        <!-- Cierre Técnico -->
+        <div class="guarantee-footer">
+          <i class="fa-solid fa-shield-halved"></i>
+          <p>
+            Así garantizamos <strong>racks seguros, sismorresistentes</strong> y respaldados por una <strong>memoria de cálculo técnica</strong>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEPARADOR INTERMEDIO EN ACERO SATINADO -->
+  <div class="container">
+    <div class="steel-bridge-banner" aria-hidden="true">
+      <div class="laser-field">
+        <span class="laser-ray ray-top"></span>
+        <span class="laser-ray ray-bottom"></span>
+      </div>
+
+      <div class="bridge-inner">
+        <span class="tech-pill">INGENIERÍA ESTRUCTURAL</span>
+        <span class="tech-pill">CÁLCULO SISMORRESISTENTE</span>
+        <span class="tech-pill">MEMORIA TÉCNICA</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOQUE 2: CERTIFICACIÓN DE CALIDAD (ISO 9001) -->
+  <div class="container certification-block">
+    <div class="certification-card">
+      <div class="laser-field" aria-hidden="true">
+        <span class="laser-ray ray-1"></span>
+        <span class="laser-ray ray-2"></span>
+      </div>
+
+      <div class="panel-body">
+        <header class="section-header">
+          <h2>CERTIFICACIÓN DE CALIDAD</h2>
+          <p class="section-intro">
+            Nuestro sistema de gestión de calidad está avalado internacionalmente bajo la norma <strong>ISO 9001</strong> por <strong>Bureau Veritas</strong>:
+          </p>
+        </header>
+
+        <div class="card-content">
+          <p>
+            <strong>Bureau Veritas S.A.</strong> es una compañía global de servicios de ensayo, inspección y certificación que ofrece soluciones para asegurar que los activos, productos, infraestructura y procesos cumplen con las normas y reglamentos en materia de calidad, salud y seguridad, protección medioambiental y responsabilidad social.
+          </p>
+
+          <p>
+            A finales de 2025, el grupo cuenta con más de 78.000 empleados en más de 1.400 oficinas y laboratorios ubicados en 140 países.
+          </p>
+
+          <div class="seal-container">
+            <div class="seal-box">
+              <div class="seal-text">
+                <span class="certified">CERTIFIED</span>
+                <span class="iso">ISO 9001</span>
+              </div>
+              <img
+                src="https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/certifications/certifications1.png"
+                alt="Bureau Veritas Logo"
+                class="seal-logo"
+              />
+            </div>
           </div>
         </div>
       </div>
     </div>
 
     <div class="upcoming-message">
-      <p> 
-        <strong>Estamos trabajando constantemente para obtener certificaciones adicionales que avalen nuestra ya comprobada calidad y compromiso con la excelencia.</strong>
+      <p>
+        Estamos trabajando constantemente para obtener certificaciones adicionales que avalen
+        <strong>nuestra ya comprobada calidad y compromiso con la excelencia.</strong>
       </p>
     </div>
   </div>

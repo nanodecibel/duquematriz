@@ -1,50 +1,186 @@
 <footer class="main-footer">
   <div class="footer-container">
     
-    <!-- Bloque Izquierdo: Redes Sociales -->
-    <div class="social-section">
-      <span class="social-text">Síguenos:</span>
+    <!-- Fila Superior: Redes Sociales + Contacto Directo -->
+    <div class="footer-top-row">
+      <!-- Bloque Izquierdo: Redes Sociales -->
+      <div class="social-section">
+        <span class="social-text">Síguenos:</span>
 
-      <div class="social-icons">
-        <a href="https://www.facebook.com/DMDuquematriz" target="_blank" aria-label="Facebook">
-          <i class="fab fa-facebook-f"></i>
+        <div class="social-icons">
+          <a href="https://www.facebook.com/DMDuquematriz" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="https://www.instagram.com/duquematriz/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="https://x.com/duquematriz" target="_blank" rel="noopener noreferrer" aria-label="X">
+            <i class="fab fa-x-twitter"></i>
+          </a>
+          <a href="https://www.youtube.com/@duquematrizdm7372" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <i class="fab fa-youtube"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/duquematriz/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <i class="fab fa-linkedin"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Bloque Derecho: Información de Contacto Directo -->
+      <div class="contact-info-section">
+        <a
+          href="https://wa.me/593997778888?text=Hola%20DuqueMatriz,%20deseo%20realizar%20una%20consulta."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="contact-link"
+          aria-label="WhatsApp 099 777 8888">
+          <i class="fab fa-whatsapp"></i>
+          <span>099 777 8888</span>
         </a>
-        <a href="https://www.instagram.com/duquematriz/" target="_blank" aria-label="Instagram">
-          <i class="fab fa-instagram"></i>
+
+        <a
+          href="https://wa.me/593997778885?text=Hola%20DuqueMatriz,%20deseo%20realizar%20una%20consulta."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="contact-link"
+          aria-label="WhatsApp 099 777 8885">
+          <i class="fab fa-whatsapp"></i>
+          <span>099 777 8885</span>
         </a>
-        <a href="https://x.com/duquematriz" target="_blank" aria-label="X">
-          <i class="fab fa-x-twitter"></i>
-        </a>
-        <a href="https://www.youtube.com/@duquematrizdm7372" target="_blank" aria-label="YouTube">
-          <i class="fab fa-youtube"></i>
-        </a>
-        <a href="https://www.linkedin.com/in/duquematriz/" target="_blank" aria-label="LinkedIn">
-          <i class="fab fa-linkedin"></i>
-        </a>
+
+        <!-- Correo electrónico: abre Gmail web en PC o app nativa en móvil + botón copiar -->
+        <div class="email-contact-group">
+          <a
+            [href]="emailHref"
+            [target]="isMobileDevice ? '_self' : '_blank'"
+            rel="noopener noreferrer"
+            class="contact-link"
+            title="Enviar correo a ventas@duquematriz.com.ec"
+            aria-label="Enviar correo electrónico">
+            <i class="far fa-envelope"></i>
+            <span>{{ contactEmail }}</span>
+          </a>
+
+          <button
+            type="button"
+            class="copy-email-btn"
+            [class.copied]="emailCopied"
+            (click)="copyEmail()"
+            [title]="emailCopied ? 'Correo copiado' : 'Copiar dirección de correo'"
+            aria-label="Copiar correo electrónico">
+            <i class="fas" [ngClass]="emailCopied ? 'fa-check' : 'fa-copy'"></i>
+            <span class="copy-tooltip" *ngIf="emailCopied">¡Copiado!</span>
+          </button>
+        </div>
       </div>
     </div>
 
-    <!-- Nuevo Bloque Central: Información de Contacto Directo -->
-    <div class="contact-info-section">
-      <a href="https://wa.me/593997778888?text=Hola%20DuqueMatriz,%20deseo%20realizar%20una%20consulta." target="_blank" class="contact-link" aria-label="WhatsApp">
-        <i class="fab fa-whatsapp"></i>
-        <span>099 777 8888</span>
-      </a>
-      <a href="mailto:info@duquematriz.com.ec" class="contact-link" aria-label="Correo electrónico">
-        <i class="far fa-envelope"></i>
-        <span>ventas@duquematriz.com.ec</span>
-      </a>
+    <!-- Fila Intermedia: Aviso Legal y Propiedad Intelectual -->
+    <div class="footer-legal-notice">
+      <p>
+        Los modelos 3D, fotografías, marcas y logotipos exhibidos en este sitio web tienen carácter exclusivamente ilustrativo y demostrativo de nuestras soluciones, sin implicar afiliación ni promoción comercial de terceros. Queda prohibida la descarga, reproducción o uso no autorizado de este material. Consulta nuestros
+        <button type="button" (click)="openLegalModal()" class="legal-link-btn">
+          Términos de Uso y Propiedad Intelectual
+        </button>.
+      </p>
     </div>
 
-    <!-- Bloque Derecho: Créditos de Diseño -->
-    <div class="footer-credits">
-      <p>
-        Design & Dev by
-        <a href="https://www.instagram.com/nanodecibel" target="_blank" class="brand-link">
-          <span>nanodecibel</span>
-        </a>
+    <!-- Fila Inferior: Copyright y Créditos -->
+    <div class="footer-bottom-row">
+      <p class="copyright-text">
+        &copy; {{ currentYear }} DuqueMatriz. Todos los derechos reservados.
       </p>
+
+      <div class="footer-credits">
+        <p>
+          Design &amp; Dev by
+          <a href="https://www.instagram.com/nanodecibel" target="_blank" rel="noopener noreferrer" class="brand-link">
+            <span>nanodecibel</span>
+          </a>
+        </p>
+      </div>
     </div>
     
   </div>
 </footer>
+
+<!-- MODAL DE TÉRMINOS DE USO Y PROPIEDAD INTELECTUAL -->
+<div
+  class="legal-modal-backdrop"
+  *ngIf="isLegalModalOpen"
+  (click)="closeLegalModal()"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="legalModalTitle"
+>
+  <div class="legal-modal-dialog" (click)="$event.stopPropagation()">
+    <span class="modal-laser-accent" aria-hidden="true"></span>
+
+    <!-- Cabecera del Modal -->
+    <div class="legal-modal-header">
+      <div class="header-title-group">
+        <span class="legal-badge">AVISO LEGAL CORPORATIVO</span>
+        <h2 id="legalModalTitle">TÉRMINOS DE USO Y PROPIEDAD INTELECTUAL</h2>
+      </div>
+
+      <button
+        type="button"
+        class="modal-close-btn"
+        (click)="closeLegalModal()"
+        aria-label="Cerrar ventana legal"
+      >
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <!-- Cuerpo Scrollable con Cláusulas -->
+    <div class="legal-modal-body">
+      <p class="legal-intro">
+        El acceso y navegación en el sitio web oficial de <strong>DuqueMatriz</strong> implica la aceptación plena y sin reservas de las siguientes disposiciones legales y de protección de activos intelectuales:
+      </p>
+
+      <div class="legal-clause">
+        <h3><span class="clause-num">01</span> Propiedad Intelectual de Material Gráfico, 2D y 3D</h3>
+        <p>
+          Todos los diseños industriales, planos técnicos, renders bidimensionales (2D), modelos tridimensionales (3D), fotografías de proyectos instalados, videos, catálogos, fichas técnicas y textos contenidos en esta plataforma son propiedad exclusiva de <strong>DuqueMatriz</strong>. Queda estrictamente prohibida su descarga, captura, extracción, distribución, modificación, reproducción total o parcial, o utilización con fines comerciales, publicitarios o de cotización ante terceros sin autorización previa y por escrito.
+        </p>
+      </div>
+
+      <div class="legal-clause">
+        <h3><span class="clause-num">02</span> Protección del Diseño Web y Desarrollo Tecnológico</h3>
+        <p>
+          La arquitectura de software, código fuente, estructura de navegación, interfaz gráfica, hojas de estilo, animaciones y elementos visuales de este sitio web están protegidos por las leyes nacionales e internacionales de derechos de autor y propiedad intelectual. Se prohíbe expresamente copiar, clonar, realizar ingeniería inversa o replicar total o parcialmente el diseño o desarrollo de este portal.
+        </p>
+      </div>
+
+      <div class="legal-clause">
+        <h3><span class="clause-num">03</span> Uso Ilustrativo de Marcas y Logotipos de Terceros</h3>
+        <p>
+          Las marcas comerciales, nombres empresariales, empaques, productos y logotipos de terceros que pudieran aparecer de manera incidental o contextual en fotografías de instalaciones, proyectos ejecutados o exhibiciones tienen carácter <strong>estrictamente ilustrativo y demostrativo</strong> de las soluciones de almacenaje y exhibición fabricadas por DuqueMatriz. Su presencia no constituye publicidad, propaganda, patrocinio, respaldo ni relación comercial o de afiliación con dichas marcas, cuyos derechos pertenecen íntegra y exclusivamente a sus respectivos titulares.
+        </p>
+      </div>
+
+      <div class="legal-clause">
+        <h3><span class="clause-num">04</span> Carácter Referencial de la Información Técnica</h3>
+        <p>
+          Las imágenes, renders y especificaciones técnicas publicadas en el catálogo digital son referenciales y pueden estar sujetas a actualizaciones de ingeniería o personalización según los requerimientos estructurales de cada cliente. Toda fabricación se rige únicamente por los planos aprobados y cotizaciones formales emitidas por DuqueMatriz.
+        </p>
+      </div>
+
+      <div class="legal-clause">
+        <h3><span class="clause-num">05</span> Responsabilidad y Legislación Aplicable</h3>
+        <p>
+          El uso indebido de cualquiera de los recursos protegidos en este sitio dará lugar a las acciones civiles, administrativas y penales correspondientes conforme a la legislación vigente en la <strong>República del Ecuador</strong>.
+        </p>
+      </div>
+    </div>
+
+    <!-- Pie del Modal -->
+    <div class="legal-modal-footer">
+      <span class="footer-doc-meta">DuqueMatriz &bull; Actualización {{ currentYear }}</span>
+      <button type="button" class="btn-accept-legal" (click)="closeLegalModal()">
+        Entendido y Cerrar
+      </button>
+    </div>
+  </div>
+</div>

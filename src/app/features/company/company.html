@@ -4,41 +4,100 @@
   </div>
 
   <div class="container">
-<article class="intro-text">
-  <p>
-    <span>DM La fuerza de la experiencia: 55 años construyendo confianza a nivel nacional.</span>
-  </p>
-  <p>
-    Nacimos en 1971 bajo la visión del <span>Sr. Pablo Alonso Duque Tillería</span> y gracias al liderazgo continuo de su esposa <span>Marlene Mercedes Michelena Franco</span>, hemos evolucionado hasta competir cara a cara con las grandes multinacionales. ¿Nuestra fórmula del éxito? Combinar el innegable empuje del corazón ecuatoriano con estándares de calidad de clase mundial.
-  </p>
-  <p>
-    ¿Buscas el aliado perfecto para tus necesidades de almacenaje y exhibición? En <span>DUQUEMATRIZ</span>, no solo fabricamos estructuras; construimos soluciones respaldadas por décadas de dedicación, innovación y un compromiso inquebrantable con la excelencia.
-  </p>
-  <p>
-    ¿Por qué miles de clientes depositan su confianza en nosotros?
-  </p>
-  <ul>
-    <li>
-      <span>Experiencia y Respaldo:</span> Más de medio siglo entendiendo el mercado y perfeccionando nuestros sistemas para ofrecerte lo mejor.
-    </li>
-    <li>
-      <span>Tecnología e Innovación Constante:</span> Desde un inicio invertimos en maquinaria y tecnología de última generación. Además, investigamos y desarrollamos nuevos productos para anticiparnos a las necesidades de tu negocio.
-    </li>
-    <li>
-      <span>Calidad Internacional Garantizada:</span> Tu tranquilidad es nuestra prioridad. Contamos con la <span>Certificación de Calidad ISO 9001:2015</span>, asegurando procesos y resultados impecables.
-    </li>
-    <li>
-      <span>Un Equipo Humano a tu Medida:</span> Nuestro personal está altamente capacitado, pero, sobre todo, profundamente comprometido con brindarte un producto excepcional y un servicio al cliente cálido y cercano.
-    </li>
-    <li>
-      <span>Responsabilidad Ambiental:</span> Somos una empresa consciente. Nos enorgullece crecer y producir mientras cuidamos y respetamos nuestro medio ambiente.
-    </li>
-  </ul>
-  <p>
-    Con oficinas estratégicas en Quito y Guayaquil, estamos listos para atenderte en cualquier rincón del país, siempre con la mirada puesta en la expansión internacional.
-  </p>
-</article>
+    <!-- BLOQUE INTRODUCTORIO: IZQUIERDA PLACA CLARA CON ESTELA / DERECHA TEXTO COMPLETO -->
+    <div class="intro-split-grid">
+      <!-- Columna Izquierda: Tarjeta Visual Clara con Estela de Luz -->
+      <aside class="intro-visual-col">
+        <div class="brand-showcase-card">
+          <div class="laser-border" aria-hidden="true"></div>
+          <div class="card-inner">
+            <div class="tech-dots" aria-hidden="true"></div>
 
+            <div class="logo-stage">
+              <div class="light-beam" aria-hidden="true"></div>
+              <img
+                src="/logo-miniatura.png"
+                alt="DuqueMatriz - 55 años de experiencia"
+                class="brand-emblem"
+              />
+            </div>
+
+            <div class="brand-caption">
+              <span class="caption-main">INGENIERÍA EN ACERO</span>
+              <span class="caption-sub">DESDE 1971</span>
+            </div>
+
+            <div class="brand-badge-row">
+              <div class="stat-chip">
+                <span class="stat-value">56</span>
+                <span class="stat-label">AÑOS DE EXPERIENCIA</span>
+              </div>
+              <div class="chip-divider"></div>
+              <div class="stat-chip">
+                <span class="stat-value">ISO</span>
+                <span class="stat-label">9001:2015</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Columna Derecha: Texto Completo con Despliegue Suave -->
+      <article class="intro-text">
+        <h2 class="intro-lead">
+          <span>DM La fuerza de la experiencia:</span> 56 años construyendo confianza a nivel nacional.
+        </h2>
+
+        <p>
+          Nacimos en 1971 bajo la visión del <span>Sr. Pablo Alonso Duque Tillería</span> y gracias al liderazgo continuo de su esposa <span>Marlene Mercedes Michelena Franco</span>, hemos evolucionado hasta competir cara a cara con las grandes multinacionales. ¿Nuestra fórmula del éxito? Combinar el innegable empuje del corazón ecuatoriano con estándares de calidad de clase mundial.
+        </p>
+
+        <p>
+          ¿Buscas el aliado perfecto para tus necesidades de almacenaje y exhibición? En <span>DUQUEMATRIZ</span>, no solo fabricamos estructuras; construimos soluciones respaldadas por décadas de dedicación, innovación y un compromiso inquebrantable con la excelencia.
+        </p>
+
+        <!-- Contenido expandible -->
+        <div class="expandable-wrapper" [class.is-expanded]="isIntroExpanded()">
+          <div class="expandable-inner">
+            <p class="list-intro">
+              ¿Por qué miles de clientes depositan su confianza en nosotros?
+            </p>
+            <ul class="trust-pillars">
+              <li>
+                <span>Experiencia y Respaldo:</span> Más de medio siglo entendiendo el mercado y perfeccionando nuestros sistemas para ofrecerte lo mejor.
+              </li>
+              <li>
+                <span>Tecnología e Innovación Constante:</span> Desde un inicio invertimos en maquinaria y tecnología de última generación. Además, investigamos y desarrollamos nuevos productos para anticiparnos a las necesidades de tu negocio.
+              </li>
+              <li>
+                <span>Calidad Internacional Garantizada:</span> Tu tranquilidad es nuestra prioridad. Contamos con la <span>Certificación de Calidad ISO 9001:2015</span>, asegurando procesos y resultados impecables.
+              </li>
+              <li>
+                <span>Un Equipo Humano a tu Medida:</span> Nuestro personal está altamente capacitado, pero, sobre todo, profundamente comprometido con brindarte un producto excepcional y un servicio al cliente cálido y cercano.
+              </li>
+              <li>
+                <span>Responsabilidad Ambiental:</span> Somos una empresa consciente. Nos enorgullece crecer y producir mientras cuidamos y respetamos nuestro medio ambiente.
+              </li>
+            </ul>
+            <p class="closing-note">
+              Con oficinas estratégicas en Quito y Guayaquil, estamos listos para atenderte en cualquier rincón del país, siempre con la mirada puesta en la expansión internacional.
+            </p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="read-more-btn"
+          (click)="toggleIntro()"
+          [attr.aria-expanded]="isIntroExpanded()"
+        >
+          <span>{{ isIntroExpanded() ? 'MOSTRAR MENOS' : 'LEER MÁS SOBRE NOSOTROS' }}</span>
+          <i class="fa-solid" [class.fa-chevron-down]="!isIntroExpanded()" [class.fa-chevron-up]="isIntroExpanded()"></i>
+        </button>
+      </article>
+    </div>
+
+    <!-- HISTORIA -->
     <section class="history-section">
       <div class="history-card">
         <h2>Nuestra <span>Historia</span></h2>
@@ -108,6 +167,7 @@
                 básica a un proveedor de soluciones de exhibición.</p>
             </div>
           </div>
+
           <div class="timeline-item">
             <div class="year">2000</div>
             <div class="dot"></div>
@@ -118,6 +178,7 @@
                  estándar para farmacias y tiendas de conveniencia que buscaban modernizar su imagen.</p>
             </div>
           </div>
+
           <div class="timeline-item">
             <div class="year">2005</div>
             <div class="dot"></div>
@@ -129,6 +190,7 @@
                 y ampliar la capacidad de producción con tecnología de punta.</p>
             </div>
           </div>
+
           <div class="timeline-item">
             <div class="year">2005</div>
             <div class="dot"></div>
@@ -137,6 +199,7 @@
               <p></p>
             </div>
           </div>
+
           <div class="timeline-item">
             <div class="year">2009</div>
             <div class="dot"></div>
@@ -145,6 +208,7 @@
               <p>Inversión en el horno de pintura electrostática y varias máquinas industriales.</p>
             </div>
           </div>
+
           <div class="timeline-item">
             <div class="year">2010</div>
             <div class="dot"></div>
@@ -156,6 +220,7 @@
                 de alto tonelaje.</p>
             </div>
           </div>
+
           <div class="timeline-item">
             <div class="year">2018</div>
             <div class="dot"></div>
@@ -167,39 +232,43 @@
                  posicionan a la empresa en la vanguardia del diseño.</p>
             </div>
           </div>
+
           <div class="timeline-item">
             <div class="year">2021</div>
             <div class="dot"></div>
             <div class="content">
-              <h4>50th Aniversario y la Consolidación de Marca. </h4>
+              <h4>50th Aniversario y la Consolidación de Marca.</h4>
               <p>Duquematriz celebra medio siglo de vida con una presencia destacada en eventos 
                 industriales, reafirmando su liderazgo como el aliado estratégico de la industria 
-                ecuatoriana. </p>
+                ecuatoriana.</p>
             </div>
           </div>
+
           <div class="timeline-item">
             <div class="year">2021</div>
             <div class="dot"></div>
             <div class="content">
-              <h4>Estructuración de Unidades de Negocio. </h4>
-<p>La empresa define claramente sus tres pilares actuales, permitiendo una atención especializada para cada tipo de cliente:</p>
+              <h4>Estructuración de Unidades de Negocio.</h4>
+              <p>La empresa define claramente sus tres pilares actuales, permitiendo una atención especializada para cada tipo de cliente:</p>
 
-<ul class="pilares-list">
-  <li><strong>Línea Industrial:</strong> Todo tipo de sistemas de racks, mezanines, entrepisos, estanterías metálicas, etc.</li>
-  <li><strong>Línea Comercial:</strong> Todo tipo de góndolas o perchas, cajas de pago, lockers para negocios farmacéuticos, ferreteros y/o locales comerciales.</li>
-  <li><strong>Línea Retail:</strong> Muebles premium de exhibición de alta gama para boutiques y/o negocios comerciales.</li>
-</ul>
+              <ul class="pilares-list">
+                <li><strong>Línea Industrial:</strong> Todo tipo de sistemas de racks, mezanines, entrepisos, estanterías metálicas, etc.</li>
+                <li><strong>Línea Comercial:</strong> Todo tipo de góndolas o perchas, cajas de pago, lockers para negocios farmacéuticos, ferreteros y/o locales comerciales.</li>
+                <li><strong>Línea Retail:</strong> Muebles premium de exhibición de alta gama para boutiques y/o negocios comerciales.</li>
+              </ul>
             </div>
           </div>
+
           <div class="timeline-item">
             <div class="year">2024</div>
             <div class="dot"></div>
             <div class="content">
               <h4>Renovación Tecnológica</h4>
               <p>Se integran procesos de corte láser, soldadura láser y pintura electrostática,
-                 elevando los estándares de calidad para competir en mercados internacionales. </p>
+                 elevando los estándares de calidad para competir en mercados internacionales.</p>
             </div>
           </div>
+
           <div class="timeline-item">
             <div class="year">2026</div>
             <div class="dot"></div>
@@ -207,15 +276,51 @@
               <h4>El Futuro en Acero</h4>
               <p>Desde Bellavista Alta hacia el mundo. Crecemos hacia el sector industrial a gran escala, 
                 marcando presencia en escenarios importantes en redes fortaleciendo nuestra conexión
-                 digital contigo. </p>
+                 digital contigo.</p>
             </div>
           </div>
-
-
         </div>
       </div>
     </section>
 
+    <!-- SEPARADOR ANIMADO: CORTE LÁSER INDUSTRIAL EN ACERO -->
+    <div class="steel-bridge-banner" aria-hidden="true">
+      <div class="bridge-grid-bg"></div>
+
+      <!-- Barrido vertical de corte láser que cruza todo el banner -->
+      <div class="laser-cutter-sweep"></div>
+
+      <!-- Haces de luz horizontales de alta intensidad -->
+      <div class="laser-tracks">
+        <span class="track track-1"></span>
+        <span class="track track-2"></span>
+        <span class="track track-3"></span>
+        <span class="track track-4"></span>
+      </div>
+
+      <div class="bridge-content">
+        <div class="bridge-years">
+          <span>1971</span>
+          <span class="year-line"></span>
+          <span class="year-accent">2027</span>
+        </div>
+
+        <div class="bridge-center">
+          <span class="bridge-kicker">PRECISIÓN METALMECÁNICA ECUATORIANA</span>
+          <h3 class="bridge-title">
+            56 AÑOS TRANSFORMANDO EL <span>ACERO</span> EN SOLUCIONES
+          </h3>
+        </div>
+
+        <div class="bridge-pills">
+          <span class="tech-pill">CORTE LÁSER</span>
+          <span class="tech-pill">SOLDADURA LÁSER</span>
+          <span class="tech-pill">PINTURA ELECTROSTÁTICA</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MISIÓN Y VISIÓN -->
     <section class="mission-vision">
       <div class="mv-item">
         <img src="https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/company/company1.png" alt="Misión">
@@ -234,6 +339,7 @@
       </div>
     </section>
 
+    <!-- VALORES ORGANIZACIONALES -->
     <section class="values-section">
       <h3 class="section-subtitle">Valores Organizacionales</h3>
       <div class="value-list">
@@ -279,11 +385,13 @@
       </div>
     </section>
 
+    <!-- POLÍTICA DE CALIDAD -->
     <section class="quality-policy">
       <h3 class="section-subtitle">Política de calidad</h3>
       <p>Pablo Duque DUQUEMATRIZ busca consolidar su liderazgo en el mercado ecuatoriano, ofreciendo un servicio excepcional, productos de la más alta calidad, precios competitivos, una respuesta ágil y un cumplimiento de todos los requisitos aplicables. Nuestro enfoque de valor se complementa con un equipo humano motivado y un servicio postventa que garantiza la satisfacción de nuestros clientes. Esta filosofía de organización opera bajo un sistema de gestión de calidad basado en procesos sistemáticos y mejora continua. Este enfoque nos permite planificar y ejecutar nuestras tareas administrativas y operativas con precisión y eficiencia, optimizando cada etapa de la cadena de valor.</p>
     </section>
 
+    <!-- FUNDADORES -->
     <section class="founders-section">
       <div class="founders-frame">
         <img src="https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/company/company8.png" alt="Fundadores Duque Matriz">

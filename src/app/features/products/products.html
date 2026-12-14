@@ -4,22 +4,30 @@
         <h1>PRODUCTOS</h1>
     </header>
 
-    <app-line-selector (lineSelected)="onLineSelected($event)"></app-line-selector>
+    <app-line-selector 
+        [selectedId]="selectedLine?.id || ''"
+        (lineSelected)="onLineSelected($event)">
+    </app-line-selector>
 
     <!-- ESTADO INICIAL -->
     <section class="welcome-placeholder" *ngIf="!selectedLine">
         <div class="welcome-card">
-            <div class="icon-pulse-wrapper">
-                <i class="fa-solid fa-boxes-stacked"></i>
-            </div>
-            <h2>Descubre nuestros productos</h2>
-            <p>
-                Selecciona una de nuestras líneas de productos en la parte superior 
-                (Industrial, Comercial o Retail) para explorar las soluciones de ingeniería y 
-                catálogos fotográficos que tenemos diseñados para tu empresa.
-            </p>
-            <div class="guide-arrow">
-                <i class="fa-solid fa-chevron-up"></i>
+            <span class="prompt-laser-top" aria-hidden="true"></span>
+            <span class="prompt-diagonal-ray" aria-hidden="true"></span>
+
+            <div class="welcome-content">
+                <div class="icon-pulse-wrapper" aria-hidden="true">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                </div>
+                <h2>DESCUBRE NUESTROS PRODUCTOS</h2>
+                <p>
+                    Selecciona una de nuestras líneas de productos en la parte superior 
+                    (Industrial, Comercial o Retail) para explorar las soluciones de ingeniería y 
+                    catálogos fotográficos que tenemos diseñados para tu empresa.
+                </p>
+                <div class="guide-arrow" aria-hidden="true">
+                    <i class="fa-solid fa-chevron-up"></i>
+                </div>
             </div>
         </div>
     </section>
@@ -32,6 +40,7 @@
             <app-family-nav 
                 [accentColor]="selectedLine.color" 
                 [families]="industrialFamilies"
+                [selectedFamilyId]="selectedFamily?.id || ''"
                 (familySelected)="onFamilySelected($event)">
             </app-family-nav>
 
@@ -59,6 +68,7 @@
             <app-family-nav 
                 [accentColor]="selectedLine.color" 
                 [families]="commercialFamilies"
+                [selectedFamilyId]="selectedFamily?.id || ''"
                 (familySelected)="onFamilySelected($event)">
             </app-family-nav>
 
@@ -90,62 +100,37 @@
                     </div>
 
                     <!-- B. LISTA DE SUBFAMILIAS / SUBCATEGORÍAS DEL NIVEL ACTUAL -->
-                    <div class="subfamilies-accordion-container" *ngIf="visibleSubfamilies.length > 0">
+                    <div class="subfamilies-list-container" *ngIf="visibleSubfamilies.length > 0">
                         
-                        <div *ngFor="let sub of visibleSubfamilies" class="subfamily-accordion-item">
+                        <div *ngFor="let sub of visibleSubfamilies" class="subfamily-list-item">
                             
                             <div class="subfamily-card-inline" 
-                                 (click)="onSubfamilyClick(sub)"
-                                 [class.active]="!usesDrillDown(sub) && selectedSubfamily?.id === sub.id"
+                                 (click)="enterSubfamily(sub)"
                                  [style.--accent]="selectedLine.color">
 
                                 <div class="line-indicator"></div>
 
+                                <!-- Etiqueta anclada a la esquina superior izquierda de la tarjeta -->
+                                <span class="subfamily-badge">
+                                    {{ subfamilyStack.length > 0 ? 'CATEGORÍA' : 'SUBFAMILIA' }}
+                                </span>
+
                                 <div class="subfamily-thumb" *ngIf="sub.image">
-                                    <span class="subfamily-badge">
-                                        {{ subfamilyStack.length > 0 ? 'CATEGORÍA' : 'SUBFAMILIA' }}
-                                    </span>
                                     <img [src]="sub.image" [alt]="sub.name" loading="lazy">
                                 </div>
 
                                 <div class="subfamily-info">
-                                    <span class="subfamily-badge-mobile" *ngIf="!sub.image">
-                                        {{ subfamilyStack.length > 0 ? 'CATEGORÍA' : 'SUBFAMILIA' }}
-                                    </span>
                                     <h3>{{ sub.name }}</h3>
                                     <p>{{ sub.desc }}</p>
                                 </div>
 
                                 <div class="subfamily-footer">
-                                    <button type="button" class="subfamily-action-btn" *ngIf="usesDrillDown(sub)">
-                                        <span>{{ subfamilyStack.length > 0 ? 'VER PRODUCTOS' : 'EXPLORAR' }}</span>
+                                    <button type="button" class="subfamily-action-btn">
+                                        <span>{{ hasSubcategories(sub) ? 'EXPLORAR' : 'VER PRODUCTOS' }}</span>
                                         <i class="fa-solid fa-arrow-right"></i>
                                     </button>
-
-                                    <button type="button" class="subfamily-action-btn" *ngIf="!usesDrillDown(sub)">
-                                        <span>{{ selectedSubfamily?.id === sub.id ? 'OCULTAR PRODUCTOS' : 'VER PRODUCTOS' }}</span>
-                                        <i class="fa-solid" [ngClass]="selectedSubfamily?.id === sub.id ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
-                                    </button>
                                 </div>
 
-                            </div>
-
-                            <!-- PRODUCTOS DESPLEGADOS EN ACORDEÓN -->
-                            <div class="expanded-products-wrapper" *ngIf="!usesDrillDown(sub) && selectedSubfamily?.id === sub.id">
-                                <div class="expanded-header">
-                                    <span>Productos en <strong>{{ sub.name }}</strong>:</span>
-                                </div>
-
-                                <div class="products-list-container" *ngIf="accordionProducts.length > 0">
-                                    <app-product-card 
-                                        *ngFor="let prod of accordionProducts" 
-                                        [product]="prod" 
-                                        [accentColor]="selectedLine.color">
-                                    </app-product-card>
-                                </div>
-                                <div class="no-products-msg" *ngIf="accordionProducts.length === 0">
-                                    <p>Próximamente agregaremos los productos para esta sección.</p>
-                                </div>
                             </div>
 
                         </div>

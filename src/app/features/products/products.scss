@@ -25,57 +25,110 @@ $transition-fast: 0.2s ease;
 }
 
 .welcome-placeholder {
-  width: 95%;
-  max-width: 800px;
-  margin: 60px auto 0 auto;
-  padding: 0 20px;
+  width: 90%;
+  max-width: 920px;
+  margin: 36px auto 0 auto;
+  padding: 0;
   box-sizing: border-box;
+  animation: revealWelcome 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .welcome-card {
-  background: #ffffff;
-  border: 2px dashed #e0e0e0;
-  border-radius: 24px;
-  padding: 50px 40px;
+  position: relative;
+  border-radius: 22px;
+  border: 1.5px dashed rgba(28, 30, 34, 0.16);
+  padding: 46px 28px 36px 28px;
   text-align: center;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.01);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  overflow: hidden;
+
+  background-color: #f8f9fb;
+  background-image:
+    radial-gradient(rgba(28, 30, 34, 0.07) 1px, transparent 1px),
+    linear-gradient(145deg, #f3f5f8 0%, #ffffff 55%, #eff2f6 100%);
+  background-size: 18px 18px, 100% 100%;
+  box-shadow:
+    0 10px 28px rgba(18, 22, 28, 0.035),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
+  .prompt-laser-top {
+    position: absolute;
+    top: 0;
+    left: -30%;
+    width: 28%;
+    height: 2px;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, $orange-duque 65%, transparent),
+      rgba(255, 255, 255, 0.95),
+      transparent
+    );
+    animation: promptTopSweep 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  .prompt-diagonal-ray {
+    position: absolute;
+    top: -60%;
+    left: -15%;
+    width: 2px;
+    height: 220%;
+    transform: rotate(28deg);
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      color-mix(in srgb, $orange-duque 25%, transparent) 45%,
+      rgba(255, 255, 255, 0.9) 50%,
+      color-mix(in srgb, $orange-duque 25%, transparent) 55%,
+      transparent 100%
+    );
+    animation: diagonalRayPass 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  .welcome-content {
+    position: relative;
+    z-index: 2;
+    max-width: 580px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
 
   .icon-pulse-wrapper {
-    width: 80px;
-    height: 80px;
-    background: #fbfbfb;
+    width: 56px;
+    height: 56px;
+    background: #ffffff;
     border-radius: 50%;
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-bottom: 20px;
-    border: 1px solid rgba(0, 0, 0, 0.02);
+    margin-bottom: 18px;
+    border: 1px solid rgba(28, 30, 34, 0.09);
+    box-shadow: 0 6px 16px rgba(18, 22, 28, 0.06);
 
     i {
-      font-size: 2.2rem;
-      color: #ccc;
+      font-size: 1.35rem;
+      color: #9ca3af;
     }
   }
 
   h2 {
     font-family: $font-bebas;
-    font-size: 2.2rem;
-    color: #222;
-    letter-spacing: 1px;
-    margin: 0 0 15px 0;
+    font-size: clamp(1.7rem, 3.5vw, 2.15rem);
+    color: #1c1e22;
+    letter-spacing: 1.6px;
+    margin: 0 0 12px 0;
     line-height: 1.1;
   }
 
   p {
     font-family: $font-roboto;
-    font-size: 1rem;
-    color: #666;
+    font-size: 0.95rem;
+    color: #6b7280;
     line-height: 1.6;
-    max-width: 580px;
-    margin: 0 0 35px 0;
+    margin: 0 0 22px 0;
   }
 
   .guide-arrow {
@@ -83,7 +136,8 @@ $transition-fast: 0.2s ease;
     flex-direction: column;
     align-items: center;
     color: $orange-duque;
-    font-size: 1.3rem;
+    font-size: 0.95rem;
+    animation: bounceUpGentle 2.2s ease-in-out infinite;
   }
 }
 
@@ -103,6 +157,7 @@ $transition-fast: 0.2s ease;
 .grid-area {
   flex: 1;
   min-width: 0;
+  scroll-margin-top: 24px;
 }
 
 .commercial-mixed-list {
@@ -164,43 +219,15 @@ $transition-fast: 0.2s ease;
   }
 }
 
-.subfamilies-accordion-container {
+.subfamilies-list-container {
   display: flex;
   flex-direction: column;
   gap: 20px;
   width: 100%;
 }
 
-.subfamily-accordion-item {
+.subfamily-list-item {
   width: 100%;
-
-  .expanded-products-wrapper {
-    margin-top: 15px;
-    padding: 20px;
-    background-color: #f9fbfd;
-    border: 1px solid rgba(0, 0, 0, 0.06);
-    border-radius: 16px;
-
-    .expanded-header {
-      font-family: $font-roboto;
-      font-size: 0.95rem;
-      color: #555;
-      margin-bottom: 16px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid #eef2f6;
-
-      strong {
-        color: #111;
-      }
-    }
-
-    .no-products-msg p {
-      font-family: $font-roboto;
-      font-size: 0.9rem;
-      color: #888;
-      margin: 0;
-    }
-  }
 }
 
 .subfamily-card-inline {
@@ -229,6 +256,24 @@ $transition-fast: 0.2s ease;
     transition: width $transition-fast;
   }
 
+  .subfamily-badge {
+    position: absolute;
+    top: 14px;
+    left: 20px;
+    z-index: 2;
+    background-color: rgba(26, 26, 26, 0.85);
+    color: #ffffff;
+    font-family: $font-roboto;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    border-left: 3px solid var(--accent);
+    transition: left $transition-fast;
+  }
+
   &:hover {
     transform: translateX(4px);
     border-color: rgba(0, 0, 0, 0.12);
@@ -238,23 +283,8 @@ $transition-fast: 0.2s ease;
       width: 12px;
     }
 
-    .subfamily-action-btn {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-
-      i {
-        color: #ffffff;
-      }
-    }
-  }
-
-  &.active {
-    border-color: var(--accent);
-    background-color: #fafbfd;
-
-    .line-indicator {
-      width: 12px;
+    .subfamily-badge {
+      left: 24px;
     }
 
     .subfamily-action-btn {
@@ -281,48 +311,19 @@ $transition-fast: 0.2s ease;
     background: transparent;
     overflow: hidden;
 
-    .subfamily-badge {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      z-index: 2;
-      background-color: rgba(26, 26, 26, 0.85);
-      color: #ffffff;
-      font-family: $font-roboto;
-      font-size: 0.65rem;
-      font-weight: 800;
-      letter-spacing: 1px;
-      padding: 4px 10px;
-      border-radius: 6px;
-      text-transform: uppercase;
-      border-left: 3px solid var(--accent);
-    }
-
     img {
       width: 100%;
       height: 100%;
       max-width: 100%;
       max-height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      display: block;
     }
   }
 
   .subfamily-info {
     flex: 1;
     text-align: left;
-
-    .subfamily-badge-mobile {
-      display: inline-block;
-      background-color: #1a1a1a;
-      color: #ffffff;
-      font-family: $font-roboto;
-      font-size: 0.65rem;
-      font-weight: 800;
-      letter-spacing: 1px;
-      padding: 3px 8px;
-      border-radius: 4px;
-      margin-bottom: 6px;
-    }
 
     h3 {
       font-family: $font-roboto;
@@ -383,31 +384,51 @@ $transition-fast: 0.2s ease;
     align-items: center;
     text-align: center;
     gap: 15px;
-    padding: 15px;
+    padding: 44px 16px 20px 16px;
     border-radius: 20px;
 
     .line-indicator {
       left: 0;
       right: 0;
       top: 0;
+      bottom: auto;
       width: auto;
       height: 4px;
     }
 
-    &:hover,
-    &.active {
+    .subfamily-badge {
+      top: 14px;
+      left: 16px;
+    }
+
+    &:hover {
       transform: translateY(-4px);
 
       .line-indicator {
         height: 8px;
         width: auto;
       }
+
+      .subfamily-badge {
+        left: 16px;
+      }
     }
 
     .subfamily-thumb {
       width: 100%;
-      max-width: 100%;
-      height: 150px;
+      max-width: 280px;
+      height: auto;
+      max-height: none;
+      aspect-ratio: 4 / 3;
+      padding: 4px 0;
+      margin: 0 auto;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+      }
     }
 
     .subfamily-info {
@@ -422,6 +443,7 @@ $transition-fast: 0.2s ease;
       p {
         font-size: 0.8rem;
         line-height: 1.4;
+        margin: 0 auto;
       }
     }
 
@@ -439,5 +461,54 @@ $transition-fast: 0.2s ease;
         color: var(--accent);
       }
     }
+  }
+}
+
+@keyframes revealWelcome {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes promptTopSweep {
+  0% {
+    left: -30%;
+  }
+  100% {
+    left: 115%;
+  }
+}
+
+@keyframes diagonalRayPass {
+  0% {
+    left: -15%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    left: 115%;
+    opacity: 0;
+  }
+}
+
+@keyframes bounceUpGentle {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translateY(-5px);
+    opacity: 1;
   }
 }
