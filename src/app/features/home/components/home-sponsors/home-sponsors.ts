@@ -1,9 +1,19 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import {AfterViewInit, Component, ElementRef, Inject, NgZone, OnDestroy, PLATFORM_ID, ViewChild} from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 
 export interface Sponsor {
   name: string;
   logoUrl: string;
+}
+
+interface RowScrollState {
+  isDragging: boolean;
+  isHovered: boolean;
+  isTouching: boolean;
+  startX: number;
+  startScrollLeft: number;
+  speed: number; // px por segundo
+  pauseUntil: number;
 }
 
 @Component({
@@ -13,7 +23,10 @@ export interface Sponsor {
   templateUrl: './home-sponsors.html',
   styleUrl: './home-sponsors.scss',
 })
-export class HomeSponsors {
+export class HomeSponsors implements AfterViewInit, OnDestroy {
+  @ViewChild('topViewport') topViewportRef!: ElementRef<HTMLElement>;
+  @ViewChild('bottomViewport') bottomViewportRef!: ElementRef<HTMLElement>;
+
   readonly sponsors: Sponsor[] = [
     { name: 'Patrocinador 1', logoUrl: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/home-page/sponsors/1.png' },
     { name: 'Patrocinador 2', logoUrl: 'https://pub-168658b1fbd0424e835e65976bacc5b5.r2.dev/home-page/sponsors/2.png' },
@@ -66,4 +79,138 @@ export class HomeSponsors {
   private readonly midIndex = Math.ceil(this.sponsors.length / 2);
   readonly topRowSponsors: Sponsor[] = this.sponsors.slice(0, this.midIndex);
   readonly bottomRowSponsors: Sponsor[] = this.sponsors.slice(this.midIndex);
+
+  topState: RowScrollState = {
+    isDragging: false,
+    isHovered: false,
+    isTouching: false,
+    startX: 0,
+    startScrollLeft: 0,
+    speed: 45, // avanza hacia la izquierda
+    pauseUntil: 0,
+  };
+
+  bottomState: RowScrollState = {
+    isDragging: false,
+    isHovered: false,
+    isTouching: false,
+    startX: 0,
+    startScrollLeft: 0,
+    speed: -45, // avanza hacia la derecha
+    pauseUntil: 0,
+  };
+
+  private rafId: number | null = null;
+  private lastTime = 0;
+
+  constructor(
+    @Inject(PLATFORM_ID) private platformId: object,
+    private ngZone: NgZone
+  ) {}
+
+  ngAfterViewInit(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+
+    const bottomEl = this.bottomViewportRef?.nativeElement;
+    if (bottomEl) {
+      bottomEl.scrollLeft = bottomEl.scrollWidth / 2;
+    }
+
+    this.ngZone.runOutsideAngular(() => {
+      this.lastTime = performance.now();
+      this.rafId = requestAnimationFrame(this.autoScroll);
+    });
+  }
+
+  onMouseDown(event: MouseEvent, row: 'top' | 'bottom'): void {
+    const el = this.getViewport(row);
+    const state = this.getState(row);
+    if (!el) return;
+
+    state.isDragging = true;
+    state.startX = event.pageX - el.offsetLeft;
+    state.startScrollLeft = el.scrollLeft;
+    event.preventDefault();
+  }
+
+  onMouseMove(event: MouseEvent, row: 'top' | 'bottom'): void {
+    const el = this.getViewport(row);
+    const state = this.getState(row);
+    if (!el || !state.isDragging) return;
+
+    event.preventDefault();
+    const x = event.pageX - el.offsetLeft;
+    const walk = (x - state.startX) * 1.4;
+    el.scrollLeft = state.startScrollLeft - walk;
+    this.wrapScroll(el);
+  }
+
+  onMouseUp(row: 'top' | 'bottom'): void {
+    const state = this.getState(row);
+    state.isDragging = false;
+    state.pauseUntil = performance.now() + 1200;
+  }
+
+  onMouseLeave(row: 'top' | 'bottom'): void {
+    const state = this.getState(row);
+    state.isHovered = false;
+    if (state.isDragging) {
+      this.onMouseUp(row);
+    }
+  }
+
+  onTouchEnd(row: 'top' | 'bottom'): void {
+    const state = this.getState(row);
+    state.isTouching = false;
+    state.pauseUntil = performance.now() + 1500;
+  }
+
+  private autoScroll = (now: number): void => {
+    const dt = Math.min((now - this.lastTime) / 1000, 0.05);
+    this.lastTime = now;
+
+    this.stepRow('top', now, dt);
+    this.stepRow('bottom', now, dt);
+
+    this.rafId = requestAnimationFrame(this.autoScroll);
+  };
+
+  private stepRow(row: 'top' | 'bottom', now: number, dt: number): void {
+    const el = this.getViewport(row);
+    const state = this.getState(row);
+    if (!el) return;
+
+    if (state.isDragging || state.isHovered || state.isTouching || now < state.pauseUntil) {
+      return;
+    }
+
+    el.scrollLeft += state.speed * dt;
+    this.wrapScroll(el);
+  }
+
+  private wrapScroll(el: HTMLElement): void {
+    const half = el.scrollWidth / 2;
+    if (half <= 0) return;
+    if (el.scrollLeft >= half) {
+      el.scrollLeft -= half;
+    } else if (el.scrollLeft <= 0) {
+      el.scrollLeft += half;
+    }
+  }
+
+  private getViewport(row: 'top' | 'bottom'): HTMLElement | undefined {
+    return row === 'top'
+      ? this.topViewportRef?.nativeElement
+      : this.bottomViewportRef?.nativeElement;
+  }
+
+  private getState(row: 'top' | 'bottom'): RowScrollState {
+    return row === 'top' ? this.topState : this.bottomState;
+  }
+
+  ngOnDestroy(): void {
+    if (this.rafId !== null) {
+      cancelAnimationFrame(this.rafId);
+    }
+  }
 }

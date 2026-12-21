@@ -1,5 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Product } from '../product.model';
 import { INDUSTRIAL_PRODUCTS } from '../industrial-products-data';
@@ -21,10 +21,13 @@ export class ProductDetail implements OnInit {
   lineId: 'industrial' | 'comercial' = 'industrial';
   accentColor: string = '#f26a28'; // Naranja industrial por defecto
 
+  private readonly WHATSAPP_NUMBER = '593997778888';
+
   constructor(
     private route: ActivatedRoute,
-    private router: Router
-  ) { }
+    private router: Router,
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) {}
 
   ngOnInit(): void {
     this.route.paramMap.subscribe(params => {
@@ -55,6 +58,17 @@ export class ProductDetail implements OnInit {
         this.router.navigate(['/products']);
       }
     });
+  }
+
+  contactarWhatsApp(): void {
+    if (!isPlatformBrowser(this.platformId) || !this.product) return;
+
+    const lineName = this.lineId === 'industrial' ? 'Industrial' : 'Comercial';
+    const productName = (this.product as any).name || (this.product as any).title || this.product.id;
+
+    const mensaje = `Hola DuqueMatriz, me interesa cotizar el producto: ${productName} (Línea ${lineName}).`;
+    const url = `https://wa.me/${this.WHATSAPP_NUMBER}?text=${encodeURIComponent(mensaje)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
   }
 
   goBack(): void {

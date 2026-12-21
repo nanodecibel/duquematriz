@@ -9,35 +9,59 @@
     </p>
   </div>
 
-  <div class="marquee-container">
-    <!-- FILA 1: Desplazamiento hacia la izquierda -->
-    <div class="marquee-row">
-      <div class="marquee-track track-left">
-        <div class="sponsor-card" *ngFor="let sponsor of topRowSponsors">
-          <span class="card-accent"></span>
-          <img [src]="sponsor.logoUrl" [alt]="sponsor.name" loading="lazy" />
-        </div>
-      </div>
-      <div class="marquee-track track-left" aria-hidden="true">
-        <div class="sponsor-card" *ngFor="let sponsor of topRowSponsors">
-          <span class="card-accent"></span>
-          <img [src]="sponsor.logoUrl" [alt]="sponsor.name" loading="lazy" />
+  <div class="marquee-wrapper">
+    <!-- FILA 1: Scroll real hacia la izquierda -->
+    <div class="marquee-row-container">
+      <div
+        class="marquee-viewport"
+        #topViewport
+        [class.is-dragging]="topState.isDragging"
+        (mousedown)="onMouseDown($event, 'top')"
+        (mousemove)="onMouseMove($event, 'top')"
+        (mouseup)="onMouseUp('top')"
+        (mouseleave)="onMouseLeave('top')"
+        (mouseenter)="topState.isHovered = true"
+        (touchstart)="topState.isTouching = true"
+        (touchend)="onTouchEnd('top')"
+        (touchcancel)="onTouchEnd('top')">
+        <div class="marquee-content">
+          <div class="sponsor-card" *ngFor="let sponsor of topRowSponsors">
+            <span class="card-accent"></span>
+            <img [src]="sponsor.logoUrl" [alt]="sponsor.name" loading="lazy" draggable="false" />
+          </div>
+          <!-- Copia para bucle infinito -->
+          <div class="sponsor-card" *ngFor="let sponsor of topRowSponsors" aria-hidden="true">
+            <span class="card-accent"></span>
+            <img [src]="sponsor.logoUrl" [alt]="sponsor.name" loading="lazy" draggable="false" />
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- FILA 2: Desplazamiento hacia la derecha -->
-    <div class="marquee-row">
-      <div class="marquee-track track-right">
-        <div class="sponsor-card" *ngFor="let sponsor of bottomRowSponsors">
-          <span class="card-accent"></span>
-          <img [src]="sponsor.logoUrl" [alt]="sponsor.name" loading="lazy" />
-        </div>
-      </div>
-      <div class="marquee-track track-right" aria-hidden="true">
-        <div class="sponsor-card" *ngFor="let sponsor of bottomRowSponsors">
-          <span class="card-accent"></span>
-          <img [src]="sponsor.logoUrl" [alt]="sponsor.name" loading="lazy" />
+    <!-- FILA 2: Scroll real hacia la derecha -->
+    <div class="marquee-row-container">
+      <div
+        class="marquee-viewport"
+        #bottomViewport
+        [class.is-dragging]="bottomState.isDragging"
+        (mousedown)="onMouseDown($event, 'bottom')"
+        (mousemove)="onMouseMove($event, 'bottom')"
+        (mouseup)="onMouseUp('bottom')"
+        (mouseleave)="onMouseLeave('bottom')"
+        (mouseenter)="bottomState.isHovered = true"
+        (touchstart)="bottomState.isTouching = true"
+        (touchend)="onTouchEnd('bottom')"
+        (touchcancel)="onTouchEnd('bottom')">
+        <div class="marquee-content">
+          <div class="sponsor-card" *ngFor="let sponsor of bottomRowSponsors">
+            <span class="card-accent"></span>
+            <img [src]="sponsor.logoUrl" [alt]="sponsor.name" loading="lazy" draggable="false" />
+          </div>
+          <!-- Copia para bucle infinito -->
+          <div class="sponsor-card" *ngFor="let sponsor of bottomRowSponsors" aria-hidden="true">
+            <span class="card-accent"></span>
+            <img [src]="sponsor.logoUrl" [alt]="sponsor.name" loading="lazy" draggable="false" />
+          </div>
         </div>
       </div>
     </div>

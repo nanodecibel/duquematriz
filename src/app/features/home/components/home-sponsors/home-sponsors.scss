@@ -45,7 +45,7 @@ $font-roboto: 'Roboto', sans-serif;
 .sponsors-header {
   text-align: center;
   padding: 0 20px;
-  margin-bottom: 48px;
+  margin-bottom: 42px;
 
   h2 {
     font-family: $font-bebas;
@@ -78,59 +78,72 @@ $font-roboto: 'Roboto', sans-serif;
   }
 }
 
-.marquee-container {
+.marquee-wrapper {
   display: flex;
   flex-direction: column;
   gap: 20px;
   width: 100%;
+}
+
+.marquee-row-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.marquee-viewport {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none; // Firefox
+  -ms-overflow-style: none; // IE/Edge
+  -webkit-overflow-scrolling: touch; // Scroll suave nativo en iOS
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  padding: 8px 0;
 
   -webkit-mask-image: linear-gradient(
     to right,
     transparent 0%,
-    #000 10%,
-    #000 90%,
+    #000 8%,
+    #000 92%,
     transparent 100%
   );
   mask-image: linear-gradient(
     to right,
     transparent 0%,
-    #000 10%,
-    #000 90%,
+    #000 8%,
+    #000 92%,
     transparent 100%
   );
-}
 
-.marquee-row {
-  display: flex;
-  width: 100%;
-  overflow: hidden;
-  user-select: none;
-  gap: 20px;
-  padding: 6px 0;
+  &::-webkit-scrollbar {
+    display: none; // Chrome/Safari/Brave
+  }
 
-  &:hover .marquee-track {
-    animation-play-state: paused;
+  &.is-dragging {
+    cursor: grabbing;
+    scroll-behavior: auto;
+
+    .sponsor-card {
+      pointer-events: none;
+    }
   }
 }
 
-.marquee-track {
+.marquee-content {
   display: flex;
-  flex-shrink: 0;
   align-items: center;
   gap: 20px;
-  min-width: max-content;
-
-  &.track-left {
-    animation: scrollLeft 44s linear infinite;
-  }
-
-  &.track-right {
-    animation: scrollRight 44s linear infinite;
-  }
+  width: max-content;
+  padding: 0 20px;
 }
 
 .sponsor-card {
   position: relative;
+  flex-shrink: 0;
   width: 200px;
   height: 112px;
   background: #ffffff;
@@ -168,6 +181,9 @@ $font-roboto: 'Roboto', sans-serif;
     display: block;
     filter: contrast(1.15);
     opacity: 0.78;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
     transition: transform 0.35s ease, opacity 0.35s ease, filter 0.35s ease;
   }
 
@@ -188,66 +204,26 @@ $font-roboto: 'Roboto', sans-serif;
   }
 }
 
-@keyframes scrollLeft {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(calc(-100% - 20px));
-  }
-}
-
-@keyframes scrollRight {
-  0% {
-    transform: translateX(calc(-100% - 20px));
-  }
-  100% {
-    transform: translateX(0);
-  }
-}
-
-// Vista móvil (9:16)
 @media (max-width: 768px) {
   .sponsors-section {
     padding: 55px 0 65px 0;
   }
 
   .sponsors-header {
-    margin-bottom: 32px;
+    margin-bottom: 30px;
 
     .subtitle {
       font-size: 0.85rem;
     }
   }
 
-  .marquee-container {
-    gap: 14px;
-    -webkit-mask-image: linear-gradient(
-      to right,
-      transparent 0%,
-      #000 6%,
-      #000 94%,
-      transparent 100%
-    );
-    mask-image: linear-gradient(
-      to right,
-      transparent 0%,
-      #000 6%,
-      #000 94%,
-      transparent 100%
-    );
-  }
-
-  .marquee-row,
-  .marquee-track {
+  .marquee-wrapper {
     gap: 14px;
   }
 
-  .marquee-track {
-    &.track-left,
-    &.track-right {
-      animation-duration: 35s;
-    }
+  .marquee-content {
+    gap: 14px;
+    padding: 0 14px;
   }
 
   .sponsor-card {
@@ -255,15 +231,5 @@ $font-roboto: 'Roboto', sans-serif;
     height: 90px;
     border-radius: 14px;
     padding: 14px 18px;
-  }
-
-  @keyframes scrollLeft {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(calc(-100% - 14px)); }
-  }
-
-  @keyframes scrollRight {
-    0% { transform: translateX(calc(-100% - 14px)); }
-    100% { transform: translateX(0); }
   }
 }

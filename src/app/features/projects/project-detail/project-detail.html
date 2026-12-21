@@ -1,16 +1,18 @@
 <section class="project-detail-page" *ngIf="proyecto" [style.--accent]="proyecto.color">
   <div class="detail-container">
 
-    <!-- BARRA SUPERIOR UNIFICADA (Estilo Product Detail) -->
+    <!-- BARRA SUPERIOR FLOTANTE EN ACERO SATINADO (ESTÁTICA Y LIGERA) -->
     <header class="detail-top-bar">
-      <button type="button" class="btn-back-pill" (click)="goBack()">
-        <i class="fa-solid fa-arrow-left"></i>
-        <span>VOLVER A PROYECTOS</span>
-      </button>
+      <div class="bar-inner">
+        <button type="button" class="btn-back-pill" (click)="goBack()">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>VOLVER A PROYECTOS</span>
+        </button>
 
-      <div class="line-pill">
-        <span class="line-dot"></span>
-        <span>LÍNEA {{ proyecto.linea | uppercase }}</span>
+        <div class="line-pill">
+          <span class="line-dot"></span>
+          <span>LÍNEA {{ proyecto.linea | uppercase }}</span>
+        </div>
       </div>
     </header>
 

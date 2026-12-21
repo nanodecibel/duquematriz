@@ -1,9 +1,7 @@
 <div class="product-detail-page" *ngIf="product" [style.--accent]="accentColor">
     
-    <!-- Barra superior en acero satinado con destello diagonal sutil -->
+    <!-- Barra superior flotante en acero satinado (estática, sin animaciones pesadas) -->
     <div class="top-steel-bar">
-        <span class="steel-diagonal-ray" aria-hidden="true"></span>
-
         <div class="bar-inner">
             <button type="button" class="btn-back" (click)="goBack()">
                 <i class="fa-solid fa-arrow-left"></i>
@@ -23,7 +21,6 @@
             
             <div class="viewer-column">
                 <div class="viewer-steel-frame">
-                    <span class="frame-laser-glint" aria-hidden="true"></span>
                     <app-viewer3d 
                         [viewerData]="product.viewer3d"
                         [accentColor]="accentColor">
@@ -32,10 +29,17 @@
             </div>
 
             <div class="info-column">
-                <app-product-info 
-                    [product]="product" 
-                    [accentColor]="accentColor">
-                </app-product-info>
+                <div class="info-steel-card">
+                    <app-product-info 
+                        [product]="product" 
+                        [accentColor]="accentColor">
+                    </app-product-info>
+
+                    <button type="button" (click)="contactarWhatsApp()" class="btn-quote-whatsapp">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <span>COTIZAR ESTE PRODUCTO</span>
+                    </button>
+                </div>
             </div>
 
         </div>
@@ -43,33 +47,28 @@
 
     <!-- Sección de Galerías (Render 2D y Fotografía Real) -->
     <div class="galleries-section">
-        <app-product-gallery 
-            *ngIf="product.gallery2d && product.gallery2d.length > 0"
-            title="RENDERS"
-            [gallery2d]="product.gallery2d"
-            [accentColor]="accentColor">
-        </app-product-gallery>
-
-        <!-- Par de haces láser en sentido contrario entre Renders y Fotografías -->
-        <div
-            class="dual-laser-divider"
-            *ngIf="(product.gallery2d && product.gallery2d.length > 0) && (product.galleryReal && product.galleryReal.length > 0)"
-            aria-hidden="true"
-        >
-            <div class="laser-rail">
-                <span class="laser-ray ray-ltr"></span>
-            </div>
-            <div class="laser-rail">
-                <span class="laser-ray ray-rtl"></span>
-            </div>
+        <div class="gallery-block" *ngIf="product.gallery2d && product.gallery2d.length > 0">
+            <app-product-gallery 
+                title="RENDERS"
+                [gallery2d]="product.gallery2d"
+                [accentColor]="accentColor">
+            </app-product-gallery>
         </div>
 
-        <app-product-gallery 
-            *ngIf="product.galleryReal && product.galleryReal.length > 0"
-            title="FOTOGRAFÍAS"
-            [galleryReal]="product.galleryReal"
-            [accentColor]="accentColor">
-        </app-product-gallery>
+        <!-- Divisor metálico estático y ligero entre Renders y Fotografías -->
+        <div
+            class="steel-divider"
+            *ngIf="(product.gallery2d && product.gallery2d.length > 0) && (product.galleryReal && product.galleryReal.length > 0)"
+            aria-hidden="true"
+        ></div>
+
+        <div class="gallery-block" *ngIf="product.galleryReal && product.galleryReal.length > 0">
+            <app-product-gallery 
+                title="FOTOGRAFÍAS"
+                [galleryReal]="product.galleryReal"
+                [accentColor]="accentColor">
+            </app-product-gallery>
+        </div>
     </div>
 
 </div>

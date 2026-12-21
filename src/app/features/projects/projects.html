@@ -4,26 +4,50 @@
     <h1>PROYECTOS</h1>
   </div>
 
-  <!-- Paso 1: Selector de líneas (Industrial, Comercial, Retail) -->
+  <!-- Paso 1: Selector de líneas en placas metálicas -->
   <div class="selector-section">
-    <app-line-selector
-      [selectedId]="selectedLine"
-      (lineSelected)="onLineSelected($event)"
-    ></app-line-selector>
+    <div class="metal-line-selector" role="tablist" aria-label="Filtrar proyectos por línea">
+      <button
+        type="button"
+        class="metal-line-btn"
+        *ngFor="let line of projectLines"
+        [class.is-active]="selectedLine === line.id"
+        [style.--btn-accent]="line.color"
+        [attr.aria-selected]="selectedLine === line.id"
+        (click)="onLineSelected(line)"
+      >
+        <span class="btn-sheen" aria-hidden="true"></span>
+        <span class="btn-laser-track" aria-hidden="true"></span>
+
+        <div class="btn-icon-box" aria-hidden="true">
+          <i [class]="line.icon"></i>
+        </div>
+
+        <div class="btn-text">
+          <span class="btn-kicker">LÍNEA</span>
+          <strong class="btn-title">{{ line.name }}</strong>
+          <small class="btn-sub">{{ line.subtitle }}</small>
+        </div>
+
+        <span class="btn-status-dot" aria-hidden="true"></span>
+      </button>
+    </div>
   </div>
 
   <!-- Estado inicial: Guía visual mientras no se ha seleccionado ninguna línea -->
   <div class="prompt-container" *ngIf="!selectedLine">
     <div class="selection-prompt-card">
-      <span class="prompt-laser-top" aria-hidden="true"></span>
-      <span class="prompt-diagonal-ray" aria-hidden="true"></span>
+      <div class="laser-tracks" aria-hidden="true">
+        <span class="track track-1"></span>
+        <span class="track track-2"></span>
+      </div>
 
       <div class="prompt-content">
         <div class="prompt-icon-badge" aria-hidden="true">
           <i class="fa-solid fa-layer-group"></i>
         </div>
 
-        <h2>DESCUBRE NUESTROS PROYECTOS</h2>
+        <h2>DESCUBRE NUESTROS <span>PROYECTOS</span></h2>
 
         <p>
           Selecciona una de nuestras líneas en la parte superior (Industrial, Comercial o Retail)

@@ -10,16 +10,19 @@
     </app-line-selector>
 
     <!-- ESTADO INICIAL -->
+<!-- ESTADO INICIAL -->
     <section class="welcome-placeholder" *ngIf="!selectedLine">
         <div class="welcome-card">
-            <span class="prompt-laser-top" aria-hidden="true"></span>
-            <span class="prompt-diagonal-ray" aria-hidden="true"></span>
+            <div class="laser-tracks" aria-hidden="true">
+                <span class="track track-1"></span>
+                <span class="track track-2"></span>
+            </div>
 
             <div class="welcome-content">
                 <div class="icon-pulse-wrapper" aria-hidden="true">
                     <i class="fa-solid fa-boxes-stacked"></i>
                 </div>
-                <h2>DESCUBRE NUESTROS PRODUCTOS</h2>
+                <h2>DESCUBRE NUESTROS <span>PRODUCTOS</span></h2>
                 <p>
                     Selecciona una de nuestras líneas de productos en la parte superior 
                     (Industrial, Comercial o Retail) para explorar las soluciones de ingeniería y 

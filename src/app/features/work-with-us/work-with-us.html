@@ -14,13 +14,16 @@
       </p>
     </div>
 
-    <div class="quiz-card">
-      <span class="card-diagonal-ray" aria-hidden="true"></span>
+<div class="quiz-card">
+      <div class="laser-tracks" aria-hidden="true">
+        <span class="track track-1"></span>
+        <span class="track track-2"></span>
+      </div>
 
       <div class="quiz-card-content">
         <div class="quiz-intro" *ngIf="currentStep === 0">
           <div class="icon-box"><i class="fa-solid fa-dna"></i></div>
-          <h2>¿Tienes el ADN DuqueMatriz?</h2>
+          <h2>¿Tienes el ADN <span>DuqueMatriz</span>?</h2>
           <p>Demuestra que conoces nuestra historia y valores para enviarnos tu CV.</p>
           <button type="button" class="btn-start" (click)="beginQuiz()">EMPEZAR TEST</button>
         </div>

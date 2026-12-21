@@ -1,9 +1,16 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { LineSelector, ProductLine } from '../products/line-selector/line-selector';
 
 export type ProjectLineId = 'industrial' | 'comercial' | 'retail';
+
+interface ProjectLineOption {
+  id: ProjectLineId;
+  name: string;
+  subtitle: string;
+  color: string;
+  icon: string;
+}
 
 interface Proyecto {
   id: string;
@@ -16,13 +23,37 @@ interface Proyecto {
 @Component({
   selector: 'app-projects',
   standalone: true,
-  imports: [CommonModule, RouterLink, LineSelector],
+  imports: [CommonModule, RouterLink],
   templateUrl: './projects.html',
   styleUrl: './projects.scss',
 })
 export class Projects implements OnInit {
   selectedLine: ProjectLineId | '' = '';
   accentColor: string = '#f26a28';
+
+  projectLines: ProjectLineOption[] = [
+    {
+      id: 'industrial',
+      name: 'INDUSTRIAL',
+      subtitle: 'Racks y almacenes',
+      color: '#f26a28',
+      icon: 'fa-solid fa-warehouse',
+    },
+    {
+      id: 'comercial',
+      name: 'COMERCIAL',
+      subtitle: 'Exhibición y locales',
+      color: '#1750a0',
+      icon: 'fa-solid fa-store',
+    },
+    {
+      id: 'retail',
+      name: 'RETAIL',
+      subtitle: 'Mobiliario a medida',
+      color: '#76b82a',
+      icon: 'fa-solid fa-cart-shopping',
+    },
+  ];
 
   proyectos: Proyecto[] = [
     {
@@ -70,14 +101,13 @@ export class Projects implements OnInit {
     });
   }
 
-  onLineSelected(line: ProductLine): void {
-    const lineId = line.id as ProjectLineId;
-    this.selectedLine = lineId;
-    this.accentColor = line.color || this.getLineColor(lineId);
+  onLineSelected(line: ProjectLineOption): void {
+    this.selectedLine = line.id;
+    this.accentColor = line.color || this.getLineColor(line.id);
 
     this.router.navigate([], {
       relativeTo: this.route,
-      queryParams: { line: lineId },
+      queryParams: { line: line.id },
       queryParamsHandling: 'merge',
     });
   }
