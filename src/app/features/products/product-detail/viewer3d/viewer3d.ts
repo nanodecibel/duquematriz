@@ -3,12 +3,15 @@ import {
   Input,
   CUSTOM_ELEMENTS_SCHEMA,
   OnChanges,
+  OnDestroy,
   SimpleChanges,
   ViewChild,
   ElementRef,
-  HostListener
+  HostListener,
+  Inject,
+  PLATFORM_ID
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 
 @Component({
   selector: 'app-viewer3d',
@@ -18,7 +21,7 @@ import { CommonModule } from '@angular/common';
   templateUrl: './viewer3d.html',
   styleUrl: './viewer3d.scss',
 })
-export class Viewer3d implements OnChanges {
+export class Viewer3d implements OnChanges, OnDestroy {
 
   @Input() viewerData?: { empty: string; full: string };
   @Input() accentColor: string = '#f26a28';
@@ -28,9 +31,17 @@ export class Viewer3d implements OnChanges {
   isModelReady = false;
   isFullscreen = false;
   loadProgress = 0;
+  loadError = false;
+  retryCount = 0;
 
-  /** 🔥 clave: src reactivo real */
   currentSrc = '';
+
+  private readonly maxRetries = 2;
+  private readonly loadTimeoutMs = 18000;
+  private timeoutId?: ReturnType<typeof setTimeout>;
+  private preloadedUrls = new Set<string>();
+
+  constructor(@Inject(PLATFORM_ID) private platformId: Object) {}
 
   get hasLoadStates(): boolean {
     return Boolean(
@@ -43,14 +54,25 @@ export class Viewer3d implements OnChanges {
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['viewerData'] && this.viewerData) {
       this.showFull = false;
-      this.setModelSrc();
+      this.retryCount = 0;
+      this.setModelSrc(false);
     }
+  }
+
+  ngOnDestroy(): void {
+    this.clearLoadTimeout();
   }
 
   toggleView(): void {
     if (!this.hasLoadStates) return;
     this.showFull = !this.showFull;
-    this.setModelSrc();
+    this.retryCount = 0;
+    this.setModelSrc(false);
+  }
+
+  retryLoad(): void {
+    this.retryCount = 0;
+    this.setModelSrc(true);
   }
 
   async toggleFullscreen(): Promise<void> {
@@ -84,7 +106,6 @@ export class Viewer3d implements OnChanges {
         this.isFullscreen = false;
       }
     } catch {
-      // Fallback visual CSS si el navegador bloquea la API nativa (ej. iOS Safari)
       this.isFullscreen = !this.isFullscreen;
     }
   }
@@ -103,19 +124,57 @@ export class Viewer3d implements OnChanges {
     }
   }
 
-  /** 🔥 FORZAMOS cambio real */
-  private setModelSrc(): void {
+  private setModelSrc(forceBust: boolean): void {
     if (!this.viewerData) return;
 
+    this.clearLoadTimeout();
     this.isModelReady = false;
+    this.loadError = false;
     this.loadProgress = 0;
 
     const baseSrc = (this.hasLoadStates && this.showFull)
       ? this.viewerData.full
       : this.viewerData.empty;
 
-    // 🔥 Cache-busting para Cloudflare (MUY IMPORTANTE)
-    this.currentSrc = `${baseSrc}?v=${Date.now()}`;
+    // ✅ URL limpia para aprovechar al 100% el caché del navegador y Cloudflare
+    // Solo agregamos query param si es un reintento tras fallo
+    this.currentSrc = forceBust
+      ? `${baseSrc}${baseSrc.includes('?') ? '&' : '?'}retry=${this.retryCount || 1}`
+      : baseSrc;
+
+    this.startLoadTimeout();
+  }
+
+  private startLoadTimeout(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+
+    this.clearLoadTimeout();
+    this.timeoutId = setTimeout(() => {
+      if (!this.isModelReady) {
+        this.handleFailure();
+      }
+    }, this.loadTimeoutMs);
+  }
+
+  private clearLoadTimeout(): void {
+    if (this.timeoutId) {
+      clearTimeout(this.timeoutId);
+      this.timeoutId = undefined;
+    }
+  }
+
+  private preloadOtherState(): void {
+    if (!isPlatformBrowser(this.platformId) || !this.hasLoadStates || !this.viewerData) return;
+
+    const otherSrc = this.showFull ? this.viewerData.empty : this.viewerData.full;
+    if (!otherSrc || this.preloadedUrls.has(otherSrc)) return;
+
+    this.preloadedUrls.add(otherSrc);
+
+    // Precarga silenciosa con fetch para que quede en caché del navegador
+    fetch(otherSrc, { mode: 'cors', credentials: 'omit' }).catch(() => {
+      this.preloadedUrls.delete(otherSrc);
+    });
   }
 
   handleProgress(event: Event): void {
@@ -127,11 +186,30 @@ export class Viewer3d implements OnChanges {
   }
 
   handleLoad(): void {
+    this.clearLoadTimeout();
     this.loadProgress = 100;
+    this.loadError = false;
     this.isModelReady = true;
+
+    // Cuando termina de cargar el estado actual, precargamos el otro en segundo plano
+    this.preloadOtherState();
   }
 
   handleError(event: any): void {
     console.error('Error cargando modelo 3D:', event);
+    this.handleFailure();
+  }
+
+  private handleFailure(): void {
+    this.clearLoadTimeout();
+
+    if (this.retryCount < this.maxRetries) {
+      this.retryCount++;
+      setTimeout(() => {
+        this.setModelSrc(true);
+      }, 600);
+    } else {
+      this.loadError = true;
+    }
   }
 }

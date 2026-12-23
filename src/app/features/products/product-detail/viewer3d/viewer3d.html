@@ -1,6 +1,6 @@
 <div #viewerWrapper class="viewer-wrapper" [class.is-fullscreen]="isFullscreen" [style.--accent]="accentColor" *ngIf="viewerData">
 
-  <!-- Botón de Pantalla Completa (visible en todos los casos) -->
+  <!-- Botón de Pantalla Completa -->
   <button
     type="button"
     class="fullscreen-btn"
@@ -10,25 +10,35 @@
     <i class="fa-solid" [ngClass]="isFullscreen ? 'fa-compress' : 'fa-expand'"></i>
   </button>
 
-  <!-- Overlay de Carga con Porcentaje y Barra de Progreso -->
+  <!-- Overlay de Carga con Porcentaje, Barra de Progreso y Fallback de Error -->
   <div class="loader-overlay" [class.is-hidden]="isModelReady" aria-live="polite">
-    <div class="loader-card">
+    <div class="loader-card" *ngIf="!loadError">
       <div class="spinner-ring">
         <div class="ndb-spinner"></div>
         <span class="progress-number">{{ loadProgress }}%</span>
       </div>
 
-      <span class="loading-text">CARGANDO MODELO 3D</span>
+      <span class="loading-text">
+        {{ retryCount > 0 ? 'REINTENTANDO CARGA 3D...' : 'CARGANDO MODELO 3D' }}
+      </span>
 
       <div class="progress-track">
         <div class="progress-fill" [style.width.%]="loadProgress"></div>
       </div>
     </div>
+
+    <!-- Fallback seguro si falla la red o se agota el tiempo -->
+    <div class="loader-card error-state" *ngIf="loadError">
+      <i class="fa-solid fa-triangle-exclamation error-icon"></i>
+      <span class="loading-text">NO SE PUDO CARGAR EL MODELO</span>
+      <button type="button" class="retry-btn" (click)="retryLoad()">
+        <i class="fa-solid fa-rotate-right"></i>
+        <span>REINTENTAR</span>
+      </button>
+    </div>
   </div>
 
   <div class="canvas-box" [class.is-loaded]="isModelReady">
-
-    <!-- 🔥 key implícita con *ngIf para forzar reconstrucción -->
     <model-viewer
       *ngIf="currentSrc"
       [attr.src]="currentSrc"
@@ -52,11 +62,8 @@
       touch-action="pan-y"
       alt="Visor Industrial Duque Matriz">
 
-      <!-- Vaciamos el poster por defecto para usar nuestro overlay visible -->
       <div slot="poster"></div>
-
     </model-viewer>
-
   </div>
 
   <div class="controls-overlay">
@@ -70,7 +77,6 @@
           (click)="toggleView()"
           [class.is-on]="showFull"
           aria-label="Alternar carga">
-
           <span class="ndb-thumb"></span>
         </button>
 
